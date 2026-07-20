@@ -106,7 +106,7 @@
         methods in the simulation of the cart and pole task.
     </p>
     <p>
-        Appendices A and B provide brief introductions to d'Alembert's principle and to torque and moment sign conventions, respectively,
+        Appendices A and B provide brief introductions to d'Alembert's principle and to moment (torque) sign conventions, respectively,
         in support of the derivations in section 3.
     </p>
     <p>
@@ -143,15 +143,16 @@
     </p>
     <p>
         Figure 1 is drawn as a centre-of-mass schematic. For an ideal point-mass pendulum, all of the pendulum's mass is located at G,
-        which may be imagined as a bob at the end of a massless rigid rod. For a uniform rigid pole, G is instead the pole's centre of
-        mass; the physical pole extends from the pivot through G to its far end, so its full length is twice the distance PG.
+        which may be imagined as a bob attached to a massless rigid rod. For a physical pole, G is instead the pole's centre of mass.
+        The illustrated pole continues beyond G to a schematic endpoint; only for a uniform pole is G at its midpoint and the full
+        physical length twice the distance PG.
     </p>
 
     <figure>
         <br/>
-        <img src="cart-pole-model.svg" alt="Centre-of-mass schematic of a cart on a horizontal track with a pendulum or pole pivoted to the cart, showing points O, C, P, and G; coordinates x and theta; distance r from pivot P to centre of mass G; and the fixed XY and rotating TR coordinate frames. The line PG does not necessarily show the full physical pole length." />
+        <img src="cart-pole-model.svg" alt="Centre-of-mass schematic of a cart on a horizontal track with a pendulum or pole pivoted to the cart, showing points O, C, P, and G; coordinates x and theta; distance r from pivot P to centre of mass G; and the fixed XY and rotating RT coordinate frames. G is partway along the illustrated pole, which continues to a schematic endpoint." />
         <br/>
-        <figcaption><b>Figure 1.</b><br/>Centre-of-mass schematic of the cart-pole balancing model. The line PG shows the distance $r$ from pivot P to centre of mass G; it does not necessarily represent the full physical pole length.</figcaption>
+        <figcaption><b>Figure 1.</b><br/>Centre-of-mass schematic of the cart-pole balancing model. Point G lies partway along the illustrated pole, and PG shows the centre-of-mass distance $r$. The endpoint beyond G is schematic; only for a uniform pole is $r$ half the full physical length.</figcaption>
     </figure>
     <br/>
     <blockquote style="background-color:eeeeee; padding:20px">
@@ -163,16 +164,16 @@
             <tr><td>$G$ &nbsp;</td><td>The pendulum or pole's centre of mass, located at distance $r$ from point P.</td></tr>
             <tr><td>$L$ &nbsp;</td><td>Full physical length of the pole.</td></tr>
             <tr><td>$r$ &nbsp;</td><td>Distance from pivot point P to the pendulum or pole's centre of mass. For a uniform pole $r=L/2$.</td></tr>
-            <tr><td>$T,R$ &nbsp;</td><td>An alternative coordinate frame with the <i>R</i> axis parallel to the pendulum (vector PG). The <i>TR</i> coordinate frame
-                rotates and moves horizontally relative to the fixed (or 'world') Cartesian coordinate frame.</td></tr>
+            <tr><td>$R,T$ &nbsp;</td><td>The radial-tangential (<i>RT</i>) coordinate frame. The radial <i>R</i> axis is parallel to the pendulum
+                (vector PG), and the tangential <i>T</i> axis is perpendicular to it. This frame rotates and moves horizontally relative
+                to the fixed (or 'world') Cartesian coordinate frame.</td></tr>
             <tr><td>$x$ &nbsp;</td><td>Horizontal coordinate of the cart on the track.</td></tr>
             <tr><td>$\theta$ &nbsp; </td><td>Angle of the pendulum in radians, measured as a deviation from the vertical. The pendulum is at 0° when oriented vertically straight up,
                 +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
                  and $\pm180^\circ$ when oriented vertically down.</td></tr>
             <tr><td>$m$ &nbsp;</td><td>Mass of the pendulum or pole.</td></tr>
-            <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here g is taken to be the directionless magnitude of the acceleration caused 
-                by gravity (i.e. approximately 9.8 m/s<sup>2</sup> for gravity on Earth). The direction of gravitational acceleration is taken into account in the 
-                formulation of the equations, therefore the sign of g is positive.</td></tr>
+            <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is the positive magnitude of the acceleration
+                caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth); its downward direction is encoded by the signs in the equations.</td></tr>
             <tr><td>$f$ &nbsp;</td><td>An external variable horizontal force applied to the cart (in <a href="https://en.wikipedia.org/wiki/Newton_(unit)">Newtons</a>). A positive
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
         </table>
@@ -193,8 +194,11 @@
             <tr><td>A positive vertical force represents a push upwards.</td></tr>
             <tr><td>A positive angular velocity represents clockwise rotation.</td></tr>
             <tr><td>A positive angular acceleration represents clockwise acceleration.</td></tr>
-            <tr><td>A positive moment (also known as torque or a rotational force) is a rotational force in the
-                <b>anticlockwise</b> direction (see appendix B for an explanation). Thus a positive torque results in negative angular acceleration.</td></tr>
+            <tr><td>A moment is the turning effect of a force about a point or axis; it is also called torque.</td></tr>
+            <tr><td>Moments follow the right-hand rule and are positive <b>anticlockwise</b>, whereas the angular-coordinate scalars
+                $\theta$, $\dot\theta$, and $\ddot\theta$ are positive clockwise. With $\hat{\mathbf z}$ denoting the unit vector pointing
+                out of the page, their vector forms are therefore $\boldsymbol{\omega}=-\dot\theta\hat{\mathbf z}$ and
+                $\boldsymbol{\alpha}=-\ddot\theta\hat{\mathbf z}$. See appendix B for a fuller explanation.</td></tr>
         </table>
     </blockquote>
 
@@ -311,8 +315,8 @@
             acceleration. If $\dot\theta$ is changing then G also has tangential acceleration.
         </p>
         <p>
-            These angular acceleration components are essentially describing the relationship between rotational force on the pendulum,
-            i.e. <a href="https://en.wikipedia.org/wiki/Torque">torque</a>, and the resulting tangential acceleration of point G.
+            These angular acceleration components describe the relationship between a moment (or
+            <a href="https://en.wikipedia.org/wiki/Torque">torque</a>) acting on the pendulum and the resulting tangential acceleration of point G.
         </p>
     </blockquote>
 
@@ -321,15 +325,31 @@
     <h3>3.2 Absolute Acceleration of Point G</h3>
 
     <p>
-        Equations (5) and (6) describe the acceleration of point G relative to P. Therefore to obtain the absolute acceleration of G (i.e. acceleration
-        relative to point O, or the 'world' XY frame) we add the x-axis acceleration of point P to equation (5). The cart does not move vertically, therefore
-        the absolute y-axis acceleration is given by $\ddot y_{G|P}$.
+        Equations (5) and (6) describe the acceleration of point G relative to P. Pivot P is rigidly fixed to the cart, and the cart is
+        constrained to horizontal translation. If $d_x$ is P's fixed horizontal offset from the cart coordinate and $d_y$ is P's
+        fixed height, then
+    </p>
+    <br/>
+
+    \begin{align}
+
+        x_P &= x + d_x, & y_P &= d_y \\[3ex]
+
+        \ddot x_P &= \ddot x, & \ddot y_P &= 0.
+
+    \end{align}
+    <br/>
+
+    <p>
+        Thus any fixed offset between the cart and P has no effect on their acceleration relationship. To obtain the absolute acceleration
+        of G (i.e. acceleration relative to point O, or the 'world' XY frame), we add the acceleration of P to the acceleration of G relative
+        to P.
     </p>
 
     <p>Absolute acceleration (x-axis):</p>
     \begin{align}
 
-        \ddot x_G &= \ddot x_{G|P} + \ddot x \\[3ex]
+        \ddot x_G &= \ddot x_{G|P} + \ddot x_P \\[3ex]
 
         \ddot x_G &= r \left( \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right) + \ddot x \tag{7}
 
@@ -340,7 +360,7 @@
     
     \begin{align}
 
-        \ddot y_G &= \ddot y_{G|P} \\[3ex]
+        \ddot y_G &= \ddot y_{G|P} + \ddot y_P \\[3ex]
 
         \ddot y_G &= -r \left( \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right) \tag{8}
 
@@ -349,15 +369,18 @@
 
     <blockquote style="background-color:eeeeee;padding:20px">
         <p>
-            In Cannon [2] a vector notation is used as well as an alternative coordinate frame TR (shown in figure 1), use of which results in the following more 
-            concise definition of the pendulum mass centre's acceleration, here written using point G and distance $r$:
+            <b>Optional source note: Cannon's rotating-frame decomposition.</b> The main derivation continues with the XY component equations
+            above; this equivalent notation is not used later and may be skipped. Cannon [2] uses vector notation and the alternative
+            RT coordinate frame shown in figure 1. His equation (22.51), mapped to point G and distance $r$ and written with scalar
+            multiplication explicit, gives the following concise definition of the pole mass centre's acceleration.
+            <a href="#appendixC">Appendix C</a> provides the full Cannon comparison.
         </p>
 
-        $$ \mathbf{a}^G = \mathbf{1}_x(\ddot x) + \mathbf{1}_T(r\ddot\theta) + \mathbf{1}_R(-r \dot\theta^2) \tag{9} \\[2ex]$$
+        $$ \mathbf{a}^G = \ddot x\,\mathbf{1}_x + r\ddot\theta\,\mathbf{1}_T - r\dot\theta^2\,\mathbf{1}_R \tag{9} \\[2ex]$$
 
         <p>
-            Where $\mathbf{1}_x()$ denotes a unit vector in the x-axis, $\mathbf{1}_T()$ denotes a unit vector in the T-axis of the RT 
-            coordinate frame, and so on.
+            Here $\mathbf{1}_x$ denotes the fixed x-axis unit vector, while $\mathbf{1}_T$ and $\mathbf{1}_R$ denote the tangential and
+            radial unit vectors, respectively, of the rotating RT coordinate frame.
         </p>
     </blockquote>
     <br/>
@@ -421,42 +444,75 @@
 
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (12) is equivalent to the first equation of (22.55) in Cannon [2], with Cannon's length variable mapped to
-            the centre-of-mass distance $r$ used here. This indicates that Cannon used the convention of a positive force being
-            a push to the right for the cart-pole equations, whereas the opposite convention is used elsewhere in that book.
-            Cannon states (§2.2, p.40): <i>"...it is convenient to choose to make the positive direction for each force
-            opposite to that for the corresponding motion, and we shall normally do so in this book, purely for convenience."</i>
+            <b>Optional source note: Cannon's applied-force sign.</b> This comparison is not required for the derivation below;
+            <a href="#appendixC">Appendix C</a> gives the full equation comparison.
         </p>
         <p>
-            To demonstrate the point, note that the cart's inertial force appears as $-m_c \ddot x$ in the equilibrium sum
-            before rearranging. Thus a positive acceleration of the cart corresponds to an inertial force acting in the negative
-            x direction, as expected under d'Alembert's principle.
+            Equation (12) is equivalent to the first equation of (22.55) in Cannon [2], with Cannon's length variable mapped to
+            the centre-of-mass distance $r$ used here. In Cannon's preceding horizontal balance (22.52), the applied traction
+            force appears as $+f$, while (22.54) defines the cart's inertial force as $-m_c\ddot x$. Thus, for this example,
+            positive $f$ acts in the positive x-axis direction, while positive cart acceleration produces an inertial force in the
+            negative x-axis direction.
+        </p>
+        <p>
+            This example-specific applied-force sign differs from the convention Cannon says he normally adopts. He states
+            (§2.2, p.40): <i>"...it is convenient to choose to make the positive direction for each force opposite to that for
+            the corresponding motion, and we shall normally do so in this book, purely for convenience."</i>
         </p>
     </blockquote>
     <br/>
 
-    <h3>3.5 Rotational Forces on the Pendulum</h3>
+    <h3>3.5 Moments About Pivot P</h3>
     <p>
-        We now consider the rotational forces acting on the pendulum. A rotational force is called a
-        <a href="https://en.wikipedia.org/wiki/Moment_(physics)">moment of force</a>, or
-        <a href="https://en.wikipedia.org/wiki/Torque">torque</a>. Three effects contribute: (i) gravity acting on the pendulum or pole's
-        centre of mass at G; (ii) the inertial force resulting from the inertial resistance of the mass at G, i.e.
-        as the cart moves left or right beneath the pendulum; and (iii) any additional body rotational inertia, i.e. the pole's
-        <a href="https://en.wikipedia.org/wiki/Moment_of_inertia">moment of inertia</a> about its own centre of mass. The three resulting torques must be in
-        equilibrium as per d'Alembert's principle, giving an additional equation of motion for the cart and pole model.
+        We now consider moments about pivot P. The <a href="https://en.wikipedia.org/wiki/Moment_(physics)">moment of a force</a> about a
+        point or axis&mdash;also called <a href="https://en.wikipedia.org/wiki/Torque">torque</a>&mdash;measures the force's tendency to turn
+        an object about that point or axis. A familiar example is a door: the same push produces more turning effect at the handle than near
+        the hinge because the handle is farther from the axis of rotation.
     </p>
     <p>
-        The inertial force on G is $\mathbf{F}^i_G$, defined by equations (10) and (11). Taking the cross product of the radial vector
-        $\mathbf{1}_R(r)$ (vector PG) with $\mathbf{F}^i_G$ gives the torque about P (see <a href="#appendixB">appendix B</a>). The rotation
-        axis is parallel to the z-axis, so its signed z component gives the signed torque used here:
+        For a force applied at distance $r$ from a pivot, only the component $F_\perp$ perpendicular to the line from the pivot contributes
+        to the moment. Its magnitude is therefore $rF_\perp$. A force directed through the pivot has $F_\perp=0$ and produces no moment about
+        that pivot. A moment has units of newton-metres (N m), whereas force has units of newtons (N); a moment is therefore not itself a force.
+        Appendix B gives a fuller explanation of moment magnitude, direction, and sign.
+    </p>
+    <p>
+        Three moment terms contribute to the pendulum's balance about P: (i) the moment of gravity acting at the centre of mass G;
+        (ii) the moment of the inertial force at G as the cart moves beneath the pendulum; and (iii) the additional body inertial moment
+        associated with the pole's <a href="https://en.wikipedia.org/wiki/Moment_of_inertia">moment of inertia</a> about its own centre of mass.
+        The three terms must be in equilibrium as per d'Alembert's principle, giving an additional equation of motion for the cart-pole model.
+    </p>
+    <p>
+        The cart also exerts a reaction force on the pole at pivot P. That force is not included in this moment balance because it is applied
+        at P itself: its distance from P is zero, so it produces zero moment about P. Section 3.7.2 later adds a separate friction moment for
+        a non-ideal pivot.
+    </p>
+    <p>
+        To calculate the remaining moments, consider a planar position vector $\mathbf{r}=(r_x,r_y)$ from the pivot to the point where a
+        force $\mathbf{F}=(F_x,F_y)$ is applied. The signed z component of their cross product is:
+    </p>
+    <br/>
+    $$ [\mathbf{r}\times\mathbf{F}]_z = r_xF_y-r_yF_x $$
+    <br/>
+    <p>
+        The first product is the moment contribution from the vertical force at horizontal distance $r_x$; the second is the contribution
+        from the horizontal force at vertical distance $r_y$. Their relative minus sign follows from the right-hand rule explained in
+        appendix B.
+    </p>
+    <p>
+        The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Equations (1) and (2)
+        give the components of the radial vector $r\mathbf{1}_R$ (vector PG) as $r\sin\theta$ and $r\cos\theta$. Substituting these four
+        components into the rule above gives the signed moment about P:
     </p>
     <br/>
 
     \begin{align}
 
-        M_G & = \left[ \mathbf{1}_R(r) \times \mathbf{F}^i_G \right]_z \tag{13} \\[3ex]
+        M_G & = \left[ r\mathbf{1}_R \times \mathbf{F}^i_G \right]_z \tag{13} \\[3ex]
 
-            &= \left[ (r\sin\theta) (mr [\ddot\theta \sin\theta + \dot\theta^2 \cos\theta]) - (r\cos\theta)(-m[r\ddot\theta \cos\theta - r\dot\theta^2 \sin\theta + \ddot x]) \right] \\[3ex]
+            &= (r\sin\theta)(\mathbf{F}^i_G)_y-(r\cos\theta)(\mathbf{F}^i_G)_x \\[3ex]
+
+            &= (r\sin\theta)\left(mr [\ddot\theta \sin\theta + \dot\theta^2 \cos\theta]\right) \\
+            &\quad -(r\cos\theta)\left(-m[r\ddot\theta \cos\theta - r\dot\theta^2 \sin\theta + \ddot x]\right) \\[3ex]
 
             &= mr \left[ (\sin\theta) (r [\ddot\theta \sin\theta + \dot\theta^2 \cos\theta]) + (\cos\theta)(r\ddot\theta \cos\theta - r\dot\theta^2 \sin\theta + \ddot x) \right] \\[3ex]
 
@@ -471,7 +527,7 @@
 
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            $M_G$ is the signed torque about P resulting from the inertial force at G. The first part of equation (14),
+            $M_G$ is the signed moment about P resulting from the inertial force at G. The first part of equation (14),
             $mr^2\ddot\theta$, is the rotational inertia contribution associated with the centre of mass moving around pivot
             point P. This term is already present before adding any separate body inertia term for an extended pole.
         </p>
@@ -484,29 +540,59 @@
             The cross product is not <a href="https://en.wikipedia.org/wiki/Commutative_property">commutative</a>, so the operand order in
             equation (13) matters. By the right-hand rule, a result directed into the page represents clockwise rotation and has a negative
             z component under the conventions in table 1. As a check, a positive x component of $\mathbf{F}^i_G$ pushing an upright
-            pendulum to the right produces clockwise rotation and therefore negative torque.
+            pendulum to the right produces clockwise rotation and therefore a negative moment.
         </p>
     </blockquote>
     <br/>
 
     <p>
-        The torque resulting from the downward pull of gravity on the pendulum or pole's mass at G is given by:
+        Gravity acts at G with horizontal component zero and vertical component $-mg$. Applying the same component rule gives:
     </p>
     <br/>
-    $$ M_g = -mgr \sin\theta \tag{15} $$
+    \begin{align}
+
+        M_g &= (r\sin\theta)(-mg)-(r\cos\theta)(0) \\[3ex]
+
+        M_g &= -mgr \sin\theta \tag{15}
+
+    \end{align}
     <br/>
     <p>
-        As a sign check, gravity produces zero torque when the pendulum is vertical. At +90°, G is directly to the right of P and gravity
+        As a sign check, gravity produces zero moment when the pendulum is vertical. At +90°, G is directly to the right of P and gravity
         pulls it downward, producing clockwise rotation. Equation (15) is correspondingly negative at that angle.
     </p> 
     <br/>
 
     <p>
-        An extended rigid body also resists rotation about its own centre of mass because its mass is distributed through space rather than
-        concentrated at a single mathematical point. Following Cannon [2], we write this additional inertial moment as:
+        Unlike a point mass, an extended rigid body has mass distributed around its centre of mass. As the body changes orientation, that
+        distributed mass must also be angularly accelerated, requiring the additional inertial moment $J\ddot\theta$. The
+        angular-acceleration vector follows the right-hand rule, whereas the scalar
+        $\ddot\theta$ is positive clockwise. With $\hat{\mathbf z}$ denoting the unit vector pointing out of the page, the two are related by:
     </p>
     <br/>
-    $$ M_i = J \ddot\theta \tag{16} $$
+    $$ \boldsymbol{\alpha}=-\ddot\theta\hat{\mathbf z} $$
+    <br/>
+
+    <div style="break-inside: avoid; page-break-inside: avoid;">
+        <p>
+            Following d'Alembert's principle, the additional body inertial moment is $-J\boldsymbol{\alpha}$. Substituting the relation above
+            and then taking the signed z component gives:
+        </p>
+        <br/>
+        \begin{align}
+
+            -J\boldsymbol{\alpha}
+                &= -J\left(-\ddot\theta\hat{\mathbf z}\right) \\[3ex]
+
+            &= J\ddot\theta\hat{\mathbf z} \\[3ex]
+
+            M_i
+                &= \left[-J\boldsymbol{\alpha}\right]_z \\[3ex]
+
+                &= J\ddot\theta \tag{16}
+
+        \end{align}
+    </div>
     <br/>
 
     <p>
@@ -514,9 +600,9 @@
         $mr^2$ contribution identified after equation (14), this gives total moment of inertia $mr^2+J$ about P.
     </p>
     <p>
-        The sign of $M_i$ follows the d'Alembert convention used above for inertial forces. A positive $\ddot\theta$ is a
-        clockwise angular acceleration in this paper's coordinate convention, and the corresponding inertial moment opposes that
-        acceleration. Thus $M_i$ is positive, representing an anticlockwise moment, when $\ddot\theta$ is positive.
+        Thus, when $\ddot\theta$ is positive, the angular acceleration is clockwise and the opposing inertial moment is anticlockwise,
+        so its signed z component $M_i$ is positive. Equation (16) now follows directly from the two sign conventions rather than requiring
+        a separate sign assumption.
     </p>
     <p>
         Summing the three moments and equating to zero as per d'Alembert's principle, gives:
@@ -539,106 +625,21 @@
     </blockquote>
     <br/>
 
-    <h3>3.6 Combining Horizontal and Rotational Force Equations</h3>
+    <h3>3.6 Combining the Horizontal-Force and Moment Equations</h3>
     <p>
-        Equation (12) describes the horizontal forces acting on the cart in equilibrium; and equation (18) describes the moments
-        (rotational forces) acting on the pole in equilibrium. These two equations can be combined and rearranged to arrive at a
+        Equation (12) gives the horizontal-force balance for the cart, while equation (18) gives the moment balance for the pole.
+        These two equations can be combined and rearranged to arrive at a
         complete set of equations for the cart-pole model.
     </p>
     <p>
-        There are two useful ways to solve these simultaneous equations. We derive both below. The recommended evaluation route is to
-        calculate $\ddot x$ with equation (24), then substitute that result into equation (23) to calculate $\ddot\theta$. The alternative
-        route calculates $\ddot\theta$ with equation (21), then substitutes that result into equation (19) to calculate $\ddot x$.
+        We will arrange the equations so that $\ddot x$ is evaluated first and its value is then substituted into an equation for
+        $\ddot\theta$. This order is used throughout the remainder of the paper and extends naturally to a cart with multiple poles,
+        because every pole shares the same cart acceleration.
     </p>
 
-    <h4>Angular Acceleration First (Alternative Route)</h4>
+    <h4>Cart Acceleration First</h4>
     <p>
-        Rearranging (12) to give $\ddot x$:
-    </p>
-
-    \begin{align}
-
-        m_c \ddot x +m \left[ r \ddot\theta \cos\theta - r \dot\theta^2 \sin\theta + \ddot x \right] &= f \\[3ex]
-
-        m_c \ddot x + mr \ddot\theta \cos\theta - mr \dot\theta^2 \sin\theta + m \ddot x &= f \\[3ex]
-
-        m_c \ddot x + m \ddot x &= f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta  \\[3ex]
-
-        (m_c  + m) \ddot x &= f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta \\[3ex]
-
-        \ddot x &= \frac{f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta}{m_c  + m} \tag{19} \\[3ex]
-
-    \end{align}
-    <br/>
-    <p>
-        For this derivation, rearrange (18) to give a second expression for $\ddot x$. Equation (20) is an intermediate algebraic
-        expression; because it divides by $\cos\theta$, it is not used as a general simulation equation.
-    </p>
-    \begin{align}
-
-        mr ( r\ddot\theta + \ddot x \cos\theta ) -mgr\, \sin\theta + J \ddot\theta &= 0 \\[3ex]
-
-        mr^2\ddot\theta + mr \ddot x \cos\theta -mgr\, \sin\theta + J \ddot\theta &= 0 \\[3ex]
-
-        mr \ddot x \cos\theta &= mgr\, \sin\theta - mr^2\ddot\theta - J \ddot\theta \\[3ex]
-
-        \ddot x &= \frac{mgr\sin\theta - (mr^2 + J)\ddot\theta}{mr\cos\theta} \tag{20}
-
-    \end{align}
-    <br/>
-    <br/>
-    <p>
-        Equating the right hand sides of (19) and (20), and rearranging to give $\ddot\theta$:
-    </p>
-    <br/>
-    \begin{align}
-
-        \frac{f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta}{m_c  + m} &= \frac{mgr\sin\theta - (mr^2 + J)\ddot\theta}{mr\cos\theta} \\[3ex]
-
-        m_{\mathrm{tot}} &= m_c + m \\[3ex]
-
-        (mr\cos\theta)(f + mr\dot\theta^2\sin\theta) - (mr\cos\theta)^2 \ddot\theta &= m_{\mathrm{tot}} m g r\sin\theta - m_{\mathrm{tot}}(mr^2 + J)\ddot\theta \\[3ex]
-
-        m_{\mathrm{tot}}(mr^2 + J)\ddot\theta - (mr\cos\theta)^2 \ddot\theta &= m_{\mathrm{tot}} m g r\sin\theta - (mr\cos\theta)(f + mr\dot\theta^2\sin\theta) \\[3ex]
-
-        \left[m_{\mathrm{tot}}(mr^2 + J) -(mr\cos\theta)^2 \right] \ddot\theta &= m_{\mathrm{tot}} m g r\sin\theta - (mr\cos\theta)(f + mr\dot\theta^2\sin\theta) \\[3ex]
-
-        \ddot\theta &= \frac{m_{\mathrm{tot}} m g r\sin\theta - (mr\cos\theta)(f + mr\dot\theta^2\sin\theta)}{m_{\mathrm{tot}}(mr^2 + J) -(mr\cos\theta)^2} \tag{21}
-
-    \end{align}        
-    <br/>
-
-    <p>
-        This gives the alternative evaluation route: use equation (21) to obtain $\ddot\theta$, then substitute the result into equation
-        (19) to obtain $\ddot x$.
-    </p>
-
-    <h4>Cart Acceleration First (Recommended Route)</h4>
-    <p>
-        We now arrange (12) and (18) so that $\ddot x$ is evaluated first and its value is then substituted into an equation for
-        $\ddot\theta$.
-    </p>
-    <p>
-        First, rearrange (12) to give an intermediate expression for $\ddot\theta$. Equation (22) divides by $\cos\theta$, so it is used
-        only in the derivation of equation (24), not as the final equation for calculating $\ddot\theta$:
-    </p>
-
-    \begin{align}
-
-        m_c \ddot x +m \left[ r \ddot\theta \cos\theta - r \dot\theta^2 \sin\theta + \ddot x \right] &= f \\[3ex]
-
-        m_c \ddot x + mr \ddot\theta \cos\theta - mr \dot\theta^2 \sin\theta + m \ddot x &= f \\[3ex]
-
-        mr \ddot\theta \cos\theta &= f + mr \dot\theta^2 \sin\theta - m \ddot x - m_c \ddot x \\[3ex]
-
-        \ddot\theta &= \frac{f + mr \dot\theta^2 \sin\theta - m \ddot x - m_c \ddot x}{mr\cos\theta} \\[3ex]
-
-        \ddot\theta &= \frac{f + mr \dot\theta^2 \sin\theta - m_{\mathrm{tot}} \ddot x}{mr\cos\theta} \tag{22}
-
-    \end{align}
-    <br/>
-    <p>
-        Rearranging (18) to give $\ddot \theta$:
+        First, rearrange the moment balance (18) to give $\ddot\theta$ in terms of $\ddot x$:
     </p>
 
     \begin{align}
@@ -651,41 +652,81 @@
 
         (mr^2 + J)\ddot\theta &= mr (g \sin\theta - \ddot x \cos\theta) \\[3ex]
 
-        \ddot\theta &= \frac{mr (g \sin\theta - \ddot x \cos\theta)}{mr^2 + J} \tag{23}
+        \ddot\theta &= \frac{mr (g \sin\theta - \ddot x \cos\theta)}{mr^2 + J} \tag{19}
 
     \end{align}
     <br/>
 
     <p>
-        Equating the right hand sides of (22) and (23), and rearranging to give $\ddot x$:
+        We now substitute (19) directly into the horizontal balance (12). This avoids dividing by $\cos\theta$, so the derivation remains
+        valid when the pole is horizontal. First expand (12), collect the two cart-mass terms using
+        $m_{\mathrm{tot}}=m_c+m$, and move the angular-velocity term to the right:
     </p>
     <br/>
     \begin{align}
 
-        \frac{f + mr \dot\theta^2 \sin\theta - m_{\mathrm{tot}} \ddot x}{mr\cos\theta} &= \frac{mr (g \sin\theta - \ddot x \cos\theta)}{mr^2 + J} \\[3ex]
+        m_c \ddot x +m \left[ r \ddot\theta \cos\theta - r \dot\theta^2 \sin\theta + \ddot x \right] &= f \\[3ex]
 
-        (mr^2 + J)(f + mr \dot\theta^2 \sin\theta - m_{\mathrm{tot}} \ddot x) &= (mr\cos\theta)(mgr\sin\theta - mr \ddot x \cos\theta) \\[3ex]
+        m_c\ddot x + m\ddot x + mr\ddot\theta\cos\theta - mr\dot\theta^2\sin\theta &= f \\[3ex]
 
-        (mr^2 + J)(f + mr \dot\theta^2 \sin\theta) - (mr^2 + J) m_{\mathrm{tot}} \ddot x &= (mr)^2 g \sin\theta \cos\theta - (mr\cos\theta)^2 \ddot x \\[3ex]
+        m_{\mathrm{tot}}\ddot x + mr\ddot\theta\cos\theta &= f + mr\dot\theta^2\sin\theta
+
+    \end{align}
+    <br/>
+    <p>
+        Substitute the right-hand side of (19) for $\ddot\theta$, multiply both sides by $mr^2+J$, and collect the terms containing
+        $\ddot x$:
+    </p>
+    <br/>
+    \begin{align}
+
+        m_{\mathrm{tot}}\ddot x + mr\cos\theta
+        \left[\frac{mr(g\sin\theta-\ddot x\cos\theta)}{mr^2+J}\right]
+        &= f + mr\dot\theta^2\sin\theta \\[3ex]
+
+        (mr^2+J)m_{\mathrm{tot}}\ddot x
+        +(mr)^2\cos\theta(g\sin\theta-\ddot x\cos\theta)
+        &= (mr^2+J)(f+mr\dot\theta^2\sin\theta) \\[3ex]
+
+        (mr^2+J)m_{\mathrm{tot}}\ddot x
+        +(mr)^2g\sin\theta\cos\theta
+        -(mr\cos\theta)^2\ddot x
+        &= (mr^2+J)(f+mr\dot\theta^2\sin\theta) \\[3ex]
 
         (mr^2 + J)m_{\mathrm{tot}}\ddot x - (mr\cos\theta)^2 \ddot x &= (mr^2 + J)(f + mr\dot\theta^2\sin\theta) - (mr)^2 g \sin\theta\cos\theta \\[3ex]
 
         \left[(mr^2 + J)m_{\mathrm{tot}} - (mr\cos\theta)^2\right] \ddot x &= (mr^2 + J)(f + mr\dot\theta^2\sin\theta) - (mr)^2 g \sin\theta\cos\theta \\[3ex]
 
-        \ddot x &= \frac{(mr^2+J)(f + mr\dot\theta^2\sin\theta) - (mr)^2g\sin\theta\cos\theta}{(mr^2+J)m_{\mathrm{tot}} - (mr\cos\theta)^2} \tag{24} \\[3ex]
+        \ddot x &= \frac{(mr^2+J)(f + mr\dot\theta^2\sin\theta) - (mr)^2g\sin\theta\cos\theta}{(mr^2+J)m_{\mathrm{tot}} - (mr\cos\theta)^2} \tag{20} \\[3ex]
 
     \end{align}
     <br/>
-    <blockquote style="background-color:eeeeee; padding: 14px">
-        <p>
-            Equations (20) and (22) are undefined when $\cos\theta=0$, i.e. when the pole is horizontal. They are retained to show the
-            algebraic elimination steps, but should not be used to evaluate the accelerations. Equations (19) and (23) provide the
-            corresponding nonsingular expressions.
-        </p>
-    </blockquote>
     <p>
-        Equations (19), (21), (23), and (24) leave $J$ unspecified so that different mass distributions can be modelled. Section 4
-        supplies the value for a uniform pole.
+        The denominator in (20) cannot vanish for physical parameters. Let $D$ denote that denominator. For $m_c>0$, $m>0$,
+        $r>0$, and $J\geq0$:
+    </p>
+    <br/>
+    \begin{align}
+
+        D
+        &= (mr^2+J)m_{\mathrm{tot}}-(mr\cos\theta)^2 \\[3ex]
+
+        &= mr^2\left(m_c+m\sin^2\theta\right)+J(m_c+m) \\[3ex]
+
+        &> 0.
+
+    \end{align}
+    <br/>
+    <p>
+        The strictly positive term $mr^2m_c$ establishes the final inequality. Thus (20) remains defined when the pole is upright or
+        downward, where $\cos^2\theta=1$, and when it is horizontal, where $\cos^2\theta=0$. The denominator $mr^2+J$ in (19) is
+        also positive under the same conditions.
+    </p>
+    <p>
+        Equations (19) and (20) leave $J$ unspecified so that different mass distributions can be modelled. Section 4 supplies the value
+        for a uniform pole. The simultaneous equations can also be eliminated in the opposite order to obtain a closed expression for
+        $\ddot\theta$. That algebraically equivalent route is not developed here because the cart-acceleration-first sequence is used
+        throughout the remainder of the paper; Appendix D derives the alternative form where it is needed for direct comparison with Barto et al.
     </p>
 
     <blockquote style="background-color:eeeeee; padding: 14px">
@@ -694,17 +735,13 @@
         </p>
         <ol>
             <li>
-                Evaluate equation (24) to obtain $\ddot x$.
+                Evaluate equation (20) to obtain $\ddot x$.
             </li>
             <br/>
             <li>
-                Substitute that value into equation (23) to obtain $\ddot\theta$.
+                Substitute that value into equation (19) to obtain $\ddot\theta$.
             </li>
         </ol>
-        <p>
-            Alternatively, equation (21) can be evaluated first and its result substituted into equation (19). Equations (21) and (24)
-            can also be evaluated independently, but doing so repeats some of the same intermediate calculations.
-        </p>
     </blockquote>
     <br/>
 
@@ -724,7 +761,7 @@
     </p>
     <p>
         Sections 3.7.1 and 3.7.2 first derive Coulomb-friction models, then consider simpler alternatives. The linear damping models in
-        equations (34) and (40) are the models adopted for the recommended equations in section 5; the other models remain available when
+        equations (26) and (32) are the models adopted for the recommended equations in section 5; the other models remain available when
         their different physical assumptions are appropriate.
     </p>
     <p>
@@ -753,7 +790,7 @@
         Cart-track sliding friction as defined by Coulomb's law is given by:
     </p>
     <br/>
-    $$ F_f = -\mu_c N_c \sgn(\dot x) \tag{29}$$
+    $$ F_f = -\mu_c N_c \sgn(\dot x) \tag{21}$$
     <br/>
     <p>
         Here $N_c$ is the upward normal reaction exerted by the track on the cart, and $\mu_c$ is the dimensionless coefficient of friction
@@ -763,7 +800,7 @@
     <br/>
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (29) assumes that the cart remains in contact with the track. If the pole's motion produces enough upward force to reduce
+            Equation (21) assumes that the cart remains in contact with the track. If the pole's motion produces enough upward force to reduce
             $N_c$ to zero, the cart loses contact with the track and this contact-friction model ceases to apply. A negative value of $N_c$ is
             therefore outside the model's valid domain.
         </p>
@@ -771,16 +808,20 @@
     <br/>
 
     <p>
-        The upward normal reaction exerted by the track on the cart balances the combined weight of the cart and pole together with the varying
-        vertical force resulting from motion of the pole.
+        To determine $N_c$, write the vertical dynamic-equilibrium balance for the combined cart-pole system. Positive vertical force is
+        upward, so the external terms are the upward track reaction $N_c$, the downward combined weight $m_{\mathrm{tot}}g$, and the
+        pole's vertical inertial-force component $(\mathbf{F}^i_G)_y$ from equation (11). The cart has no vertical acceleration, and the
+        internal pivot forces cancel when the cart and pole are considered together. Therefore
     </p>
     <br/>
 
     \begin{align}
 
-        N_c &= mg + m_c g - (\mathbf{F}^i_G)_y \\[3ex]
+        N_c - m_{\mathrm{tot}} g + (\mathbf{F}^i_G)_y &= 0 \\[3ex]
 
-        N_c &= m_{\mathrm{tot}} g - mr \left[ \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right] \tag{30} \\[3ex]
+        N_c &= m_{\mathrm{tot}} g - (\mathbf{F}^i_G)_y \\[3ex]
+
+        N_c &= m_{\mathrm{tot}} g - mr \left[ \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right] \tag{22} \\[3ex]
 
     \end{align}
     <br/>
@@ -788,20 +829,20 @@
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
             When the pole is upright, the $\dot\theta^2$ term represents the pole mass pulling upward on the cart as it moves around the pivot.
-            This reduces the upward reaction required from the track, as indicated by its negative sign in equation (30).
+            This reduces the upward reaction required from the track, as indicated by its negative sign in equation (22).
         </p>
     </blockquote>
     <br/>
     <p>
-        Substituting (30) into (29):
+        Substituting (22) into (21):
     </p>
     <br/>
 
-    $$ F_f = -\mu_c \left[m_{\mathrm{tot}} g - mr \left( \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right)\right] \sgn(\dot x) \tag{31} $$
+    $$ F_f = -\mu_c \left[m_{\mathrm{tot}} g - mr \left( \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right)\right] \sgn(\dot x) \tag{23} $$
     <br/>
     <p>
-        Equation (31) applies only while its bracketed normal reaction is nonnegative. It is also inconvenient for direct simulation because
-        it contains $\ddot\theta$, one of the unknown accelerations being calculated. Substituting (31) into the equations of motion makes
+        Equation (23) applies only while its bracketed normal reaction is nonnegative. It is also inconvenient for direct simulation because
+        it contains $\ddot\theta$, one of the unknown accelerations being calculated. Substituting (23) into the equations of motion makes
         $F_f$ and $\ddot\theta$ mutually dependent, so they must be solved together rather than evaluated in a simple sequence. The following
         approximations avoid this additional simultaneous coupling.
     </p>
@@ -810,45 +851,46 @@
     <p>
         Alternatively, if the pole mass is small relative to the cart mass and the pole's angular velocity and acceleration remain moderate,
         the motion-dependent part of the normal reaction will be small compared with the combined weight $m_{\mathrm{tot}}g$. We can then approximate
-        (31) by omitting that motion-dependent term:
+        (23) by omitting that motion-dependent term:
     </p>
     <br/>
-    $$ F_f = -\mu_c m_{\mathrm{tot}} g \sgn(\dot x) \tag{32} $$
+    $$ F_f = -\mu_c m_{\mathrm{tot}} g \sgn(\dot x) \tag{24} $$
     <br/>
     <p>
-        Noting that if the pendulum is being successfully balanced, its angle will tend to vary only slightly and with moderate angular 
-        velocity, i.e. this approximate normal force will only deviate significantly from the true force if the pendulum is swinging 
-        wildly. If the pendulum does happen to swing with high angular velocity then perhaps a more appropriate normal force approximation 
-        is based on the weight of the cart only, not including the pole.
+        Equation (24) uses the static combined weight as a constant effective load. If the omitted motion-dependent term is not small,
+        equation (22) shows that the true track reaction can be either less than or greater than $m_{\mathrm{tot}}g$, depending on the
+        pole's angle, angular velocity, and angular acceleration. High angular velocity alone therefore does not make the cart weight
+        $m_cg$ a generally more accurate approximation. It is simply another possible constant effective load:
     </p>
     <br/>
-    $$ F_f = -\mu_c m_c g \sgn(\dot x) \tag{33} $$
+    $$ F_f = -\mu_c m_c g \sgn(\dot x) \tag{25} $$
 
     <br/>
     <p>
-        Thus, in general, a constant magnitude with a sign opposite to the cart's direction of motion is a reasonable approximation for
-        the cart-track friction force.
+        Equation (25) is not derived from the dynamic reaction; it selects the lower constant load $m_cg$. More generally, a model may use
+        a constant effective load $N_{c,\mathrm{eff}}$ in $F_f=-\mu_cN_{c,\mathrm{eff}}\sgn(\dot x)$. Its value should be chosen from
+        measurements or calibrated for the intended operating regime. A constant magnitude can be a useful simplification when load
+        variation is unimportant, but it is an empirical approximation rather than a generally accurate replacement for (23).
     </p>
     <h5>Linear Damping Model (Adopted)</h5>
     <p>
-        However, a constant friction force based on the sign of the velocity term is not conducive to simulation of the cart-pole system. This
-        is because simulation requires use of a numerical method (see §6) to obtain updates to the model state variables (i.e. the position and
-        velocity of both the cart and the pole) at successive discrete timesteps, and such numerical methods are based on calculating the gradient 
-        (i.e. instantaneous rate of change) of each state variable and projecting those gradients forward in time to obtain a new model state 
-        one timestep in the future. The use of a constant friction term that changes sign only, results in a discontinuity in the gradients 
-        about velocity zero, and this discontinuity greatly impedes the ability of any numerical method to accurately project forward to the 
-        correct state at the next timestep.
+        The sign term in a Coulomb model makes the right-hand side discontinuous at zero velocity. A simple fixed-step integrator for a
+        smooth ordinary differential equation, such as the Euler and Runge-Kutta methods used in section 6, can step across a zero crossing
+        without locating it. The friction force may then retain the old sign for part of that timestep and incorrectly accelerate rather
+        than retard the cart.
     </p>
     <p>
-        For example, if the velocity zero crossing occurs halfway between two timesteps, then the friction force may be applied in the wrong
-        direction for the latter half of the timestep interval, thus propelling the cart rather than retarding its motion. As such, a friction
-        force that is proportional to velocity is a more practical approximation, as it results in a continuous gradient about zero velocity:
+        This is not a limitation of every numerical method. Dry friction can instead be handled with zero-crossing event detection,
+        explicit switching between sticking and sliding regimes, or a nonsmooth integration method. Those approaches are outside this
+        paper's fixed-step smooth-ODE workflow. For that workflow we adopt velocity-proportional damping, which is continuous at zero:
     </p>
     <br/>
-    $$ F_f = -b_c \dot x \tag{34} $$
+    $$ F_f = -b_c \dot x \tag{26} $$
     <br/>
     <p>
         Here $b_c$ is a linear damping coefficient, with units of force per velocity (N s/m, i.e. newton-seconds per metre).
+        Equation (26) is a smooth damping model; it does not reproduce the speed-independent magnitude or sticking behaviour of Coulomb
+        friction. Its coefficient should be obtained from measurements or calibrated for the intended system.
     </p>
 
     <h5>Wheel-Bearing Interpretation (Optional)</h5>
@@ -856,7 +898,7 @@
         A related velocity-proportional model treats cart-track resistance as rotational damping in the cart's wheel bearings:
     </p>
     <br/>
-    $$ F_f = -b_w \frac{\dot x}{r_w^2} \tag{34-R}$$
+    $$ F_f = -b_w \frac{\dot x}{r_w^2} \tag{26-R}$$
     <br/>
     <p>
         Here $b_w$ is a rotational damping coefficient for the wheel bearings, with units of moment per angular velocity. Dividing cart
@@ -869,32 +911,45 @@
     <h4>3.7.2 Pivot Friction</h4>
     <h5>Coulomb Model</h5>
     <p>
-        The joint that connects the pole to the cart will also exhibit friction, resulting in an additional moment (rotational force)
+        The joint that connects the pole to the cart will also exhibit friction, resulting in an additional friction moment
         that retards rotation of the pole. This friction is the result of surface contact within the joint, and as such this rotational 
         friction can also be modelled with Coulomb's Law.
     </p>
     <br/>
-    $$ M_f = \mu_p r_p |\mathbf{N}_P|\sgn(\dot\theta) \tag{35}$$
+    $$ M_f = \mu_p r_p |\mathbf{N}_P|\sgn(\dot\theta) \tag{27}$$
     <br/>
 
     <p>
         Here $M_f$ is the signed moment of friction, $\mu_p$ is the dimensionless Coulomb coefficient of friction at the pivot, $r_p$ is
-        an effective friction radius, and $\mathbf{N}_P$ is the normal-force vector at point P
-        between the pole and the cart. Note that a positive (clockwise) angular velocity will result in a positive (anticlockwise) torque/moment
+        an effective friction radius, and $\mathbf{N}_P$ is the resultant pivot reaction exerted by the pole on the cart at P. Its magnitude
+        is used here as an effective bearing load for the Coulomb model. Note that a positive (clockwise) angular velocity will result in a
+        positive (anticlockwise) friction moment
         (see the conventions in table 1), hence no minus sign is required. The product $\mu_p|\mathbf{N}_P|$ is the tangential friction-force magnitude,
         and multiplication by $r_p$ converts that force into a moment.
     </p>
-    <p> 
-        The normal force in this case is a force with varying direction, i.e. the internal surfaces within the joint that meet under force depend 
-        on the angle of the pole and the direction of the force being applied by the pole onto the cart. As such $\mathbf{N}_P$ should be considered to be
-        a vector. Here we treat the x and y components of that vector separately:
+    <p>
+        The cart exerts the equal-and-opposite force $-\mathbf{N}_P$ on the pole. Applying dynamic equilibrium to the pole alone, its
+        horizontal and vertical force-component balances are therefore
     </p>
     <br/>
     \begin{align}
 
-        (\mathbf{N}_P)_x &= (\mathbf{F}^i_G)_x  \tag{36} \\[3ex]
+        -(\mathbf{N}_P)_x + (\mathbf{F}^i_G)_x &= 0 \\[3ex]
 
-        (\mathbf{N}_P)_y &= (\mathbf{F}^i_G)_y - mg \tag{37}
+        -(\mathbf{N}_P)_y - mg + (\mathbf{F}^i_G)_y &= 0.
+
+    \end{align}
+    <br/>
+
+    <p>
+        Solving these balances for the pole-on-cart reaction components gives
+    </p>
+    <br/>
+    \begin{align}
+
+        (\mathbf{N}_P)_x &= (\mathbf{F}^i_G)_x  \tag{28} \\[3ex]
+
+        (\mathbf{N}_P)_y &= (\mathbf{F}^i_G)_y - mg \tag{29}
 
     \end{align}
     <br/>
@@ -908,20 +963,23 @@
 
         |\mathbf{N}_P| &= \sqrt{[(\mathbf{N}_P)_x]^2 + [(\mathbf{N}_P)_y]^2} \\[3ex]
 
-        |\mathbf{N}_P| &= \left[\left(mr\dot\theta^2\sin\theta -mr\ddot\theta\cos\theta -m\ddot x \right)^2 + \left(mr \ddot\theta \sin\theta + mr \dot\theta^2 \cos\theta -mg \right)^2\right]^\frac{1}{2} \tag{38} \\[3ex]
+        |\mathbf{N}_P| &= \left[\left(mr\dot\theta^2\sin\theta -mr\ddot\theta\cos\theta -m\ddot x \right)^2 + \left(mr \ddot\theta \sin\theta + mr \dot\theta^2 \cos\theta -mg \right)^2\right]^\frac{1}{2} \tag{30} \\[3ex]
 
     \end{align}
     <br/>
     <h5>Simplified Coulomb Approximation (Optional)</h5>
     <p>
-        As with cart-track friction we may wish to employ a simpler approximation of cart-pole friction by replacing the normal force equation
-        with a constant normal force. In this case the average normal force depends strongly on the system dynamics, for example
-        whether the pole remains balanced or swings wildly. As such there is no obvious choice for a single constant normal force that is
-        reasonable in all scenarios. In light of this a positive value somewhere in the interval $(0,mg]$ is the next best option, e.g.:
+        As with cart-track friction, we may replace the varying pivot-reaction magnitude with a constant effective bearing load
+        $N_{p,\mathrm{eff}}$. There is no universal value because the reaction depends on the cart and pole motion. It should be measured
+        or calibrated for the intended regime. Equation (31) illustrates the particular choice $N_{p,\mathrm{eff}}=mg/2$:
     </p>
     <br/>
-    $$ M_f = \mu_p r_p \frac{mg}{2} \sgn(\dot\theta) \tag{39}$$
+    $$ M_f = \mu_p r_p \frac{mg}{2} \sgn(\dot\theta) \tag{31}$$
     <br/>
+
+    <p>
+        The factor $1/2$ is illustrative, not derived; an appropriate effective load may be smaller or larger for a particular system.
+    </p>
 
     <h5>Linear Damping Model (Adopted)</h5>
     <p>
@@ -929,7 +987,7 @@
         This is consistent with viscous damping in a lubricated bearing and provides a continuous alternative to Coulomb friction:
     </p>
     <br/>
-    $$ M_f = b_p \dot\theta \tag{40} $$
+    $$ M_f = b_p \dot\theta \tag{32} $$
     <br/>
     <p>
         For multiple poles, each pivot may have its own damping coefficient. We therefore use the indexed form
@@ -938,73 +996,130 @@
     <br/>
 
     <p>
-        As discussed in the opening of section 3.7, this model is more consistent with a lubricated ball bearing joint, which we may consider to be more
-        appropriate in situations where high angular velocities are expected, perhaps in the hundreds or thousands of
-        <a href="https://en.wikipedia.org/wiki/Revolutions_per_minute">rpm</a> range, such as in a motor car engine.
         Here $b_p$ is a linear rotational damping coefficient, with units of moment per angular velocity (N m s/rad, i.e.
-        newton-metre-seconds per radian).
+        newton-metre-seconds per radian). This model is consistent with viscous damping in a lubricated bearing over a suitable range of
+        speed and load. In a physical model, $b_p$ should be obtained from bearing data or fitted to measured angular-decay behaviour.
     </p>
     <h5>Combined Damping and Coulomb Model (Optional)</h5>
     <p>
-        We could also choose to extend equation (40) with a normal force term, as the force being applied through the bearing will affect 
-        its behaviour. E.g. perhaps one reasonable choice is:
+        A phenomenological model may superimpose the velocity-proportional and load-dependent Coulomb terms:
     </p>
     <br/>
-    $$ M_f = b_p \dot\theta + \mu_p r_p |\mathbf{N}_P| \sgn(\dot\theta) \tag{41} $$
+    $$ M_f = b_p \dot\theta + \mu_p r_p |\mathbf{N}_P| \sgn(\dot\theta) \tag{33} $$
     <br/>
     <p>
-        This combines the velocity-proportional damping and Coulomb-friction models. Such independent linear terms may be appropriate for low
-        forces, whereas high forces may cause the bearing to distort, resulting in non-linear changes in friction that also affect the damping term.
+        This superposition is a modelling assumption, not a general bearing law. The coefficients and effective radius should be calibrated
+        together over the intended operating range; a more detailed bearing model may be needed when friction varies nonlinearly with load
+        or speed.
     </p>
     <p>
-        Overall we expect the forces through the pole's pivot joint to be minimal and to have a minimal effect on joint friction. Furthermore,
-        the use of a friction moment based only on the sign of the angular velocity will result in a discontinuity in the equations of motion (as
-        discussed above in relation to the cart-track friction), therefore we prefer a friction moment proportional to angular velocity as given
-        by equation (40).
+        For the recommended equations we use the linear moment (32), which is physically plausible for a lubricated joint and compatible
+        with the intended fixed-step smooth-ODE integration. The Coulomb and combined alternatives remain available when their additional
+        parameters and nonsmooth behaviour are important to the simulation.
     </p>
     <p>
-        As a final alternative, we may consider pivot joint friction to be so low as to be inconsequential, especially if cart-track friction
-        is being modelled, i.e. so long as there is friction somewhere in the model.
+        As a final alternative, pivot friction may be set to zero when bearing losses are negligible relative to the required modelling
+        accuracy. Cart damping is not a general substitute: cart and pivot damping act on different generalized velocities, $\dot x$ and
+        $\dot\theta$, even though the cart and pole motions are coupled.
     </p>
     <br/>
     <br/>
 
     <h4>3.7.3 Equations of Motion with Friction</h4>
     <p>
-        The force equilibrium equations (12) and (18) can be extended to include the friction force $F_f$ and friction moment $M_f$, giving the
+        The horizontal-force balance (12) and moment balance (18) can be extended to include the friction force $F_f$ and friction moment $M_f$, giving the
         following equations of motion. At this stage $F_f$ and $M_f$ may be supplied by any of the models above. Section 5 substitutes the
-        adopted linear damping models from equations (34) and (40). These are equations (19), (21), (23), and (24) extended to incorporate
-        friction terms:
+        adopted linear damping models from equations (26) and (32). With friction included, the two balances used in section 3.6 become:
     </p>
     <br/>
 
-    <p>Equation (19) extended to include friction:</p>
+    \begin{align}
 
-    $$ \ddot x = \frac{f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta + F_f}{m_{\mathrm{tot}}} \tag{19-F} $$
+        m_{\mathrm{tot}}\ddot x + mr\ddot\theta\cos\theta &= f + mr\dot\theta^2\sin\theta + F_f \\[3ex]
+
+        (mr^2+J)\ddot\theta + mr\ddot x\cos\theta &= mgr\sin\theta - M_f
+
+    \end{align}
+    <br/>
+    <p>
+        Rearranging the second balance gives the friction-extended form of (19):
+    </p>
+    <br/>
+    \begin{align}
+
+        (mr^2+J)\ddot\theta &= mr(g\sin\theta - \ddot x\cos\theta) - M_f \\[3ex]
+
+        \ddot\theta &= \frac{mr(g\sin\theta - \ddot x \cos\theta) - M_f}{mr^2+J} \tag{34}
+
+    \end{align}
+    <br/>
+    <p>
+        Substitute (34) into the first balance, multiply by $mr^2+J$, expand, and collect the terms containing $\ddot x$:
+    </p>
+    <br/>
+    \begin{align}
+
+        m_{\mathrm{tot}}\ddot x + mr\cos\theta
+        \left[\frac{mr(g\sin\theta-\ddot x\cos\theta)-M_f}{mr^2+J}\right]
+        &= f + mr\dot\theta^2\sin\theta + F_f \\[3ex]
+
+        (mr^2+J)m_{\mathrm{tot}}\ddot x
+        +(mr)^2g\sin\theta\cos\theta
+        -(mr\cos\theta)^2\ddot x
+        -mrM_f\cos\theta
+        &= (mr^2+J)(f+mr\dot\theta^2\sin\theta+F_f) \\[3ex]
+
+        \left[(mr^2+J)m_{\mathrm{tot}}-(mr\cos\theta)^2\right]\ddot x
+        &= (mr^2+J)(f+mr\dot\theta^2\sin\theta+F_f) \\
+        &\quad -(mr)^2g\sin\theta\cos\theta+mrM_f\cos\theta
+
+    \end{align}
     <br/>
 
-    <p>Equation (21) extended to include friction:</p>
-
-    $$ \ddot\theta = \frac{m_{\mathrm{tot}} m g r\sin\theta - mr\cos\theta (f + mr\dot\theta^2\sin\theta + F_f) - m_{\mathrm{tot}} M_f}{(mr^2+J)m_{\mathrm{tot}} - (mr\cos\theta)^2} \tag{21-F} $$
+    $$
+        \ddot x =
+        \frac{
+            \begin{aligned}
+                &(mr^2+J) \\
+                &\quad \cdot(f+mr\dot\theta^2\sin\theta+F_f) \\
+                &\quad -(mr)^2g\sin\theta\cos\theta+mrM_f\cos\theta
+            \end{aligned}
+        }{(mr^2+J)m_{\mathrm{tot}}-(mr\cos\theta)^2} \tag{35}
+    $$
     <br/>
-
-    <p>Equation (23) extended to include friction:</p>
-
-    $$ \ddot\theta = \frac{mr(g\sin\theta - \ddot x \cos\theta) - M_f}{mr^2+J} \tag{23-F} $$
-    <br/>
-
-    <p>Equation (24) extended to include friction:</p>
-
-    $$ \ddot x = \frac{(mr^2+J)(f + mr\dot\theta^2 \sin\theta + F_f) - (mr)^2g\sin\theta\cos\theta + mrM_f\cos\theta}{(mr^2+J)m_{\mathrm{tot}} - (mr\cos\theta)^2} \tag{24-F} $$
-    <br/>
+    <p>
+        The evaluation order remains the same: evaluate (35) to obtain $\ddot x$, then substitute that value into (34) to obtain
+        $\ddot\theta$.
+    </p>
     <br/>
 
     <h3>3.8 Multiple Poles</h3>
     <p>
-        The task of balancing the inverted pendulum can be made more difficult by attaching a second pendulum to the cart. This new two-pole
-        task becomes increasingly difficult as the two pole lengths approach the same length, becoming impossible when they have identical 
-        lengths. Extending the task to three or more poles provides a further option for increasing task difficulty in a different way. Here 
-        we derive the equations of motion for $N$ poles.
+        The task of balancing an inverted pole can be made more difficult by attaching additional poles to the cart. Here the multiple-pole
+        model consists of $N$ separate, unjointed poles. Each pole is attached directly to the same cart by its own pivot; the poles are not
+        connected to one another as they would be in a serial double pendulum. Each pivot's horizontal coordinate is the cart coordinate $x$
+        plus a fixed offset, so all pivots have the cart acceleration $\ddot x$. Pole $i$ has its own angle, angular motion, mass,
+        centre-of-mass distance, body inertia, and pivot friction moment. Figure 2 shows the two-pole instance of this topology.
+    </p>
+
+    <figure>
+        <br/>
+        <img src="cart-multiple-pole-model.svg" alt="Topology schematic of two separate poles of unequal illustrated lengths attached directly to the same cart by pivots P1 and P2. Each pole extends beyond its centre of mass G1 or G2; dimension lines mark the distances r1 and r2 from pivot to centre of mass. The poles have separate angles theta1 and theta2 and are not joined to each other." />
+        <br/>
+        <figcaption><b>Figure 2.</b><br/>Two-pole instance of the general $N$-pole model. Both pivots move with the same cart, but the poles are not joined to one another. The poles are drawn with different illustrative lengths, and each centre of mass $G_i$ lies partway along its pole. The distance $r_i=P_iG_i$ need not be half the pole's full physical length.</figcaption>
+    </figure>
+    <br/>
+
+    <p>
+        The two-pole task generally becomes more difficult as the pole lengths approach one another, because the poles respond on increasingly
+        similar timescales. For two dynamically identical equal-length poles, the near-upright difference between their angular states cannot
+        be controlled through the cart motion [5]. There is a symmetric exception: if both poles have the same angle and angular velocity,
+        they remain synchronized, so the cart only has to control their shared motion. Thus the equal-length system cannot in general be
+        stabilized from arbitrary independent pole states; it is not impossible for every initial state. Three or more poles provide
+        further ways to increase the task's difficulty. Here we derive the equations of motion for the general $N$-pole model.
+    </p>
+    <p>
+        Throughout this section, $i=1,\ldots,N$ identifies a pole, and $\sum_i$ is shorthand for $\sum_{i=1}^{N}$.
     </p>
     <p>
         We first return to the frictionless balances used in sections 3.4-3.6; friction terms are added again after the frictionless
@@ -1015,7 +1130,7 @@
     </p>
     <br/>
     
-    $$ \tilde{F_i} = -m_i \left[r_i \ddot\theta_i \cos\theta_i - r_i \dot\theta^2_i \sin\theta_i + \ddot x \right] \tag{42} $$
+    $$ \tilde{F_i} = -m_i \left[r_i \ddot\theta_i \cos\theta_i - r_i \dot\theta_i^2 \sin\theta_i + \ddot x \right] \tag{36} $$
     <br/>
 
     <p>
@@ -1027,7 +1142,7 @@
 
         f -m_c\ddot x + \sum_i \tilde{F_i} &= 0 \\[3ex]
 
-        m_c\ddot x - \sum_i \tilde{F_i} &= f \tag{43}
+        m_c\ddot x - \sum_i \tilde{F_i} &= f \tag{37}
 
     \end{align}
     <br/>
@@ -1041,7 +1156,7 @@
 
         m_i r_i (r_i \ddot\theta_i + \ddot x \cos\theta_i ) -m_i g r_i\, \sin\theta_i + J_i \ddot\theta_i = 0 \\[3ex]
 
-        (m_i r_i^2 + J_i) \ddot\theta_i + m_i r_i \ddot x \cos\theta_i -m_i g r_i\, \sin\theta_i = 0 \tag{44}
+        (m_i r_i^2 + J_i) \ddot\theta_i + m_i r_i \ddot x \cos\theta_i -m_i g r_i\, \sin\theta_i = 0 \tag{38}
 
     \end{align}
     <br/>
@@ -1052,30 +1167,30 @@
     </p>
 
     <p>
-        Rearranging (43) to give $\ddot x$:
+        Rearranging (37) to give $\ddot x$:
     </p>
     \begin{align}
 
         m_c\ddot x - \sum_i \tilde{F_i} &= f \\[3ex]
 
-        m_c\ddot x + \sum_i \left[m_i \left(r_i \ddot\theta_i \cos\theta_i - r_i \dot\theta^2_i \sin\theta_i + \ddot x \right)\right] &= f \\[3ex]
+        m_c\ddot x + \sum_i \left[m_i \left(r_i \ddot\theta_i \cos\theta_i - r_i \dot\theta_i^2 \sin\theta_i + \ddot x \right)\right] &= f \\[3ex]
 
-        m_c\ddot x + \sum_i \left[m_i r_i \left( \ddot\theta_i \cos\theta_i - \dot\theta^2_i \sin\theta_i \right)\right] + \ddot x \sum_i m_i &= f \\[3ex]
+        m_c\ddot x + \sum_i \left[m_i r_i \left( \ddot\theta_i \cos\theta_i - \dot\theta_i^2 \sin\theta_i \right)\right] + \ddot x \sum_i m_i &= f \\[3ex]
 
-        m_c\ddot x + \ddot x \sum_i m_i &= f - \sum_i \left[m_i r_i \left( \ddot\theta_i \cos\theta_i - \dot\theta^2_i \sin\theta_i \right)\right] \\[3ex]
+        m_c\ddot x + \ddot x \sum_i m_i &= f - \sum_i \left[m_i r_i \left( \ddot\theta_i \cos\theta_i - \dot\theta_i^2 \sin\theta_i \right)\right] \\[3ex]
 
-        \ddot x &= \frac{f - \sum_i \left[m_i r_i \left( \ddot\theta_i \cos\theta_i - \dot\theta^2_i \sin\theta_i \right)\right]}{m_c + \sum_i m_i} \tag{45} \\[3ex]
+        \ddot x &= \frac{f - \sum_i \left[m_i r_i \left( \ddot\theta_i \cos\theta_i - \dot\theta_i^2 \sin\theta_i \right)\right]}{m_c + \sum_i m_i} \tag{39} \\[3ex]
 
     \end{align}
     <br/>
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (45) is essentially (19) extended to multiple poles.
+            Equation (39) is the horizontal balance rearranged for a cart with multiple poles, before the angular accelerations are eliminated.
         </p>
     </blockquote>
     <br/>
     <p>
-        Rearranging (44) to give $\ddot\theta$:
+        Rearranging (38) to give $\ddot\theta$:
     </p>
     <br/>
 
@@ -1087,24 +1202,24 @@
 
         (m_i r_i^2+J_i) \ddot\theta_i &= m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i) \\[3ex]
 
-        \ddot\theta_i &= \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i)}{m_i r_i^2+J_i} \tag{46} \\[3ex]
+        \ddot\theta_i &= \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i)}{m_i r_i^2+J_i} \tag{40} \\[3ex]
 
     \end{align}
     <br/>
 
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (46) is (23) with the addition of pole index subscripts.
+            Equation (40) is (19) with the addition of pole index subscripts.
         </p>
     </blockquote>
     <br/>
     <p>
-        Substituting (46) into (45):
+        Substituting (40) into (39):
     </p>
     <br/>
     \begin{align}
 
-        \ddot x &= \frac{f - \sum_i \Biggl[m_i r_i \left( \left[ \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i)}{m_i r_i^2+J_i} \right] \cos\theta_i - \dot\theta^2_i \sin\theta_i \right) \Biggr]}{m_c + \sum_i m_i} \\[3ex]
+        \ddot x &= \frac{f - \sum_i \Biggl[m_i r_i \left( \left[ \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i)}{m_i r_i^2+J_i} \right] \cos\theta_i - \dot\theta_i^2 \sin\theta_i \right) \Biggr]}{m_c + \sum_i m_i} \\[3ex]
 
         \ddot x &= \frac{f - g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) + \ddot x\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i \right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right)}{m_c + \sum_i m_i} \\[3ex]
 
@@ -1122,29 +1237,152 @@
 
         \left[m_{\mathrm{tot}} - \sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i \right)\right] \ddot x &= f - g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right) \\[3ex]
 
-        \ddot x &= \frac{f - g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right)}{m_{\mathrm{tot}} - \sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i \right)} \tag{47} \\[3ex]
+        \ddot x &= \frac{f - g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right)}{m_{\mathrm{tot}} - \sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i \right)} \tag{41} \\[3ex]
 
     \end{align}
     <br/>
+    <p>
+        This multiple-pole denominator is also strictly positive for physical parameters. For every pole with $m_i>0$, $r_i>0$, and
+        $J_i\geq0$, the denominator $m_i r_i^2+J_i$ is at least $m_i r_i^2$, and $0\leq\cos^2\theta_i\leq1$. Therefore
+    </p>
+    <br/>
+    \begin{align}
+
+        0 < \frac{(m_i r_i)^2}{m_i r_i^2+J_i} &\leq m_i \\[3ex]
+
+        \frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i &\leq m_i.
+
+    \end{align}
+    <br/>
+    <p>
+        Therefore, using $m_{\mathrm{tot}}=m_c+\sum_i m_i$ and $m_c>0$, the denominator $D_N$ of (41) satisfies
+    </p>
+    <br/>
+    \begin{align}
+
+        D_N
+        &= m_{\mathrm{tot}}-\sum_i\left(
+        \frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i\right) \\[3ex]
+
+        &\geq m_c+\sum_i m_i-\sum_i m_i \\[3ex]
+
+        &= m_c > 0.
+
+    \end{align}
+    <br/>
+    <p>
+        Hence (41), and the friction-extended equation (42) below, are defined for every combination of pole angles in this physical
+        parameter domain. Each denominator $m_i r_i^2+J_i$ in (40) is positive as well.
+    </p>
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
             This presents the following evaluation procedure for a cart with multiple poles:
         </p>
         <ol>
-            <li>Evaluate (47) to obtain $\ddot x$</li><br/>
-            <li>Evaluate (46) separately for each of the $N$ poles (using the previously calculated value for $\ddot x$) to obtain each of the $\ddot\theta_i$</li>
+            <li>Evaluate (41) to obtain $\ddot x$</li><br/>
+            <li>Evaluate (40) separately for each of the $N$ poles (using the previously calculated value for $\ddot x$) to obtain each of the $\ddot\theta_i$</li>
         </ol>
     </blockquote>
     <br/>
 
     <p>
-        If we include friction terms in the equilibrium equations (43) and (44), and repeat the same derivation steps, we obtain:
+        We now add the signed cart-track friction force $F_f$ and the signed pivot friction moment $M_{f,i}$. The cart friction force
+        appears on the applied-force side of the horizontal balance, while the pivot friction moment appears in the moment balance for
+        pole $i$:
     </p>
+    <br/>
+    \begin{align}
 
+        m_c\ddot x-\sum_i\tilde F_i &= f+F_f \\[3ex]
+
+        (m_i r_i^2+J_i)\ddot\theta_i+m_i r_i\ddot x\cos\theta_i
+        &=m_i g r_i\sin\theta_i-M_{f,i}
+
+    \end{align}
     <br/>
-    $$ \ddot x = \frac{f - g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right) + \sum_i \left( \cfrac{m_i r_i M_{f,i} \cos\theta_i}{m_i r_i^2+J_i} \right) + F_f}{m_{\mathrm{tot}} - \sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i \right)} \tag{48} $$
+    <p>
+        Rearranging the pole balance gives the angular-acceleration expression that will be used in the cart balance:
+    </p>
     <br/>
-    $$ \ddot\theta_i = \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i) - M_{f,i}}{m_i r_i^2+J_i} \tag{49} $$
+    \begin{align}
+
+        (m_i r_i^2+J_i)\ddot\theta_i
+        &=m_i r_i(g\sin\theta_i-\ddot x\cos\theta_i)-M_{f,i} \\[3ex]
+
+        \ddot\theta_i
+        &=\frac{m_i r_i(g\sin\theta_i-\ddot x\cos\theta_i)-M_{f,i}}
+        {m_i r_i^2+J_i}
+
+    \end{align}
+    <br/>
+    <p>
+        Expanding the horizontal balance as in equations (37)-(39), but retaining $F_f$, gives:
+    </p>
+    <br/>
+    \begin{align}
+
+        m_{\mathrm{tot}}\ddot x
+        &=f+F_f-\sum_i\left[m_i r_i
+        (\ddot\theta_i\cos\theta_i-\dot\theta_i^2\sin\theta_i)\right]
+
+    \end{align}
+    <br/>
+    <p>
+        Substitute the angular-acceleration expression above. Expanding the outer minus sign shows explicitly why the $M_{f,i}$ term
+        enters the cart equation with a plus sign:
+    </p>
+    <br/>
+    \begin{align}
+
+        m_{\mathrm{tot}}\ddot x
+        &=f+F_f-\sum_i\Biggl[m_i r_i\Biggl(
+        \left[\frac{m_i r_i(g\sin\theta_i-\ddot x\cos\theta_i)-M_{f,i}}
+        {m_i r_i^2+J_i}\right]\cos\theta_i
+        -\dot\theta_i^2\sin\theta_i\Biggr)\Biggr] \\[3ex]
+
+        &=f+F_f
+        -g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right)
+        +\ddot x\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i\right) \\
+        &\quad+\sum_i(m_i r_i\dot\theta_i^2\sin\theta_i)
+        +\sum_i\left(\frac{m_i r_iM_{f,i}\cos\theta_i}{m_i r_i^2+J_i}\right)
+
+    \end{align}
+    <br/>
+    <p>
+        Move the term containing $\ddot x$ to the left, factor out $\ddot x$, and divide by its coefficient:
+    </p>
+    <br/>
+    \begin{align}
+
+        \left[m_{\mathrm{tot}}-\sum_i\left(
+        \frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i\right)\right]\ddot x
+        &=f+F_f
+        -g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) \\
+        &\quad+\sum_i(m_i r_i\dot\theta_i^2\sin\theta_i)
+        +\sum_i\left(\frac{m_i r_iM_{f,i}\cos\theta_i}{m_i r_i^2+J_i}\right)
+
+    \end{align}
+    <br/>
+    $$
+        \ddot x=
+        \frac{
+            \begin{aligned}
+                &f+F_f
+                -g\sum_i\left(\frac{(m_i r_i)^2}{m_i r_i^2+J_i}\sin\theta_i\cos\theta_i\right) \\
+                &\quad+\sum_i(m_i r_i\dot\theta_i^2\sin\theta_i)
+                +\sum_i\left(\frac{m_i r_iM_{f,i}\cos\theta_i}{m_i r_i^2+J_i}\right)
+            \end{aligned}
+        }{
+            m_{\mathrm{tot}}-\sum_i\left(
+            \frac{(m_i r_i)^2}{m_i r_i^2+J_i}\cos^2\theta_i\right)
+        } \tag{42}
+    $$
+    <br/>
+    <p>
+        The angular-acceleration expression used in that substitution is the second equation in the evaluation sequence:
+    </p>
+    <br/>
+    $$ \ddot\theta_i = \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i) - M_{f,i}}{m_i r_i^2+J_i} \tag{43} $$
     <br/>
     <br/>
     <br/>
@@ -1168,55 +1406,159 @@
         pole of full length $L=2r$, this is:
     </p>
     <br/>
-    $$ J = \frac{1}{12}mL^2 = \frac{1}{3}mr^2 $$
+    $$ J = \frac{1}{12}mL^2 = \frac{1}{12}m(2r)^2 = \frac{4}{12}mr^2 = \frac{1}{3}mr^2 $$
     <br/>
 
     <p>
-        The total moment of inertia about the pivot is therefore $mr^2 + J = \frac{4}{3}mr^2$. Thus the uniform-pole
-        specialization is obtained by substituting $J = \frac{1}{3}mr^2$ into the general equations.
+        The $mr^2$ term in the general equations accounts for the offset between the pivot and the centre of mass. Adding the body moment
+        of inertia gives the total moment of inertia about the pivot:
+    </p>
+    <br/>
+    \begin{align}
+
+        mr^2+J &= mr^2+\frac{1}{3}mr^2 \\[3ex]
+
+               &= \frac{4}{3}mr^2
+
+    \end{align}
+    <br/>
+    <p>
+        Thus the uniform-pole specialization is obtained by substituting $J=\frac{1}{3}mr^2$, and hence
+        $mr^2+J=\frac{4}{3}mr^2$, into the general equations. For pole $i$ the same identities are
+        $J_i=\frac{1}{3}m_i r_i^2$ and $m_i r_i^2+J_i=\frac{4}{3}m_i r_i^2$.
     </p>
     <br/>
 
     <h3>4.2 Single Pole Equations for a Uniform Pole</h3>
     <p>
-        We now apply the above substitutions to equations (19-F), (21-F), (23-F), and (24-F), to give the equations for a single uniform pole
-        (including friction terms):
+        We now apply the above substitutions to the friction-extended equations from section 3.7.3, to give the recommended
+        cart-acceleration-first equations for a single uniform pole:
     </p>
     <br/>
-    <p>Equation (19-F) specialized for a uniform pole:</p>
+    <p>
+        Begin with the angular-acceleration equation (34), substitute $mr^2+J=\frac{4}{3}mr^2$, then factor $mr$ from the
+        numerator. A physical pole has $m>0$ and $r>0$, so this common factor is non-zero and can be cancelled from the numerator and
+        denominator:
+    </p>
+    <br/>
+    \begin{align}
 
-    $$ \ddot x = \frac{f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta + F_f}{m_{\mathrm{tot}}} \tag{50} $$
+        \ddot\theta
+        &= \frac{mr(g\sin\theta-\ddot x\cos\theta)-M_f}{mr^2+J} \\[3ex]
+
+        &= \frac{mr(g\sin\theta-\ddot x\cos\theta)-M_f}{\frac{4}{3}mr^2} \\[3ex]
+
+        &= \frac{mr\left(g\sin\theta-\ddot x\cos\theta-\cfrac{M_f}{mr}\right)}
+        {mr\left(\frac{4}{3}r\right)} \\[3ex]
+
+        &= \frac{g\sin\theta-\ddot x\cos\theta-\cfrac{M_f}{mr}}{\frac{4}{3}r} \tag{44}
+
+    \end{align}
     <br/>
 
-    <p>Equation (21-F) specialized for a uniform pole:</p>
-
-    $$ \ddot\theta = \frac{m_{\mathrm{tot}} g\sin\theta - \cos\theta (f + mr\dot\theta^2\sin\theta + F_f) - \cfrac{m_{\mathrm{tot}}M_f}{mr}}{\frac{4}{3} m_{\mathrm{tot}} r - mr\cos^2\theta} \tag{51} $$
+    <p>
+        For the cart-acceleration equation, let $N$ and $D$ denote the numerator and denominator of equation (35). Substituting
+        $mr^2+J=\frac{4}{3}mr^2$ into $N$ gives:
+    </p>
     <br/>
+    \begin{align}
 
-    <p>Equation (23-F) specialized for a uniform pole:</p>
+        N
+        &= \frac{4}{3}mr^2(f+mr\dot\theta^2\sin\theta+F_f)
+        -(mr)^2g\sin\theta\cos\theta+mrM_f\cos\theta \\[3ex]
 
-    $$ \ddot\theta = \frac{g\sin\theta - \ddot x \cos\theta - \cfrac{M_f}{mr}}{\frac{4}{3}r} \tag{52} $$
+        &= \frac{4}{3}mr^2\left(
+        f+mr\dot\theta^2\sin\theta+F_f
+        -\frac{3}{4}mg\sin\theta\cos\theta
+        +\frac{3M_f\cos\theta}{4r}\right)
+
+    \end{align}
     <br/>
+    <p>
+        The last two terms have been placed inside the parentheses by dividing each one by the outside factor
+        $\frac{4}{3}mr^2$. Applying the same substitution and factorization to $D$ gives:
+    </p>
+    <br/>
+    \begin{align}
 
-    <p>Equation (24-F) specialized for a uniform pole:</p>
+        D
+        &= \frac{4}{3}mr^2m_{\mathrm{tot}}-(mr\cos\theta)^2 \\[3ex]
 
-    $$ \ddot x = \frac{f + mr\dot\theta^2 \sin\theta + F_f - \frac{3}{4}mg\sin\theta\cos\theta + \cfrac{3M_f \cos\theta}{4r}}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} \tag{53} $$
+        &= \frac{4}{3}mr^2\left(
+        m_{\mathrm{tot}}-\frac{3}{4}m\cos^2\theta\right)
+
+    \end{align}
+    <br/>
+    <p>
+        Substituting these forms of $N$ and $D$ into $\ddot x=N/D$ reveals the same factor $\frac{4}{3}mr^2$ in the numerator and
+        denominator. It is non-zero because $m>0$ and $r>0$, so cancelling it produces the uniform-pole cart equation:
+    </p>
+    <br/>
+    \begin{align}
+
+        \ddot x
+        &= \frac{
+            \frac{4}{3}mr^2\left(
+            f+mr\dot\theta^2\sin\theta+F_f
+            -\frac{3}{4}mg\sin\theta\cos\theta
+            +\cfrac{3M_f\cos\theta}{4r}\right)
+        }{
+            \frac{4}{3}mr^2\left(
+            m_{\mathrm{tot}}-\frac{3}{4}m\cos^2\theta\right)
+        } \\[6ex]
+
+        &= \frac{f+mr\dot\theta^2\sin\theta+F_f-\frac{3}{4}mg\sin\theta\cos\theta
+        +\cfrac{3M_f\cos\theta}{4r}}
+        {m_{\mathrm{tot}}-\frac{3}{4}m\cos^2\theta} \tag{45}
+
+    \end{align}
     <br/>
     <br/>
 
     <h3>4.3 Multiple Pole Equations for Uniform Poles</h3>
     <p>
-        We now apply the above substitutions to equations (48) and (49), to give the equations for multiple uniform poles (including friction terms).
+        For multiple uniform poles, apply the indexed inertia identity from section 4.1 to every pole. The three fractional occurrences in
+        equation (42) reduce to two distinct simplifications (with $m_i>0$ and $r_i>0$):
     </p>
+    <br/>
+    \begin{align}
 
-    <p>Equation (48) specialized for uniform poles:</p>
+        \frac{(m_i r_i)^2}{m_i r_i^2+J_i}
+        &= \frac{m_i^2r_i^2}{\frac{4}{3}m_i r_i^2}
+         = \frac{3}{4}m_i \\[3ex]
+
+        \frac{m_i r_iM_{f,i}}{m_i r_i^2+J_i}
+        &= \frac{m_i r_iM_{f,i}}{\frac{4}{3}m_i r_i^2}
+         = \frac{3M_{f,i}}{4r_i}
+
+    \end{align}
     <br/>
-    $$ \ddot x = \frac{f - \frac{3}{4} g \sum_i\left(m_i\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right) + \frac{3}{4} \sum_i \left( \cfrac{M_{f,i} \cos\theta_i}{r_i} \right) + F_f}{m_{\mathrm{tot}} - \frac{3}{4} \sum_i\left(m_i\cos^2\theta_i \right)} \tag{54} $$
+    <p>
+        The first simplified fraction occurs in both the gravity term and the denominator of (42); the second occurs in its pivot-friction
+        term. Substituting both results into (42) gives:
+    </p>
+    <br/>
+    $$ \ddot x = \frac{f - \frac{3}{4} g \sum_i\left(m_i\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2\sin\theta_i\right) + \frac{3}{4} \sum_i \left( \cfrac{M_{f,i} \cos\theta_i}{r_i} \right) + F_f}{m_{\mathrm{tot}} - \frac{3}{4} \sum_i\left(m_i\cos^2\theta_i \right)} \tag{46} $$
     <br/>
 
-    <p>Equation (49) specialized for uniform poles:</p>
+    <p>
+        Finally, substitute the indexed inertia identity into (43), factor $m_i r_i$ from its numerator, and cancel the common factor:
+    </p>
     <br/>
-    $$ \ddot\theta_i = \frac{g\sin\theta_i - \ddot x\cos\theta_i - \cfrac{M_{f,i}}{m_i r_i}}{\frac{4}{3}r_i} \tag{55} $$
+    \begin{align}
+
+        \ddot\theta_i
+        &= \frac{m_i r_i(g\sin\theta_i-\ddot x\cos\theta_i)-M_{f,i}}
+        {\frac{4}{3}m_i r_i^2} \\[3ex]
+
+        &= \frac{m_i r_i\left(g\sin\theta_i-\ddot x\cos\theta_i
+        -\cfrac{M_{f,i}}{m_i r_i}\right)}
+        {m_i r_i\left(\frac{4}{3}r_i\right)} \\[3ex]
+
+        &= \frac{g\sin\theta_i-\ddot x\cos\theta_i-\cfrac{M_{f,i}}{m_i r_i}}
+        {\frac{4}{3}r_i} \tag{47}
+
+    \end{align}
     <br/>
 
     <br/>
@@ -1239,44 +1581,68 @@
         pendulum is a different model choice and is obtained from the general equations by setting $J=0$.
     </p>
     <p>
-        As such we will use equations (52) and (53) for the single pole task, and equations (54) and (55) for the multiple pole
+        As such we will use equations (44) and (45) for the single pole task, and equations (46) and (47) for the multiple pole
         equations.
     </p>
     <br/>
 
     <b>Cart-Track Friction</b>
     <p>
-        For cart-track friction we adopt the simplified linear damping model based on cart velocity from equation (34), repeated here:
+        For cart-track friction we adopt the simplified linear damping model based on cart velocity from equation (26), repeated here:
     </p>
     <br/>
-    $$ F_f = -b_c \dot x \tag{34} $$
+    $$ F_f = -b_c \dot x \tag{26} $$
     <br/>
 
     <b>Cart-Pole Friction</b>
     <p>
-        For pivot friction we adopt the simplified linear damping model based on angular velocity from equation (40), repeated here:
+        For pivot friction we adopt the simplified linear damping model based on angular velocity from equation (32), repeated here:
     </p>
     <br/>
-    $$ M_f = b_p \dot\theta \tag{40} $$
+    $$ M_f = b_p \dot\theta \tag{32} $$
     <br/>
 
     <h3>5.2 Single Pole Equations</h3>
     <p>
         Therefore the final recommended equations for a single pole are:
     </p>
-    <p>Substituting (34) and (40) into (53):</p>
+    <p>Substituting (26) and (32) into (45):</p>
     <br/>
 
-    $$ \ddot x = \frac{f + mr\dot\theta^2 \sin\theta -b_c \dot x - \frac{3}{4}mg\sin\theta\cos\theta + \cfrac{3b_p \dot\theta \cos\theta}{4r}}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} \tag{56} $$
+    $$ \ddot x = \frac{f + mr\dot\theta^2 \sin\theta -b_c \dot x - \frac{3}{4}mg\sin\theta\cos\theta + \cfrac{3b_p \dot\theta \cos\theta}{4r}}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} \tag{48} $$
     <br/>
     
-    <p>Substituting (40) into (52):</p>
+    <p>Substituting (32) into (44):</p>
     <br/>
-    $$ \ddot\theta = \frac{3}{4r} \left(g\sin\theta - \ddot x \cos\theta - \cfrac{b_p \dot\theta}{mr}\right) \tag{57} $$
+    $$ \ddot\theta = \frac{3}{4r} \left(g\sin\theta - \ddot x \cos\theta - \cfrac{b_p \dot\theta}{mr}\right) \tag{49} $$
     <br/>
 
+    <p>
+        At one instant $t$, supply the current state $(x,\dot x,\theta,\dot\theta)$, the applied input $f(t)$, and the parameters
+        $m_c$, $m$, $r$, $g$, $b_c$, and $b_p$, with $m_{\mathrm{tot}}=m_c+m$. The position $x$ is retained as an integration state
+        even though it does not appear explicitly on the right-hand side of (48) or (49). Use values from this same instantaneous state
+        throughout the calculation: evaluate (48) first to obtain $\ddot x$, then substitute that value into (49) to obtain
+        $\ddot\theta$. Do not advance any state variable between those two evaluations.
+    </p>
+    <p>
+        For physical masses and geometry, $m_c>0$, $m>0$, and $r>0$. The cart-acceleration denominator is bounded by
+    </p>
+    <br/>
+    \begin{align}
+
+        m_{\mathrm{tot}}-\frac{3}{4}m\cos^2\theta
+        &=m_c+m\left(1-\frac{3}{4}\cos^2\theta\right) \\[3ex]
+
+        &\geq m_c+\frac{1}{4}m > 0.
+
+    \end{align}
+    <br/>
+    <p>
+        Thus (48) has no angle-dependent singularity; the factors $r$ and $mr$ in (49) are also non-zero in this parameter domain.
+    </p>
+
     <blockquote style="background-color:eeeeee; padding:20px">
-        <span><b>Table 2: Symbols used in equations (56) and (57)</b></span>
+        <span><b>Table 2: Symbols used in equations (48) and (49)</b></span>
         <br/>
         <table class="notationTable">
 
@@ -1292,15 +1658,14 @@
 
             <tr><td>$r$&nbsp;</td><td>Distance from the pivot to the pole's centre of mass (in metres). For a uniform pole, $r=L/2$.</td></tr>
 
-            <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is taken to be the directionless magnitude of the acceleration caused 
-                by gravity (i.e. approximately 9.8 m/s<sup>2</sup> for gravity on Earth). The direction of gravitational acceleration is taken into account in the 
-                formulation of the equations, therefore the sign of g is positive.</td></tr>
+            <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is the positive magnitude of the acceleration
+                caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth); its downward direction is encoded by the signs in the equations.</td></tr>
 
             <tr><td>$f$ &nbsp;</td><td>An external horizontal force applied to the cart (in Newtons). A positive
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
 
 
-            <tr><td>$\theta$ &nbsp;</td><td>Angle of the pole. The pole is at 0° when oriented vertically straight up, 
+            <tr><td>$\theta$ &nbsp;</td><td>Angle of the pole, in radians. The pole is at 0° when oriented vertically straight up,
                 +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
                 and $\pm180^\circ$ when oriented vertically down.</td></tr>
 
@@ -1308,9 +1673,9 @@
 
             <tr><td>$\ddot \theta$ &nbsp;</td><td>Angular acceleration of the pole. A positive value represents clockwise acceleration.</td></tr>
 
-            <tr><td>$b_c$&nbsp;</td><td>Linear cart-track damping coefficient used in equation (34), in N s/m (newton-seconds per metre).</td></tr>
+            <tr><td>$b_c$&nbsp;</td><td>Linear cart-track damping coefficient used in equation (26), in N s/m (newton-seconds per metre).</td></tr>
 
-            <tr><td>$b_p$&nbsp;</td><td>Linear pivot damping coefficient used in equation (40), in N m s/rad (newton-metre-seconds per radian).</td></tr>
+            <tr><td>$b_p$&nbsp;</td><td>Linear pivot damping coefficient used in equation (32), in N m s/rad (newton-metre-seconds per radian).</td></tr>
             
         </table>       
     </blockquote>
@@ -1321,19 +1686,42 @@
         The final recommended equations for multiple poles are:
     </p>
     <p>
-        Substituting (34) and $M_{f,i}=b_{p,i}\dot\theta_i$ into (54) and rearranging:
+        Substituting (26) and $M_{f,i}=b_{p,i}\dot\theta_i$ into (46) and rearranging:
     </p>
     <br/>
-    $$ \ddot x = \frac{f - \frac{3}{4}g\sum_i\left(m_i\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta^2_i \sin\theta_i\right) - b_c \dot x + \frac{3}{4}\sum_i\left(\cfrac{b_{p,i}\dot\theta_i\cos\theta_i}{r_i}\right)}{m_{\mathrm{tot}} - \frac{3}{4}\sum_i\left(m_i\cos^2\theta_i\right)} \tag{58} $$
+    $$ \ddot x = \frac{f - \frac{3}{4}g\sum_i\left(m_i\sin\theta_i\cos\theta_i\right) + \sum_i\left(m_i r_i \dot\theta_i^2 \sin\theta_i\right) - b_c \dot x + \frac{3}{4}\sum_i\left(\cfrac{b_{p,i}\dot\theta_i\cos\theta_i}{r_i}\right)}{m_{\mathrm{tot}} - \frac{3}{4}\sum_i\left(m_i\cos^2\theta_i\right)} \tag{50} $$
     <br/>
 
-    <p>Substituting $M_{f,i}=b_{p,i}\dot\theta_i$ into (55):</p>
+    <p>Substituting $M_{f,i}=b_{p,i}\dot\theta_i$ into (47):</p>
     <br/>
-    $$ \ddot\theta_i = \frac{3}{4r_i} \left(g\sin\theta_i - \ddot x\cos\theta_i - \frac{b_{p,i} \dot\theta_i}{m_i r_i} \right) \tag{59} $$
+    $$ \ddot\theta_i = \frac{3}{4r_i} \left(g\sin\theta_i - \ddot x\cos\theta_i - \frac{b_{p,i} \dot\theta_i}{m_i r_i} \right) \tag{51} $$
     <br/>
+
+    <p>
+        At one instant $t$, for a specified number $N$ of poles, supply the current state
+        $(x,\dot x,\{\theta_i,\dot\theta_i\}_{i=1}^{N})$, the applied input $f(t)$, and the parameters $m_c$, $g$, $b_c$, and
+        $\{m_i,r_i,b_{p,i}\}_{i=1}^{N}$, with
+        $m_{\mathrm{tot}}=m_c+\sum_i m_i$. Use values from this same instantaneous state throughout the calculation: evaluate (50)
+        once to obtain the shared cart acceleration $\ddot x$, then substitute that value into (51) for every pole $i$. Do not advance
+        the cart or any pole state between these evaluations.
+    </p>
+    <p>
+        With $m_c>0$, $m_i>0$, and $r_i>0$ for every pole, the denominator in (50) satisfies
+    </p>
+    <br/>
+    \begin{align}
+
+        m_{\mathrm{tot}}-\frac{3}{4}\sum_i\left(m_i\cos^2\theta_i\right)
+        &\geq m_c+\frac{1}{4}\sum_i m_i > 0.
+
+    \end{align}
+    <br/>
+    <p>
+        Therefore (50) is defined for every combination of pole angles, and the factors $r_i$ and $m_i r_i$ in (51) are non-zero.
+    </p>
 
     <blockquote style="background-color:eeeeee; padding:20px">
-        <span><b>Table 3: Symbols used in equations (58) and (59)</b> [in addition to the symbols defined in table 2]</span>
+        <span><b>Table 3: Symbols used in equations (50) and (51)</b> [in addition to the symbols defined in table 2]</span>
         <br/>
         <table class="notationTable">
 
@@ -1388,6 +1776,11 @@
         consecutive timesteps), hence there is a trade-off between increased accuracy and algorithmic complexity (CPU work per timestep).
     </p>
     <p>
+        The second-order method denoted by RK2 below and in the accompanying implementation [6] is Heun's method, also known as the
+        explicit trapezoidal Runge-Kutta method. It averages the derivative at the start of a timestep with the derivative at an
+        Euler-predicted endpoint.
+    </p>
+    <p>
         Runge-Kutta is widely used, although alternative methods exist, such as
         <a href="https://en.wikipedia.org/wiki/Linear_multistep_method">Adams-Bashforth</a>.
     </p>
@@ -1395,14 +1788,14 @@
 
     <h3>6.2 Comparing the Accuracy of Numerical Methods</h3>
     <p>
-        We now devise an experiment to demonstrate the importance of the choice of timestep size and numerical method. We define a fixed set of
-        cart-pole model parameters, and run multiple simulations from the same initial model state, each with a different combination of timestep 
-        size and numerical method. The experiment model has a single pole, and utilises equations (56) and (57) from section 5.2. The model parameters 
-        are as follows:
+        We now devise an experiment to demonstrate the importance of the choice of timestep size and numerical method. We define a fixed
+        cart-pole configuration and run multiple simulations from the same initial state, each with a different combination of timestep
+        size and numerical method. The experiment model has a single pole and utilises equations (48) and (49) from section 5.2. Its shared
+        physical parameters and nonzero initial state value are as follows:
     </p>
     <br/>
     <blockquote style="background-color:eeeeee; padding:20px">
-        <span><b>Table 4: Model parameters for the numerical integration experiments</b></span>
+        <span><b>Table 4: Physical parameters and nonzero initial state value for the numerical integration experiments</b></span>
         <br/>
         <table class="notationTable">
             <tr><td>Cart mass ($m_c$)&nbsp;</td><td>1 kg</td></tr>
@@ -1415,7 +1808,8 @@
     </blockquote>
     <br/>
     <p>
-        All other model parameters are initialised to zero, specifically, the cart position and the cart and pole velocities.
+        The remaining initial state variables are set to zero: cart position $x$, cart velocity $\dot x$, and pole angular velocity
+        $\dot\theta$.
     </p>
     <p>
         For each experiment run the cart-pole system is simulated for a number of seconds, and the pole angle is recorded at each timestep. No external
@@ -1426,14 +1820,14 @@
 
     <figure>
         <br/>
-        <img src="eulers-method.png" alt="Plot comparing cart and pole trajectories produced by Euler integration at several timestep sizes over 15 seconds."/>
+        <img src="eulers-method.png" alt="Line plot of pole angle over 15 seconds for Euler timesteps of 0.001, 0.005, and 0.01 seconds; the trajectories increasingly diverge as the timestep grows."/>
         <br/>
-        <figcaption><b>Figure 2.</b><br/>Cart-pole Simulations in which Euler's method is applied with three different timestep durations.</figcaption>
+        <figcaption><b>Figure 3.</b><br/>Cart-pole Simulations in which Euler's method is applied with three different timestep durations.</figcaption>
     </figure>
     <br/>
 
     <p>
-        Figure 2 shows the pole-angle trajectories produced by Euler's method at timestep sizes of 0.001, 0.005, and 0.01 seconds. The
+        Figure 3 shows the pole-angle trajectories produced by Euler's method at timestep sizes of 0.001, 0.005, and 0.01 seconds. The
         trajectories diverge substantially within the 15-second simulation. For the two larger timesteps, the maximum pole angle increases
         on successive swings, indicating that the numerical method is adding energy to the simulated system.
     </p>
@@ -1444,36 +1838,39 @@
 
     <p>
         We also repeat the three simulations using RK4. The resulting trajectories for timestep sizes 0.001, 0.005, and 0.01 seconds agree
-        closely over the 15-second simulation and are therefore not plotted separately. This agreement indicates that the RK4 solution is
-        numerically converged to the resolution of this comparison.
+        closely at the plot's visual resolution over the 15-second simulation and are therefore not plotted separately. This visual
+        agreement supports using the RK4 curve as a comparison in figure 4, but does not provide a numerical bound on error throughout
+        the trajectory.
     </p>
     <p>
         Numerical solutions should approach the solution of the underlying differential equations as the timestep is reduced. If substantially
-        reducing the timestep produces no significant change in the trajectory, the numerical error at the larger timestep is likely to be small
-        relative to the chosen comparison tolerance. This test assesses numerical convergence; it does not by itself establish how faithfully
+        reducing the timestep produces no significant change under a specified error metric, the numerical error at the larger timestep is
+        likely to be small relative to that metric's tolerance. A convergence claim must therefore identify the state quantity, time or time
+        interval, error measure, and tolerance being tested. It also assesses only the numerical solution; it does not establish how faithfully
         the equations represent a physical cart-pole system.
     </p>
-    <p>Figure 3 compares Euler's method and RK4 for the 1/1000th of a second timestep size:</p>
+    <p>Figure 4 compares Euler's method and RK4 for the 1/1000th of a second timestep size:</p>
     <br/>
     <figure>
         <br/>
-        <img src="euler-vs-RK4.png" alt="Plot comparing pole-angle trajectories produced by Euler and fourth-order Runge-Kutta integration at several timestep sizes over 15 seconds."/>
+        <img src="euler-vs-RK4.png" alt="Line plot of pole angle over 15 seconds comparing Euler and fourth-order Runge-Kutta integration at the same 0.001-second timestep; the trajectories remain close but gradually shift apart."/>
         <br/>
-        <figcaption><b>Figure 3.</b><br/>Euler's method vs. fourth-order Runge-Kutta (RK4); timestep size 0.001 seconds.</figcaption>
+        <figcaption><b>Figure 4.</b><br/>Euler's method vs. fourth-order Runge-Kutta (RK4); timestep size 0.001 seconds.</figcaption>
     </figure>
     <br/>    
 
     <p>
-        Figure 3 shows that the Euler trajectory deviates by a modest but visible amount from the RK4 trajectory, even though both use a
+        Figure 4 shows that the Euler trajectory deviates by a modest but visible amount from the RK4 trajectory, even though both use a
         timestep of 0.001 seconds. Because the RK4 trajectories at timestep sizes 0.001, 0.005, and 0.01 seconds agree closely, we use the
-        RK4 trajectory as a numerically converged reference for this comparison. It is not assumed to be an exact solution, but its remaining
-        numerical error is small relative to the difference shown here. In both trajectories, the maximum pole angle decreases on each
-        successive swing, as expected for this damped system with no external force supplying energy.
+        RK4 trajectory as the visual reference for this figure. It is not assumed to be an exact solution, and this graphical comparison
+        does not establish a trajectory-wide error bound. The finer reference used for the final-angle test in table 5 is defined separately
+        below. In both plotted trajectories, the maximum pole angle decreases on each successive swing, as expected for this damped system
+        with no external force supplying energy.
     </p>
     <p>
-        We might now ask what the timestep size threshold is at which RK4 begins to deviate significantly from the correct path (in our limited experimental 
-        model that runs for just 15 seconds). Furthermore, we might ask what that threshold is for Euler's method, and for good measure we also include the
-        standard form of the second-order Runge-Kutta method (RK2):
+        We now ask a narrower quantitative question: for each method, how large can the timestep be while the absolute pole-angle error
+        at exactly 15 seconds remains below 0.01 radians relative to a fine-step RK4 reference? We compare Euler's method, Heun's
+        second-order Runge-Kutta method (RK2), and RK4:
     </p>
     <br/>
 
@@ -1484,7 +1881,7 @@
         <table class="tg" align="center">
             <tr><th>Method</th><th>Timestep (seconds)</th><th>Steps over 15 seconds</th><th>Signed pole-angle error at 15 seconds (rad)</th> </tr>
             <tr><td>RK4</td><td>0.0892857</td><td>168</td><td>+0.00969373</td></tr>
-            <tr><td>RK2</td><td>0.0352113</td><td>426</td><td>-0.00978981</td></tr>
+            <tr><td>RK2 (Heun)</td><td>0.0352113</td><td>426</td><td>-0.00978981</td></tr>
             <tr><td>Euler</td><td>0.0000124648</td><td>1,203,384</td><td>-0.0099999965</td></tr>
         </table>      
     </blockquote>
@@ -1492,20 +1889,27 @@
     <p>
         The reference pole angle was calculated using RK4 with a timestep of 0.000005 seconds (3,000,000 steps), giving
         $\theta(15)=2.8896449084416695$ radians. Halving the reference timestep from 0.00001 seconds changed this value by approximately
-        $8.4\times10^{-13}$ radians. Candidate timesteps were restricted to $15/N$ seconds for integer step counts $N$, so that every run ended
-        exactly at 15 seconds. For each method, the step count was increased until the strict acceptance criterion $|e|&lt;0.01$ radians was met,
-        then a binary search identified the convergence threshold: the smallest accepted $N$ within the search bracket. Signed error is defined as
-        the candidate final angle minus the reference final angle. The immediately coarser counts failed for all three methods: 167 steps for RK4,
-        425 for RK2, and 1,203,383 for Euler.
+        $8.4\times10^{-13}$ radians. Because this change is far below the 0.01-radian tolerance, it supports treating the reference as
+        numerically converged for this final pole-angle metric; it does not establish a trajectory-wide error bound. Candidate timesteps
+        were restricted to $15/N$ seconds for integer step counts $N$, so that every run ended exactly at 15 seconds. For each method,
+        the step count was increased until the strict acceptance
+        criterion $|e|&lt;0.01$ radians was met, then a binary search identified the endpoint-error threshold: the smallest accepted $N$ within
+        the search bracket. Signed error is defined as the candidate final angle minus the reference final angle. The immediately coarser
+        counts failed for all three methods: 167 steps for RK4, 425 for RK2, and 1,203,383 for Euler.
     </p>
 
     <br/> 
     <p>
-        For this experiment, Euler's method requires a timestep approximately three orders of magnitude smaller than those accepted for RK2
-        and RK4. We therefore prefer RK2 or RK4 when numerical accuracy is important, particularly for simulations lasting more than a few
-        seconds. The timestep limits in table 5 apply only to the model parameters, simulation duration, error measure, and tolerance used here.
-        For other configurations, an appropriate timestep should be established by repeating the convergence test: reduce the timestep until
-        further reductions no longer change the result by more than the required tolerance.
+        For this final-angle experiment, RK2's accepted timestep is about 2,825 times Euler's, and RK4's is 7,163 times Euler's; both
+        ratios exceed three orders of magnitude. RK2 and RK4 therefore meet this particular tolerance with far fewer timesteps. The limits
+        in table 5 apply only to the model parameters, 15-second duration, final-angle error measure, and tolerance used here; they do not
+        establish full-trajectory accuracy or a universal timestep recommendation.
+    </p>
+    <p>
+        For another use case, choose convergence metrics that match the intended result. If only a final angle matters, an endpoint test like
+        table 5 may be sufficient. If the full state trajectory matters, compare quantities such as $x$, $\dot x$, $\theta$, and $\dot\theta$
+        over the sampled time interval—for example by bounding the maximum absolute error in each quantity. Reduce the timestep until further
+        reductions change every required metric by less than its chosen tolerance.
     </p>
     <br/>
 
@@ -1572,7 +1976,7 @@
     </p>
     <p>
         The main derivation and simulation guidance end here. Appendices A and B provide optional introductory background on d'Alembert's
-        principle and torque. Appendices C-E provide optional historical verification against Cannon, Barto et al., and Wieland; they are not
+        principle and moment (torque) sign conventions. Appendices C-E provide optional historical verification against Cannon, Barto et al., and Wieland; they are not
         required to implement the recommended equations.
     </p>
     <p>
@@ -1624,41 +2028,52 @@
         are considered separately.
     </p>
     <p>
-        The same approach is adopted for rotational motion. If the sum of moments about a chosen axis is $\sum \mathbf{M}$, the relevant moment
-        of inertia is $I$, and the angular acceleration about that axis is $\boldsymbol{\alpha}$, then:
+        The same approach is adopted for rotational motion. For the planar rotation considered here, the compact rotational equation is
+        simplest when moments are taken about the rigid body's centre of mass G. If the ordinary external moments about G sum to
+        $\sum \mathbf{M}^{\mathrm{ext}}_G$, the body moment of inertia about G is $J$, and the angular acceleration vector is
+        $\boldsymbol{\alpha}$, then:
     </p>
 
-    $$ \sum \mathbf{M} = I\boldsymbol{\alpha} $$
+    $$ \sum \mathbf{M}^{\mathrm{ext}}_G = J\boldsymbol{\alpha} $$
 
     <p>
-        Rearranging gives an inertial moment:
+        Moving the rotational inertial term to the left gives:
     </p>
 
-    $$ \mathbf{M}^i = -I\boldsymbol{\alpha} $$
-
-    <p>
-        And therefore:
-    </p>
-
-    $$ \sum \mathbf{M} + \mathbf{M}^i = 0 \tag{A2} $$
+    $$ \sum \mathbf{M}^{\mathrm{ext}}_G - J\boldsymbol{\alpha} = 0 \tag{A2} $$
 
     <p>
-        In section 3.5 this rotational form appears in two parts. The inertial force at the pole's centre of mass G produces the moment
-        $M_G$ about pivot P, and an extended pole also has the body inertial moment $M_i = J\ddot\theta$ about its own
-        centre of mass.
+        Equation (A2) is a moment balance about G. The inertial force $\mathbf{F}^i_G=-m\mathbf{a}_G$ introduced in equation (A1) acts at G,
+        so it has zero lever arm and therefore zero moment about G. This is why only the rotational inertial term
+        $-J\boldsymbol{\alpha}$ appears in equation (A2).
     </p>
     <p>
-        Note that this last expression uses this paper's scalar sign convention, where positive $\ddot\theta$ is clockwise but a positive
-        moment is anticlockwise. Thus the inertial moment that opposes a positive angular acceleration is written as a positive scalar moment.
+        If moments are instead taken about pivot P, the same inertial force has lever arm $\mathbf{r}_{PG}$ and contributes the moment
+        $\mathbf{r}_{PG}\times\mathbf{F}^i_G$. The rotational inertial term $-J\boldsymbol{\alpha}$ is already a pure moment, also called a
+        couple, so its value does not change when the moment centre moves from G to P. The balance about P is therefore:
     </p>
+
+    <div style="break-inside: avoid; page-break-inside: avoid;">
+        $$ \sum \mathbf{M}^{\mathrm{ext}}_P + \mathbf{r}_{PG}\times\mathbf{F}^i_G - J\boldsymbol{\alpha} = 0 $$
+
+        <p>
+            The three terms are, in order: the ordinary external moments about P; the moment of the centre-of-mass inertial force about P;
+            and the rotational inertial moment of the body. In section 3.5, the second term becomes $M_G$ and includes the
+            $mr^2\ddot\theta$ contribution, while the third becomes $M_i=J\ddot\theta$. The ordinary pivot reaction contributes no moment
+            about P because it is applied at P itself.
+        </p>
+    </div>
     <br/>
     <br/>
     <br/>
 
     <hr/>
-    <h2 id="appendixB">Appendix B: Torque and Moment Sign Conventions</h2>
+    <h2 id="appendixB">Appendix B: Moment and Torque Sign Conventions</h2>
     <p>
-        Torque, also called the moment of force, measures the tendency of a force to cause rotation about a chosen point or axis.
+        The moment of a force about a chosen point or axis, also called torque, measures the force's tendency to cause rotation about that
+        point or axis.
+        Its SI unit is the newton-metre (N m). Although a moment is calculated from a force and a distance, it is distinct from force,
+        whose SI unit is the newton (N).
     </p>
     <p>
         If a force $\mathbf{F}$ is applied to the pendulum in figure 1, only the component of that force that is perpendicular to the line
@@ -1688,6 +2103,17 @@
         point in the opposite direction.
     </p>
     <p>
+        For a planar position vector $\mathbf{r}=(r_x,r_y)$ and force $\mathbf{F}=(F_x,F_y)$, the cross product points along the z-axis.
+        Its signed z component can be calculated directly from the x and y components:
+    </p>
+
+    $$ \tau_z = [\mathbf{r}\times\mathbf{F}]_z = r_xF_y-r_yF_x $$
+
+    <p>
+        This is the component rule used in section 3.5 for the inertial-force moment in equations (13)-(14) and the gravity moment in
+        equation (15).
+    </p>
+    <p>
         The result of the cross product is a vector parallel to the axis of rotation. Its magnitude gives the torque magnitude, and its direction
         gives the sign of the torque. By the <a href="https://en.wikipedia.org/wiki/Right-hand_rule#Cross_products">right-hand rule</a>, a torque
         vector pointing out of the page corresponds to anticlockwise rotation in the page, and a torque vector pointing into the page corresponds
@@ -1696,8 +2122,26 @@
     <p>
         In this paper the z-axis points out of the page. Therefore a positive torque, i.e. a positive z-axis moment, is anticlockwise.
         This is the convention used for the moment terms in table 1 and section 3.5. However, the pole angle $\theta$, angular velocity
-        $\dot\theta$, and angular acceleration $\ddot\theta$ are defined as positive in the clockwise direction. This mismatch is why the
-        signs of the torque terms require care.
+        $\dot\theta$, and angular acceleration $\ddot\theta$ are defined as positive in the clockwise direction. This deliberate difference
+        means that their corresponding vectors point along the negative z-axis when the scalar values are positive:
+    </p>
+    <br/>
+
+    \begin{align}
+
+        \boldsymbol{\omega} &= -\dot\theta\hat{\mathbf z} \\[3ex]
+
+        \boldsymbol{\alpha} &= -\ddot\theta\hat{\mathbf z}.
+
+    \end{align}
+    <br/>
+
+    <p>
+        These equations are the conversion between the paper's clockwise-positive angular-coordinate scalars and its
+        right-hand-rule vectors. For example, the d'Alembert body inertial moment vector is
+        $-J\boldsymbol{\alpha}=J\ddot\theta\hat{\mathbf z}$, so its signed scalar z component is
+        $M_i=J\ddot\theta$, as shown in equation (16). Similarly, when $\dot\theta&gt;0$ the pole rotates clockwise, so a damping moment
+        opposing that motion is anticlockwise and therefore has a positive signed value, consistent with $M_f=b_p\dot\theta$ in equation (32).
     </p>
     <br/>
 
@@ -1734,7 +2178,7 @@
     <br/>
 
     <hr/>
-    <h2>Appendix C: Comparison with the Equations of Cannon</h2>
+    <h2 id="appendixC">Appendix C: Comparison with the Equations of Cannon</h2>
     <p>
         Cannon [2] (§22.4, p.705) derives equations for an unstable stick balancer using d'Alembert's principle. His length variable $l$
         is the distance from the pivot to the stick's mass centre, i.e. half the stick's full length. Thus Cannon's $l$ corresponds to
@@ -1782,7 +2226,7 @@
         terms included. Expanding the second equation shows the two separate inertia contributions:
     </p>
     <p>
-        Equations (C1)-(C5) below are algebraic steps performed in this appendix. To keep them directly comparable with Cannon's equations,
+        Equations (C1)-(C4) below are algebraic steps performed in this appendix. To keep them directly comparable with Cannon's equations,
         they continue to use his length symbol $l$. The local shorthand $m_{\mathrm{tot}}=m_c+m$ is introduced explicitly when first needed. The final
         comparison then applies $l\mapsto r$ to recover this paper's notation.
     </p>
@@ -1827,63 +2271,9 @@
         Equation (Cannon 22.56) again makes clear that Cannon's pivot inertia is $J + ml^2$, not $J$ alone.
     </p>
     <p>
-        We now derive the same explicit acceleration equations as in section 3.6, starting from Cannon's nonlinear pair and retaining
-        Cannon's symbols as described above. First, rearrange the first equation of (Cannon 22.55) to give $\ddot x$:
-    </p>
-    <br/>
-
-    \begin{align}
-
-        m_c\ddot x + m\ddot x + ml\ddot\theta\cos\theta - ml\dot\theta^2\sin\theta &= f \\[3ex]
-
-        (m_c + m)\ddot x &= f - ml\ddot\theta\cos\theta + ml\dot\theta^2\sin\theta \\[3ex]
-
-        m_{\mathrm{tot}} &= m_c + m \\[3ex]
-
-        \ddot x &= \frac{f - ml\ddot\theta\cos\theta + ml\dot\theta^2\sin\theta}{m_{\mathrm{tot}}}
-
-    \end{align}
-    <br/>
-    <p>
-        Next, substitute $J = \frac{1}{3}ml^2$ into the second equation of (Cannon 22.55), and rearrange to give $\ddot x$:
-    </p>
-    <br/>
-
-    \begin{align}
-
-        J\ddot\theta + ml(\ddot x\cos\theta + l\ddot\theta) - mgl\sin\theta &= 0 \\[3ex]
-
-        ml\ddot x\cos\theta + (J + ml^2)\ddot\theta - mgl\sin\theta &= 0 \\[3ex]
-
-        ml\ddot x\cos\theta + \frac{4}{3}ml^2\ddot\theta - mgl\sin\theta &= 0 \\[3ex]
-
-        ml\ddot x\cos\theta &= mgl\sin\theta - \frac{4}{3}ml^2\ddot\theta \\[3ex]
-
-        \ddot x &= \frac{mgl\sin\theta - \frac{4}{3}ml^2\ddot\theta}{ml\cos\theta}
-
-    \end{align}
-    <br/>
-    <p>
-        Equating the right hand sides of the two expressions for $\ddot x$, and rearranging to give $\ddot\theta$:
-    </p>
-    <br/>
-
-    \begin{align}
-
-        \frac{f - ml\ddot\theta\cos\theta + ml\dot\theta^2\sin\theta}{m_{\mathrm{tot}}} &= \frac{mgl\sin\theta - \frac{4}{3}ml^2\ddot\theta}{ml\cos\theta} \\[3ex]
-
-        ml\cos\theta(f + ml\dot\theta^2\sin\theta) - (ml\cos\theta)^2\ddot\theta &= m_{\mathrm{tot}} mgl\sin\theta - \frac{4}{3}m_{\mathrm{tot}} ml^2\ddot\theta \\[3ex]
-
-        \frac{4}{3}m_{\mathrm{tot}} ml^2\ddot\theta - (ml\cos\theta)^2\ddot\theta &= m_{\mathrm{tot}} mgl\sin\theta - ml\cos\theta(f + ml\dot\theta^2\sin\theta) \\[3ex]
-
-        \ddot\theta &= \frac{m_{\mathrm{tot}} mgl\sin\theta - ml\cos\theta(f + ml\dot\theta^2\sin\theta)}{\frac{4}{3}m_{\mathrm{tot}} ml^2 - (ml\cos\theta)^2} \\[3ex]
-
-        \ddot\theta &= \frac{m_{\mathrm{tot}} g\sin\theta - \cos\theta(f + ml\dot\theta^2\sin\theta)}{\frac{4}{3}m_{\mathrm{tot}} l - ml\cos^2\theta} \tag{C3}
-
-    \end{align}
-    <br/>
-    <p>
-        Alternatively, rearranging the second equation of (Cannon 22.55) directly gives $\ddot\theta$ in terms of $\ddot x$:
+        We now derive the same cart-acceleration-first sequence as in section 3.6, starting from Cannon's nonlinear pair and retaining
+        Cannon's symbols as described above. First substitute $J=\frac{1}{3}ml^2$ into the second equation of (Cannon 22.55), then
+        rearrange it to give $\ddot\theta$ in terms of $\ddot x$:
     </p>
     <br/>
 
@@ -1893,17 +2283,21 @@
 
         \frac{4}{3}ml^2\ddot\theta &= mgl\sin\theta - ml\ddot x\cos\theta \\[3ex]
 
-        \ddot\theta &= \frac{3}{4l} (g\sin\theta - \ddot x \cos\theta) \tag{C4}
+        \ddot\theta &= \frac{3}{4l} (g\sin\theta - \ddot x \cos\theta) \tag{C3}
 
     \end{align}
     <br/>
     <p>
-        We can now substitute (C4) into the expression for $\ddot x$ obtained from the cart force balance, and rearrange to obtain an explicit
-        equation for $\ddot x$:
+        We now rearrange the first equation of (Cannon 22.55) to give $\ddot x$, using
+        $m_{\mathrm{tot}}=m_c+m$, substitute (C3), and collect the terms containing $\ddot x$:
     </p>
     <br/>
 
     \begin{align}
+
+        m_c\ddot x + m\ddot x + ml\ddot\theta\cos\theta - ml\dot\theta^2\sin\theta &= f \\[3ex]
+
+        \ddot x &= \frac{f - ml\ddot\theta\cos\theta + ml\dot\theta^2\sin\theta}{m_{\mathrm{tot}}} \\[3ex]
 
         \ddot x &= \frac{f - ml\left[\frac{3}{4l} (g\sin\theta - \ddot x \cos\theta)\right]\cos\theta + ml\dot\theta^2\sin\theta}{m_{\mathrm{tot}}} \\[3ex]
 
@@ -1913,21 +2307,21 @@
 
         \left(m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta\right)\ddot x &= f + ml\dot\theta^2\sin\theta - \frac{3}{4}mg\sin\theta\cos\theta \\[3ex]
 
-        \ddot x &= \frac{f + ml\dot\theta^2\sin\theta - \frac{3}{4}mg\sin\theta\cos\theta}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} \tag{C5}
+        \ddot x &= \frac{f + ml\dot\theta^2\sin\theta - \frac{3}{4}mg\sin\theta\cos\theta}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} \tag{C4}
 
     \end{align}
     <br/>
 
     <p>
-        Equations (C3), (C4), and (C5) are the same as equations (21), (23), and (24) specialized for a uniform pole, with Cannon's $l$
-        corresponding to this paper's $r$. For example, substituting $l = r$ into (C3) gives:
+        Equations (C3) and (C4) are the same as equations (19) and (20) specialized for a uniform pole, with Cannon's $l$
+        corresponding to this paper's $r$. Substituting $l=r$ into (C3) gives the angular-acceleration equation:
     </p>
 
-    $$ \ddot\theta = \frac{m_{\mathrm{tot}} g\sin\theta - \cos\theta (f + mr\dot\theta^2\sin\theta)}{\frac{4}{3}m_{\mathrm{tot}} r - mr\cos^2\theta} $$
+    $$ \ddot\theta = \frac{3}{4r}(g\sin\theta-\ddot x\cos\theta) $$
     <br/>
 
     <p>
-        Substituting $l=r$ into (C5) gives equation (24) directly in its uniform-pole form:
+        Substituting $l=r$ into (C4) gives equation (20) directly in its uniform-pole form:
     </p>
 
     $$ \ddot x = \frac{f + mr\dot\theta^2\sin\theta - \frac{3}{4}mg\sin\theta\cos\theta}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} $$
@@ -1988,30 +2382,53 @@
         the friction terms were derived.
     </p>
     <p>
-        To compare the algebraic form of (Barto pole) with the local equations, rearrange equation (21-F) with
-        $J=\frac{1}{3}mr^2$. This comparison uses this paper's positive gravitational magnitude $g$; Barto's listed negative value is
-        considered separately below.
+        The main derivation evaluates cart acceleration first. Barto's pole equation instead gives angular acceleration explicitly, so this
+        appendix performs the opposite elimination order once for direct comparison. Starting from the friction balances in section 3.7.3
+        and substituting the uniform-pole inertia $J=\frac{1}{3}mr^2$, the horizontal balance gives:
     </p>
     <br/>
-
     \begin{align}
 
-        \ddot\theta &= \frac{m_{\mathrm{tot}} g\sin\theta - \cos\theta (f + mr\dot\theta^2\sin\theta + F_f) - \cfrac{m_{\mathrm{tot}}M_f}{mr}}{\frac{4}{3}m_{\mathrm{tot}} r - mr\cos^2\theta} \tag{21-F} \\[6ex]
+        m_{\mathrm{tot}}\ddot x + mr\ddot\theta\cos\theta &= f + mr\dot\theta^2\sin\theta + F_f \\[3ex]
 
-        \ddot\theta &= \frac{g\sin\theta - \cos\theta \left[\cfrac{f + mr\dot\theta^2\sin\theta + F_f}{m_{\mathrm{tot}}}\right] - \cfrac{M_f}{mr}}{ r \left[\frac{4}{3} - \cfrac{m\cos^2\theta}{m_{\mathrm{tot}}} \right]} \\[6ex]
+        \ddot x &= \frac{f + mr\dot\theta^2\sin\theta + F_f - mr\ddot\theta\cos\theta}{m_{\mathrm{tot}}}
 
-        \ddot\theta &= \frac{g\sin\theta + \cos\theta \left[\cfrac{-f - mr\dot\theta^2\sin\theta - F_f}{m_{\mathrm{tot}}}\right] - \cfrac{M_f}{mr}}{ r \left[\frac{4}{3} - \cfrac{m\cos^2\theta}{m_{\mathrm{tot}}} \right]} \tag{D1} \\[6ex]
+    \end{align}
+    <br/>
+    <p>
+        Substitute this expression for $\ddot x$ into the uniform-pole moment balance, then collect the terms containing
+        $\ddot\theta$. This comparison uses this paper's positive gravitational magnitude $g$; Barto's listed negative value is considered
+        separately below.
+    </p>
+    <br/>
+    \begin{align}
+
+        \frac{4}{3}mr^2\ddot\theta + mr\ddot x\cos\theta &= mgr\sin\theta - M_f \\[3ex]
+
+        \frac{4}{3}mr^2\ddot\theta
+        + mr\cos\theta\left[\frac{f+mr\dot\theta^2\sin\theta+F_f-mr\ddot\theta\cos\theta}{m_{\mathrm{tot}}}\right]
+        &= mgr\sin\theta-M_f \\[3ex]
+
+        \frac{4}{3}r\ddot\theta
+        + \cos\theta\left[\frac{f+mr\dot\theta^2\sin\theta+F_f}{m_{\mathrm{tot}}}\right]
+        - \frac{mr\cos^2\theta}{m_{\mathrm{tot}}}\ddot\theta
+        &= g\sin\theta-\frac{M_f}{mr} \\[3ex]
+
+        r\left[\frac{4}{3}-\frac{m\cos^2\theta}{m_{\mathrm{tot}}}\right]\ddot\theta
+        &= g\sin\theta
+        -\cos\theta\left[\frac{f+mr\dot\theta^2\sin\theta+F_f}{m_{\mathrm{tot}}}\right]
+        -\frac{M_f}{mr} \\[3ex]
+
+        \ddot\theta &= \frac{g\sin\theta + \cos\theta \left[\cfrac{-f - mr\dot\theta^2\sin\theta - F_f}{m_{\mathrm{tot}}}\right] - \cfrac{M_f}{mr}}{ r \left[\frac{4}{3} - \cfrac{m\cos^2\theta}{m_{\mathrm{tot}}} \right]} \tag{D1}
 
     \end{align}
     <br/>
     <br/>
     <p>
-        The local equivalent of (Barto cart) is obtained with a minor rearrangement of (19-F):
+        The horizontal-balance expression above also gives the local equivalent of (Barto cart):
     </p>
     <br/>
     \begin{align}
-
-        \ddot x &= \frac{f - mr \ddot\theta \cos\theta + mr \dot\theta^2 \sin\theta + F_f}{m_{\mathrm{tot}}} \tag{19-F} \\[6ex]
 
         \ddot x &= \frac{f + mr \left[\dot\theta^2 \sin\theta - \ddot\theta \cos\theta\right] + F_f}{m_c  + m} \tag{D2}
 
@@ -2050,17 +2467,17 @@
     <b>Interpretation of Cart-Track Friction</b>
     <p>
         The cart-track friction term $\mu_c\sgn(\dot x_t)$ in (Barto pole) and (Barto cart) corresponds to the simplified constant-force
-        models in equations (32) and (33), which omit the pole's motion from the normal-force calculation. Here $\mu_c$ is the constant
+        models in equations (24) and (25), which omit the pole's motion from the normal-force calculation. Here $\mu_c$ is the constant
         magnitude of the friction force and therefore has units of newtons, despite being described in [1] as a coefficient of friction.
         The force acts opposite to the cart's motion. This is a valid modelling choice; the recommended equations in section 5 instead use
-        the velocity-proportional model in equation (34) to avoid a discontinuity about zero velocity.
+        the velocity-proportional model in equation (26) to avoid a discontinuity about zero velocity.
     </p>
     <br/>
 
     <b>Interpretation of Pivot Friction</b>
     <p>
         The pivot-friction term in (Barto pole) is proportional to the pole's angular velocity and represents a damping moment opposing its
-        rotation. It is therefore consistent with equation (40), where the corresponding local damping coefficient is $b_p$. Dimensional
+        rotation. It is therefore consistent with equation (32), where the corresponding local damping coefficient is $b_p$. Dimensional
         consistency requires Barto's $\mu_p$ to have units of moment per angular velocity (N m s/rad), despite its description in [1] as a
         coefficient of friction. This is a difference in parameter terminology, not in the form of the damping model.
     </p>
@@ -2131,19 +2548,62 @@
         Coulomb coefficients. Their physical terms are represented below by the local signed quantities $F_f$ and $M_f$.
     </p>
     <p>
-        Applying the table mappings, substituting (Wieland force) and (Wieland mass) into (Wieland 9), and rearranging, gives:
+        Apply the table mappings first to Wieland's effective pole force. In particular, $l\mapsto r$,
+        $\mu_p\dot\theta\mapsto M_f$, and the signed source value $g\mapsto g_W$:
     </p>
     <br/>
     \begin{align}
 
-        \ddot x &= \frac{f + mr\dot\theta^2\sin\theta + F_f + \frac{3}{4}mg_W\sin\theta\cos\theta + \cfrac{3M_f\cos\theta}{4r}}{m_{\mathrm{tot}} - \frac{3}{4}m\cos^2\theta} \tag{E1} \\[6ex]
+        \tilde F
+        &= mr\dot\theta^2\sin\theta
+        +\frac{3}{4}m\cos\theta\left(\frac{M_f}{mr}+g_W\sin\theta\right) \\[3ex]
+
+        &= mr\dot\theta^2\sin\theta
+        +\frac{3M_f\cos\theta}{4r}
+        +\frac{3}{4}mg_W\sin\theta\cos\theta
+
+    \end{align}
+    <br/>
+    <p>
+        The effective pole mass uses only symbols that retain the same meaning under the mapping. Expanding it gives:
+    </p>
+    <br/>
+    \begin{align}
+
+        \tilde m
+        &=m\left(1-\frac{3}{4}\cos^2\theta\right) \\[3ex]
+
+        &=m-\frac{3}{4}m\cos^2\theta
+
+    \end{align}
+    <br/>
+    <p>
+        Now substitute both expanded expressions into (Wieland 9), together with $F\mapsto f$,
+        $-\mu_c\sgn(\dot x)\mapsto F_f$, and $M\mapsto m_c$. Combining $m_c+m$ as
+        $m_{\mathrm{tot}}$ then gives the local cart-acceleration equation:
+    </p>
+    <br/>
+    \begin{align}
+
+        \ddot x
+        &= \frac{
+            f+F_f+mr\dot\theta^2\sin\theta
+            +\cfrac{3M_f\cos\theta}{4r}
+            +\frac{3}{4}mg_W\sin\theta\cos\theta
+        }{
+            m_c+m-\frac{3}{4}m\cos^2\theta
+        } \\[6ex]
+
+        &= \frac{f+mr\dot\theta^2\sin\theta+F_f
+        +\frac{3}{4}mg_W\sin\theta\cos\theta
+        +\cfrac{3M_f\cos\theta}{4r}}
+        {m_{\mathrm{tot}}-\frac{3}{4}m\cos^2\theta} \tag{E1}
 
     \end{align}
     <br/>
     <p>
         Wieland uses $g_W=-9.8\,\mathrm{m/s^2}$ as a signed acceleration, whereas this paper uses $g=9.8\,\mathrm{m/s^2}$ as a positive
-        magnitude. Substituting $g_W=-g$ into (E1) gives equation (24-F) specialized to a uniform pole with
-        $J=\frac{1}{3}mr^2$.
+        magnitude. Substituting $g_W=-g$ into (E1) gives the uniform-pole cart-acceleration equation (45).
     </p>
     <p>
         Applying the notation mappings and rearranging (Wieland 10) gives:
@@ -2152,8 +2612,7 @@
     <br/>
 
     <p>
-        With the same substitution $g_W=-g$, equation (E2) is equation (23-F) specialized to a
-        uniform pole.
+        With the same substitution $g_W=-g$, equation (E2) is the uniform-pole angular-acceleration equation (44).
     </p>
     <br/>
     <br/>
@@ -2176,7 +2635,7 @@
     <b>Cart-Pole Friction</b>
     <p>
         Equations (E1) and (E2) use the local signed moment $M_f$ for Wieland's velocity-proportional pivot friction term. In Wieland's source
-        equations, $M_f=\mu_p\dot\theta$; this represents a damping moment opposing the pole's rotation and is consistent with equation (40),
+        equations, $M_f=\mu_p\dot\theta$; this represents a damping moment opposing the pole's rotation and is consistent with equation (32),
         where the local damping coefficient is $b_p$. Dimensional consistency requires Wieland's $\mu_p$ to have units N m s/rad.
     </p>
     <br/>
@@ -2251,7 +2710,8 @@
     <p>
         <i>
             Colin,
-            <br />January 4th, 2020
+            <br />Originally published January 4, 2020
+            <br />Last revised July 20, 2026
         </i>
     </p>
     <br/>
