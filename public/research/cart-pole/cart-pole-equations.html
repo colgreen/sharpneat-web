@@ -387,13 +387,15 @@
 
     <h3>3.3 Inertial Force on Point G</h3>
     <p>
-        We now adopt d'Alembert's principle (see <a href="#appendixA">appendix A</a>).
+        We now use d'Alembert's principle to write Newton's Second Law in dynamic-equilibrium form. In this form, an inertial bookkeeping
+        force $\mathbf{F}^i_G=-m\mathbf{a}_G$ is added to the ordinary applied forces so that their sum can be written as zero; it is not an
+        additional physical force. Readers unfamiliar with this construction should read <a href="#appendixA">appendix A</a> before
+        continuing, where the translational and rotational forms used in sections 3.3-3.5 are explained.
     </p>
     <p>
-        The pendulum or pole's mass at point G resists acceleration, resulting in an inertial force (denoted with a superscript i)
-        with a direction opposite to the direction of acceleration. We obtain this force by multiplying equations
-        (7) and (8) with the pendulum's mass (m) as per Newton's Second Law of motion $F=ma$, and changing the sign to 
-        obtain a force in the opposite direction to the acceleration of G:
+        For the pole's translational motion, the resultant inertial force (denoted with a superscript i) is represented at its centre of
+        mass G and points opposite to the acceleration of G. We obtain its components by multiplying the accelerations in equations
+        (7) and (8) by $-m$:
     </p>
 
     <p>Inertial force (x-axis)</p>
@@ -418,7 +420,7 @@
     \end{align}    
     <br/>
 
-    <h3>3.4 Forces on the Cart</h3>
+    <h3>3.4 Horizontal Balance for the Combined Cart-Pole System</h3>
     <p>
         The pole and cart exert equal and opposite forces on each other at pivot P. Rather than introduce this unknown interaction force,
         we write the horizontal dynamic-equilibrium balance for the combined cart-pole system. The pivot interaction is then internal to
@@ -627,7 +629,8 @@
 
     <h3>3.6 Combining the Horizontal-Force and Moment Equations</h3>
     <p>
-        Equation (12) gives the horizontal-force balance for the cart, while equation (18) gives the moment balance for the pole.
+        Equation (12) gives the horizontal-force balance for the combined cart-pole system, while equation (18) gives the moment balance
+        for the pole.
         These two equations can be combined and rearranged to arrive at a
         complete set of equations for the cart-pole model.
     </p>
@@ -773,7 +776,17 @@
     </p>
     <br/>
 
-    <h4>3.7.1 Cart-Track Friction</h4>
+    <blockquote style="background-color:eeeeee; padding: 14px">
+        <p>
+            <b>Main derivation route.</b> Sections 3.7.1 and 3.7.2 compare several friction models in detail and explain why the linear
+            models (26) and (32) are adopted. Readers wishing to proceed directly to the recommended equations may skip to
+            <a href="#frictionEquations">section 3.7.3</a>, where $F_f$ and $M_f$ are carried as generic signed terms. Section 5 repeats
+            and substitutes the adopted linear models.
+        </p>
+    </blockquote>
+    <br/>
+
+    <h4>3.7.1 Cart-Track Friction Models (Optional Detail)</h4>
     <h5>Coulomb Model</h5>
     <p>
         For sliding friction between two surfaces we first examine the <a href="https://en.wikipedia.org/wiki/Friction#Dry_friction">Coulomb
@@ -792,6 +805,11 @@
     <br/>
     $$ F_f = -\mu_c N_c \sgn(\dot x) \tag{21}$$
     <br/>
+    <p>
+        Here $\sgn(v)$ is the standard sign function: $+1$ when $v&gt;0$, $-1$ when $v&lt;0$, and $0$ when $v=0$. The leading minus sign
+        therefore makes $F_f$ oppose the cart's velocity. At exactly zero velocity this model sets $F_f=0$; as noted above, it does not
+        represent the static-friction forces that can act while the cart remains at rest.
+    </p>
     <p>
         Here $N_c$ is the upward normal reaction exerted by the track on the cart, and $\mu_c$ is the dimensionless coefficient of friction
         between the cart and the track. While the cart remains in contact with the track, $N_c$ is nonnegative.
@@ -908,7 +926,7 @@
     <br/>
     <br/>
 
-    <h4>3.7.2 Pivot Friction</h4>
+    <h4>3.7.2 Pivot Friction Models (Optional Detail)</h4>
     <h5>Coulomb Model</h5>
     <p>
         The joint that connects the pole to the cart will also exhibit friction, resulting in an additional friction moment
@@ -967,6 +985,11 @@
 
     \end{align}
     <br/>
+    <p>
+        Equation (30) contains both unknown accelerations, $\ddot x$ and $\ddot\theta$. Consequently, substituting the reaction magnitude
+        from (30) into the Coulomb model (27) makes $M_f$ and the accelerations mutually dependent. They must be solved together rather
+        than by calculating $M_f$ first and then evaluating the acceleration equations in sequence.
+    </p>
     <h5>Simplified Coulomb Approximation (Optional)</h5>
     <p>
         As with cart-track friction, we may replace the varying pivot-reaction magnitude with a constant effective bearing load
@@ -1010,7 +1033,8 @@
     <p>
         This superposition is a modelling assumption, not a general bearing law. The coefficients and effective radius should be calibrated
         together over the intended operating range; a more detailed bearing model may be needed when friction varies nonlinearly with load
-        or speed.
+        or speed. Because equation (33) retains the reaction-dependent term from (27), it also retains the implicit acceleration coupling
+        identified after equation (30).
     </p>
     <p>
         For the recommended equations we use the linear moment (32), which is physically plausible for a lubricated joint and compatible
@@ -1025,11 +1049,13 @@
     <br/>
     <br/>
 
-    <h4>3.7.3 Equations of Motion with Friction</h4>
+    <h4 id="frictionEquations">3.7.3 Equations of Motion with Friction</h4>
     <p>
         The horizontal-force balance (12) and moment balance (18) can be extended to include the friction force $F_f$ and friction moment $M_f$, giving the
-        following equations of motion. At this stage $F_f$ and $M_f$ may be supplied by any of the models above. Section 5 substitutes the
-        adopted linear damping models from equations (26) and (32). With friction included, the two balances used in section 3.6 become:
+        following equations of motion. These algebraic relations can be combined with any of the models above, but they form a direct
+        evaluation sequence only when $F_f$ and $M_f$ can be calculated from the current state and parameters without already knowing
+        $\ddot x$ or $\ddot\theta$. Section 5 uses the acceleration-independent linear damping models from equations (26) and (32).
+        With friction included, the two balances used in section 3.6 become:
     </p>
     <br/>
 
@@ -1088,8 +1114,15 @@
     $$
     <br/>
     <p>
-        The evaluation order remains the same: evaluate (35) to obtain $\ddot x$, then substitute that value into (34) to obtain
-        $\ddot\theta$.
+        For acceleration-independent friction models, the evaluation order remains the same: calculate $F_f$ and $M_f$ from the current
+        state, evaluate (35) to obtain $\ddot x$, then substitute that value into (34) to obtain $\ddot\theta$. This applies, in particular,
+        to the adopted linear damping models (26) and (32).
+    </p>
+    <p>
+        The reaction-dependent Coulomb models do not permit that simple sequence. Equation (23) contains $\ddot\theta$, while equations
+        (27) and (33) depend through (30) on both $\ddot x$ and $\ddot\theta$. With any of those choices, equations (34)-(35), the selected
+        friction definitions, and any required contact or zero-velocity regime conditions form one implicit, generally nonlinear and
+        piecewise system that must be solved simultaneously.
     </p>
     <br/>
 
@@ -1288,7 +1321,8 @@
     <p>
         We now add the signed cart-track friction force $F_f$ and the signed pivot friction moment $M_{f,i}$. The cart friction force
         appears on the applied-force side of the horizontal balance, while the pivot friction moment appears in the moment balance for
-        pole $i$:
+        pole $i$. As in the single-pole case, the resulting cart-first calculation is explicit only when these friction loads can be
+        evaluated without already knowing the accelerations:
     </p>
     <br/>
     \begin{align}
@@ -1379,11 +1413,17 @@
     $$
     <br/>
     <p>
-        The angular-acceleration expression used in that substitution is the second equation in the evaluation sequence:
+        The angular-acceleration expression used in that substitution is:
     </p>
     <br/>
     $$ \ddot\theta_i = \frac{m_i r_i(g\sin\theta_i - \ddot x\cos\theta_i) - M_{f,i}}{m_i r_i^2+J_i} \tag{43} $$
     <br/>
+    <p>
+        If $F_f$ and every $M_{f,i}$ depend only on the current state and parameters, evaluate (42) first and then evaluate (43) for
+        each pole. If any selected friction load depends on an unknown acceleration through a dynamic contact reaction, equations (42)-(43)
+        remain valid algebraic relations but not an explicit evaluation sequence; the acceleration and friction equations must instead be
+        solved together.
+    </p>
     <br/>
     <br/>
 
@@ -1402,11 +1442,39 @@
 
     <h3>4.1 Rotational Inertia</h3>
     <p>
-        As discussed in section 3.5, the body moment of inertia for an extended pole is measured about its centre of mass. For a uniform
-        pole of full length $L=2r$, this is:
+        As discussed in section 3.5, the body moment of inertia for an extended pole is measured about its centre of mass. The uniform-pole
+        specialization used here idealizes the pole as a slender rod with mass distributed evenly along its full length $L$. Let $s$ be a
+        coordinate along the pole measured from G, so that the two ends are at $s=-L/2$ and $s=L/2$. A short element of length $ds$ has
+        mass $dm=(m/L)ds$.
+    </p>
+    <p>
+        Imagine dividing the pole into many small pieces. An equal-mass piece twice as far from G needs twice as much force to achieve the
+        same angular acceleration. The force is tangential and therefore perpendicular to the pole, so its moment about G is the force
+        multiplied by its distance from G. Acting twice as far from G therefore supplies a second factor of two. The piece's contribution
+        to rotational inertia is consequently $2\mathbin{\times}2=4=2^2$ times as large. This is why the distance from G appears squared in $s^2\,dm$.
+        For the uniform pole, substituting $dm=(m/L)ds$ changes the sum over small pieces of mass into an integral along the pole:
     </p>
     <br/>
-    $$ J = \frac{1}{12}mL^2 = \frac{1}{12}m(2r)^2 = \frac{4}{12}mr^2 = \frac{1}{3}mr^2 $$
+    \begin{align}
+
+        J &= \int s^2\,dm \\[3ex]
+
+          &= \int_{-L/2}^{L/2}s^2\left(\frac{m}{L}\,ds\right) \\[3ex]
+
+          &= \frac{m}{L}\left[\frac{s^3}{3}\right]_{-L/2}^{L/2} \\[3ex]
+
+          &= \frac{m}{L}\left(\frac{L^3}{24}-\left(-\frac{L^3}{24}\right)\right) \\[3ex]
+
+          &= \frac{1}{12}mL^2.
+
+    \end{align}
+    <br/>
+
+    <p>
+        For a uniform pole, $L=2r$. Substituting this relation gives:
+    </p>
+    <br/>
+    $$ J = \frac{1}{12}m(2r)^2 = \frac{4}{12}mr^2 = \frac{1}{3}mr^2 $$
     <br/>
 
     <p>
@@ -1975,9 +2043,10 @@
         the underlying equations and model parameters are unchanged.
     </p>
     <p>
-        The main derivation and simulation guidance end here. Appendices A and B provide optional introductory background on d'Alembert's
-        principle and moment (torque) sign conventions. Appendices C-E provide optional historical verification against Cannon, Barto et al., and Wieland; they are not
-        required to implement the recommended equations.
+        The main derivation and simulation guidance end here. Appendices A and B provide supporting background on d'Alembert's principle
+        and moment (torque) sign conventions. Readers unfamiliar with the d'Alembert construction should consult appendix A when it is first
+        linked in section 3.3; readers already familiar with it may treat that appendix as optional. Appendices C-E provide optional historical
+        verification against Cannon, Barto et al., and Wieland; they are not required to implement the recommended equations.
     </p>
     <p>
         The source comparisons retain each source's notation at the point of quotation. They show that the familiar $\frac{4}{3}$ and
