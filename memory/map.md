@@ -10,13 +10,12 @@ Read these files first:
 
 Focused topic notes:
 
-- `cart-pole-equations.md`: completed revision summary, mathematical and notation invariants, supporting C# reproduction details, and future editing guidance for `public/research/cart-pole/cart-pole-equations.html`.
+- `cart-pole-equations.md`: revision and review outcomes, including F24-F30 verification, mathematical and notation conventions, numerical reproduction, and editing guidance for `public/research/cart-pole/cart-pole-equations.html`.
 
 Working areas:
 
-- `plans/`: plans, handovers, and verification checklists.
-- `plans/cart-pole-derivation-independent-review.md`: all seven findings (F24-F30) were addressed in `bfc5593`. The record covers symbolic, rendering, and numerical checks, all four reading-route walkthroughs, the internal cross-reference audit, the model assumption check (F29), and the diagram term trace (F25). The remaining checks are the direct substitution into (39) (F28) and the route-callout layout.
-- `tmp/`: disposable session notes and drafts that are not durable project memory.
+- `plans/`: active plans, handovers, and verification checklists.
+- `tmp/`: session scratch files and local copies of historical references. Source context is in `sources.md`.
 
 Domain content remains in the existing repo structure unless there is a clear reason to add a focused memory file.
 

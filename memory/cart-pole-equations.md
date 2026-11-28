@@ -128,7 +128,7 @@ Last updated: 2026-07-22
 - Keep local `g` as a positive gravitational-acceleration magnitude; signs in the equations encode direction.
 - Preserve literal source notation in source-labelled Appendix C-E displays and map it explicitly before using local equations.
 - Keep source dimensional `mu` parameters distinct from local dimensionless Coulomb coefficients.
-- Keep `r` general; `r=L/2` applies only to a uniform pole.
+- Keep `r` general. The uniform-pole specialization uses `r=L/2`.
 - Keep vector/scalar typography and uppercase point subscripts consistent.
 - Keep multiple-pole pivot damping indexed as `b_{p,i}`.
 - Keep the nonsingular cart-acceleration-first route as the main instructional path. Derive the opposite elimination only where a source comparison requires it, currently Appendix D.
@@ -152,7 +152,11 @@ Last updated: 2026-07-22
 - Section 2.1 makes clear that G can accelerate. The common translational acceleration has zero moment about G, giving the simpler rotational law. Section 3.5 uses P to eliminate the unknown pivot reaction from the calculation and includes the moment of the inertial force at G.
 - Keep section 2.1 brief and tied to the model. Introduce the two system boundaries, moments and body inertia about G, and the inertial terms used in the derivation. Explain why the cart-on-pole force has zero moment about P. Leave the pivot-shift argument and signed inertial moment to section 3.5, and the distance-squared calculation of $J$ to section 4.1.
 - The introduction and inline links identify the single-pole, multiple-pole, and optional routes. The derivation now expands one generic pole's signed contribution before summing in section 3.8. The numbered equations remain (1)–(51). The earlier two-pole topology and integration plots are now figures 4–6.
-- See [the independent review plan](plans/cart-pole-derivation-independent-review.md) for the finding-by-finding outcomes and verification.
+- The F24-F30 review is complete. The implementation is in `bfc5593`, with follow-up checks for the reading routes in `27df3f0`, cross-references in `bb30eda`, model assumptions in `3a5add0`, and force diagrams in `c649685`. The detailed plan through the diagram check is preserved at `c649685`.
+- The force and moment terms trace to figures 2 and 3. Figure 2 represents the track through the external reaction $N_c$. Both figures use default superscript positioning and the same small relative subscript offset for $\mathbf{F}^i_G$.
+- The model omits collisions between poles and uses nonnegative damping coefficients. The optional wheel-bearing interpretation assumes rolling without slipping.
+- Direct substitution of (40) into (39) reproduced the expanded per-pole terms in section 3.8. Exact polynomial expansion after clearing denominators confirmed equations (41)–(43) for two poles, with zero residuals in the horizontal and both moment balances with and without friction.
+- The reading guide, six route handoffs, and both force diagrams fit at 1,280 px and 400 px in Chrome and in A4 print. Figure 1's image, caption, and border stay together in print. The full article rendered 745 MathJax expressions with zero errors.
 
 ## Numerical Reproduction
 
