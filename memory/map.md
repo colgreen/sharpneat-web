@@ -10,15 +10,12 @@ Read these files first:
 
 Focused topic notes:
 
-- `cart-pole-equations.md`: completed revision summary, mathematical and notation invariants, supporting C# reproduction details, and future editing guidance for `public/research/cart-pole/cart-pole-equations.html`.
+- `cart-pole-equations.md`: revision and review outcomes, including F24-F30 verification, mathematical and notation conventions, numerical reproduction, and editing guidance for `public/research/cart-pole/cart-pole-equations.html`.
 
 Working areas:
 
-- `plans/`: active plans, handovers, and task checklists worth preserving.
-- `plans/cart-pole-derivation-follow-up.md`: completed F18-F23 follow-up review covering implicit Coulomb-friction evaluation, prerequisite signposting, uniform-rod inertia, main-path friction navigation, system-boundary labelling, and sign-function notation.
-- `plans/cart-pole-derivation-review.md`: completed correctness, structure, flow, and basic-algebra accessibility review of the canonical cart-pole paper, including outcomes and verification for findings F1-F17.
-- `plans/cart-pole-pedagogical-simplification.md`: ordered, one-pass-at-a-time plan for improving the derivation's pacing while preserving its basic-algebra audience.
-- `tmp/`: disposable session notes and drafts that are not durable project memory.
+- `plans/`: active plans, handovers, and verification checklists.
+- `tmp/`: session scratch files and local copies of historical references. Source context is in `sources.md`.
 
 Domain content remains in the existing repo structure unless there is a clear reason to add a focused memory file.
 

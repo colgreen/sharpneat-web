@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 370" width="540" height="370"
+     role="img" aria-labelledby="title description">
+  <title id="title">Forces on the combined cart and pole</title>
+  <desc id="description">The system boundary encloses the cart and pole. Solid arrows show their weights, the applied force and the
+    track reaction. Dashed arrows show the cart and pole inertial forces. An inset shows the two equal and opposite reactions at P.</desc>
+  <style>
+    .body { fill:#d8e2e9; stroke:#263746; stroke-width:2 }
+    .rod { fill:none; stroke:#263746; stroke-width:6; stroke-linecap:round }
+    .point { fill:#263746 }
+    .boundary { fill:none; stroke:#52606a; stroke-width:1.5; stroke-dasharray:2 5; stroke-linecap:round }
+    .force { stroke:#263746; stroke-width:2.5; marker-end:url(#force-tip) }
+    .inertial { stroke:#853b18; stroke-width:2.5; stroke-dasharray:6 3; marker-end:url(#inertial-tip) }
+    .symbol { fill:#182631; font:italic 21px Georgia,serif }
+    .note { fill:#182631; font:16px Arial,sans-serif }
+    .inertial-label { fill:#853b18 }
+    .sub { font-size:70%; baseline-shift:sub }
+    .sup { font-size:70%; baseline-shift:super }
+  </style>
+  <defs>
+    <marker id="force-tip" markerWidth="10" markerHeight="10" refX="9.5" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 10,5 0,10 Z" fill="#263746"/>
+    </marker>
+    <marker id="inertial-tip" markerWidth="10" markerHeight="10" refX="9.5" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 10,5 0,10 Z" fill="#853b18"/>
+    </marker>
+  </defs>
+
+  <path class="boundary" d="M107,305 V186 Q107,176 117,176 H247 L297,35 Q300,26 312,26 H418
+                            Q430,26 430,39 V164 L398,199 V305 Q398,314 389,314 H116 Q107,314 107,305 Z"/>
+  <text x="438" y="39" class="note">System</text>
+  <text x="438" y="58" class="note">boundary</text>
+  <path d="M221,150 285,206" fill="none" stroke="#687580" stroke-width="1.25"/>
+
+  <rect x="135" y="206" width="227" height="58" rx="4" class="body"/>
+  <circle cx="174" cy="276" r="12" class="body"/>
+  <circle cx="319" cy="276" r="12" class="body"/>
+  <path d="M285,206 393,51" class="rod"/>
+
+  <path d="M362,235 H466" class="force"/>
+  <path d="M319,337 V289" class="force"/>
+  <path d="M227,236 V322" class="force"/>
+  <path d="M352,110 V181" class="force"/>
+  <path d="M227,236 H151" class="inertial"/>
+  <path d="M352,110 290,52" class="inertial"/>
+
+  <circle cx="227" cy="236" r="3.5" class="point"/>
+  <circle cx="285" cy="206" r="4" class="point"/>
+  <circle cx="352" cy="110" r="4" class="point"/>
+  <text x="235" y="229" class="symbol">C</text>
+  <text x="302" y="202" class="symbol">P</text>
+  <text x="364" y="115" class="symbol">G</text>
+  <text x="477" y="241" class="symbol">f</text>
+  <text x="330" y="343" class="symbol">N<tspan class="sub">c</tspan></text>
+  <text x="236" y="331" class="symbol">m<tspan class="sub">c</tspan><tspan>g</tspan></text>
+  <text x="360" y="184" class="symbol">mg</text>
+  <text x="147" y="228" class="symbol inertial-label" style="font-size:18px">−m<tspan class="sub">c</tspan><tspan>ẍ</tspan></text>
+  <text x="250" y="47" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
+
+  <rect x="16" y="29" width="222" height="122" rx="4" fill="#f4f7f9" stroke="#687580"/>
+  <text x="28" y="52" class="note">Internal reactions at P</text>
+  <path d="M123,99 181,73" class="force"/>
+  <path d="M123,99 65,125" class="force"/>
+  <circle cx="123" cy="99" r="3.5" class="point"/>
+  <text x="184" y="77" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
+  <text x="37" y="134" class="symbol"><tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
+</svg>
