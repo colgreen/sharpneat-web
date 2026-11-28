@@ -3,7 +3,7 @@
 - Reviewed: 2026-07-22
 - Reviewed page: `public/research/cart-pole/cart-pole-equations.html`
 - Status: F24-F30 implemented and verified in the working tree on 2026-11-28.
-- Earlier review records: `cart-pole-derivation-review.md` and `cart-pole-derivation-follow-up.md`
+- Earlier reviews closed in `f77aaea` (F1-F17) and `f0c7a3c` (F18-F23).
 
 ## Review Goal
 

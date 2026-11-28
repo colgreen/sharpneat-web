@@ -14,11 +14,8 @@ Focused topic notes:
 
 Working areas:
 
-- `plans/`: active plans, handovers, and task checklists worth preserving.
-- `plans/cart-pole-derivation-independent-review.md`: F24-F30 independent review and November implementation outcomes, covering prerequisite mechanics, force diagrams, reader routes, kinematics wording, multiple-pole algebra, model assumptions, and numerical reproducibility.
-- `plans/cart-pole-derivation-follow-up.md`: completed F18-F23 follow-up review covering implicit Coulomb-friction evaluation, prerequisite signposting, uniform-rod inertia, main-path friction navigation, system-boundary labelling, and sign-function notation.
-- `plans/cart-pole-derivation-review.md`: completed correctness, structure, flow, and basic-algebra accessibility review of the canonical cart-pole paper, including outcomes and verification for findings F1-F17.
-- `plans/cart-pole-pedagogical-simplification.md`: ordered, one-pass-at-a-time plan for improving the derivation's pacing while preserving its basic-algebra audience.
+- `plans/`: plans, handovers, and verification checklists.
+- `plans/cart-pole-derivation-independent-review.md`: all seven findings (F24-F30) were addressed in `bfc5593`. The record covers symbolic, rendering, and numerical checks. Completion of the full checklist is unconfirmed, including the end-to-end reading-route walkthroughs and the audit of all equation, section, table, figure, and appendix references.
 - `tmp/`: disposable session notes and drafts that are not durable project memory.
 
 Domain content remains in the existing repo structure unless there is a clear reason to add a focused memory file.
