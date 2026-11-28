@@ -324,4 +324,17 @@ The model assumptions agree with equations (12), (18), and (48)–(51).
 
 Section 2 and figure 1 now state the midpoint property for a uniform pole. Sections 3.7.1, 3.8, and 5.1 make the rolling, collision, and damping assumptions explicit. One- and three-pole numerical checks satisfied the balances and the mechanical power identity to floating-point precision.
 
-The remaining checks are the diagram term trace (F25), the direct substitution into (39) (F28), and the route-callout layout. Check the layout after any resulting article edits.
+### F25 Diagram Term Trace
+
+| Balance | Diagram check |
+| --- | --- |
+| Combined horizontal balance (12) | Figure 2 shows the rightward applied force $f$, the cart inertial force $-m_c\ddot x$ at C, and the pole inertial force $\mathbf{F}^i_G$ at G. Its horizontal component is (10). The two weights and the track reaction are vertical. |
+| Combined vertical balance (22) | Figure 2 shows the upward track reaction $N_c$, both downward weights totalling $m_{\mathrm{tot}}g$, and the pole inertial force with vertical component (11). The cart inertial force is horizontal. The inset shows the opposite hinge forces as a pair internal to the combined system. |
+| Pole moment balance (13)–(18) | In figure 3 the distance from P to G is $r$. The downward weight gives $M_g<0$ about P in the drawn position. The up-and-left inertial force gives $M_G>0$ about P. The separate clockwise body inertial moment $M_i$ is negative in this example. The force $-\mathbf{N}_P$ acts at P and contributes zero moment about P. |
+| Isolated pole force balances (28)–(30) | Figure 3 shows the cart-on-pole force $-\mathbf{N}_P$, the pole weight $mg$, and $\mathbf{F}^i_G$. Equations (28) and (29) solve for the components of the opposite pole-on-cart force $\mathbf{N}_P$ shown in figure 2's inset. Equation (30) gives its magnitude, which is the same for either member of the pair. |
+
+The trace passed. Figure 2 depicts the external track through the reaction arrow $N_c$, with the track line removed from inside the system boundary. Both SVGs were rendered in Chrome and checked against their captions, HTML alternative text, and equation signs.
+
+Figures 2 and 3 use default superscript positioning for $\mathbf{F}^i_G$. The same small relative offset brings the subscript G back beneath the i in both figures.
+
+The remaining checks are the direct substitution into (39) (F28) and the route-callout layout. Check the layout after any resulting article edits.

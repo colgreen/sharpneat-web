@@ -33,7 +33,6 @@
   <text x="438" y="58" class="note">boundary</text>
   <path d="M221,150 285,206" fill="none" stroke="#687580" stroke-width="1.25"/>
 
-  <path d="M124,289 H384" stroke="#687580" stroke-width="2"/>
   <rect x="135" y="206" width="227" height="58" rx="4" class="body"/>
   <circle cx="174" cy="276" r="12" class="body"/>
   <circle cx="319" cy="276" r="12" class="body"/>
@@ -57,7 +56,7 @@
   <text x="236" y="331" class="symbol">m<tspan class="sub">c</tspan><tspan>g</tspan></text>
   <text x="360" y="184" class="symbol">mg</text>
   <text x="147" y="228" class="symbol inertial-label" style="font-size:18px">−m<tspan class="sub">c</tspan><tspan>ẍ</tspan></text>
-  <text x="250" y="47" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan x="270" class="sup">i</tspan><tspan x="270" class="sub">G</tspan></text>
+  <text x="250" y="47" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
 
   <rect x="16" y="29" width="222" height="122" rx="4" fill="#f4f7f9" stroke="#687580"/>
   <text x="28" y="52" class="note">Internal reactions at P</text>

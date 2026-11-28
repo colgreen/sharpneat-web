@@ -47,7 +47,7 @@
   <text x="321" y="138" class="symbol">G</text>
   <text x="303" y="231" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
   <text x="318" y="201" class="symbol">mg</text>
-  <text x="216" y="69" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub">G</tspan></text>
+  <text x="216" y="69" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
   <text x="409" y="130" class="symbol inertial-label">M<tspan class="sub">i</tspan></text>
   <text x="423" y="182" class="note inertial-label" text-anchor="middle">Body inertial</text>
   <text x="423" y="201" class="note inertial-label" text-anchor="middle">moment</text>

@@ -15,7 +15,7 @@ Focused topic notes:
 Working areas:
 
 - `plans/`: plans, handovers, and verification checklists.
-- `plans/cart-pole-derivation-independent-review.md`: all seven findings (F24-F30) were addressed in `bfc5593`. The record covers symbolic, rendering, and numerical checks, all four reading-route walkthroughs, the internal cross-reference audit, and the model assumption check (F29). The remaining checks are the diagram term trace (F25), the direct substitution into (39) (F28), and the route-callout layout.
+- `plans/cart-pole-derivation-independent-review.md`: all seven findings (F24-F30) were addressed in `bfc5593`. The record covers symbolic, rendering, and numerical checks, all four reading-route walkthroughs, the internal cross-reference audit, the model assumption check (F29), and the diagram term trace (F25). The remaining checks are the direct substitution into (39) (F28) and the route-callout layout.
 - `tmp/`: disposable session notes and drafts that are not durable project memory.
 
 Domain content remains in the existing repo structure unless there is a clear reason to add a focused memory file.
