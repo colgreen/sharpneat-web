@@ -2046,55 +2046,47 @@
 
     <p>
         Figure 6 shows that the Euler trajectory deviates by a modest but visible amount from the RK4 trajectory, even though both use a
-        timestep of 0.001 seconds. Because the RK4 trajectories at timestep sizes 0.001, 0.005, and 0.01 seconds agree closely, we use the
-        RK4 trajectory as the visual reference for this figure. It is not assumed to be an exact solution, and this graphical comparison
-        does not establish a trajectory-wide error bound. The finer reference used for the final-angle test in table 5 is defined separately
-        below. In both plotted trajectories, the maximum pole angle decreases on each successive swing, as expected for this damped system
-        with no external force supplying energy.
+        timestep of 0.001 seconds. In both plotted trajectories, the maximum pole angle decreases on each successive swing, as expected
+        for this damped system with no external force supplying energy.
     </p>
     <p>
-        We now ask a narrower quantitative question: for each method, how large can the timestep be while the absolute pole-angle error
-        at exactly 15 seconds remains below 0.01 radians relative to a fine-step RK4 reference? We compare Euler's method, Heun's
-        second-order Runge-Kutta method (RK2), and RK4:
+        We use the RK4 trajectory from figure 6 as a fixed reference and ask how large a timestep each method can use while keeping
+        its pole angle within 0.01 radians of that reference at every step of the 15-second run. We compare Euler's method, Heun's
+        second-order Runge-Kutta method (RK2), and RK4 itself at coarser timesteps.
     </p>
     <br/>
 
     <blockquote style="padding:20px">
-        <span><b>Table 5: Approximate timestep threshold per method for an absolute pole-angle error at 15 seconds of less than 0.01 radians (approx. 0.57°)</b></span>
+        <span><b>Table 5. Timesteps found by the search that kept the pole-angle error below 0.01 radians (approx. 0.57°) at the end of every step</b></span>
         <br/>
         <br/>
         <table class="tg" align="center">
-            <tr><th>Method</th><th>Timestep (seconds)</th><th>Steps over 15 seconds</th><th>Signed pole-angle error at 15 seconds (rad)</th> </tr>
-            <tr><td>RK4</td><td>0.0892857</td><td>168</td><td>+0.00969373</td></tr>
-            <tr><td>RK2 (Heun)</td><td>0.0352113</td><td>426</td><td>-0.00978981</td></tr>
-            <tr><td>Euler</td><td>0.0000124648</td><td>1,203,384</td><td>-0.0099999965</td></tr>
+            <tr><th>Method</th><th>Timestep (seconds)</th><th>Steps over 15 seconds</th><th>Maximum absolute pole-angle error (rad)</th></tr>
+            <tr><td>RK4</td><td>0.0892857</td><td>168</td><td>0.00969373</td></tr>
+            <tr><td>RK2 (Heun)</td><td>0.0142450</td><td>1,053</td><td>0.00999880</td></tr>
+            <tr><td>Euler</td><td>0.0000124648</td><td>1,203,384</td><td>0.0099999965</td></tr>
         </table>      
     </blockquote>
 
     <p>
-        The reference pole angle was calculated using RK4 with a timestep of 0.000005 seconds (3,000,000 steps), giving
-        $\theta(15)\approx 2.8896449084417$ radians. Halving the reference timestep from 0.00001 seconds changed this value by about
-        $8\times10^{-13}$ radians. Because this change is far below the 0.01-radian tolerance, it supports treating the reference as
-        numerically converged for this final pole-angle metric; it does not establish a trajectory-wide error bound. Candidate timesteps
-        were restricted to $15/N$ seconds for integer step counts $N$, so that every run ended exactly at 15 seconds. For each method,
-        the step count was increased until the strict acceptance
-        criterion $|e|&lt;0.01$ radians was met, then a binary search identified the endpoint-error threshold: the smallest accepted $N$ within
-        the search bracket. Signed error is defined as the candidate final angle minus the reference final angle. The immediately coarser
-        counts failed for all three methods: 167 steps for RK4, 425 for RK2, and 1,203,383 for Euler.
+        To check the reference, we repeated the RK4 simulation with a timestep of 5 microseconds. The two pole-angle trajectories
+        differed by at most about $7.3\times10^{-11}$ radians at the times shared by both runs, well below the 0.01-radian tolerance.
+    </p>
+    <p>
+        At the end of each candidate step, we compare the pole angles at the same time, without wrapping them modulo $2\pi$. If the
+        time falls between two saved reference points, we estimate the reference angle by linear interpolation. A candidate passes
+        if the largest measured absolute difference is strictly less than 0.01 radians.
+    </p>
+    <p>
+        Each candidate uses $N$ steps of $15/N$ seconds so that the simulation ends at exactly 15 seconds. For each method, we doubled
+        $N$, starting at 2, until a trial passed. We then used binary search between the last failing trial and the first passing trial
+        until the counts were adjacent. The table reports the passing count. The immediately coarser counts of 167 for RK4, 1,052 for
+        RK2, and 1,203,383 for Euler all failed.
     </p>
 
-    <br/> 
     <p>
-        For this final-angle experiment, RK2's accepted timestep is about 2,825 times Euler's, and RK4's is 7,163 times Euler's; both
-        ratios exceed three orders of magnitude. RK2 and RK4 therefore meet this particular tolerance with far fewer timesteps. The limits
-        in table 5 apply only to the model parameters, 15-second duration, final-angle error measure, and tolerance used here; they do not
-        establish full-trajectory accuracy or a universal timestep recommendation.
-    </p>
-    <p>
-        For another use case, choose convergence metrics that match the intended result. If only a final angle matters, an endpoint test like
-        table 5 may be sufficient. If the full state trajectory matters, compare quantities such as $x$, $\dot x$, $\theta$, and $\dot\theta$
-        over the sampled time interval—for example by bounding the maximum absolute error in each quantity. Reduce the timestep until further
-        reductions change every required metric by less than its chosen tolerance.
+        In table 5, the RK2 timestep is about 1,143 times as long as Euler's, and the RK4 timestep is 7,163 times as long.
+        Both methods meet the pole-angle tolerance with far fewer steps in this experiment.
     </p>
     <br/>
 
@@ -2677,7 +2669,7 @@
         </i>
     </blockquote>
     <p>
-        Section 6.2 and table 5 compare Euler and Runge-Kutta methods for the 15-second final-angle test in this paper.
+        Section 6.2 and table 5 compare the pole-angle trajectories from Euler and Runge-Kutta methods over this paper's 15-second run.
     </p>
     <br/>
     <br/>    
@@ -2832,7 +2824,7 @@
     </blockquote>
     <p>
         The single-pole experiments used the same method and timestep as Barto et al. [1].
-        Section 6.2 and table 5 compare methods for this paper's own 15-second final-angle test.
+        Section 6.2 and table 5 compare pole-angle trajectories from different methods over this paper's 15-second run.
     </p>
     <br/>
     <br/>

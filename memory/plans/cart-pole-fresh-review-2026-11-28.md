@@ -12,13 +12,29 @@
 
 Finding numbers refer to the original review. Verify findings 1 and 5 in the same numerical rerun because both concern the §6.2 experiment. Clarify the relative and absolute acceleration before connecting Figure 3 to the pivot moment balance. Then update the integration recipe and walk the main reading routes through it. Finish with the optional friction and historical material.
 
-### Finding 1 (high) — Table 5 reports crossings within search brackets
+### Finding 1 (high) — Measure pole-angle error throughout the simulation
 
 **Where and why.** [§6.2, Table 5](../../public/research/cart-pole/cart-pole-equations.html#integration) asks how large the timestep can be. The implementation expands a bracket until a candidate passes, then uses binary search. The table values reproduce, but for Euler the endpoint error passes at much coarser timesteps too. The ratios compare the three reported values and should be described in that scope.
 
 **Evidence already checked.** At 1,613 Euler steps, $\tau=15/1613\approx0.00929944$ s and $\theta(15)\approx2.88743721028$ rad. The signed endpoint error is about $-0.002208$ rad, inside the strict $0.01$ rad tolerance. This timestep is about 746 times the reported Euler timestep. Against RK4 with 128 substeps per Euler step, the maximum absolute angle difference on the Euler grid is about $3.466$ rad, near $t=9.309$ s. A scan of every Euler count from 1 through 10,000 found passing counts at 1,613, 2,146–2,147, and 4,103–4,116. A separate check of every coarser integer count for Heun and RK4 found no earlier pass for either of those two methods in this experiment. The review did not exhaustively map the Euler acceptance region at finer timesteps.
 
-**Proposed change and verification.** Keep the reproducible table rows and describe them as crossings in their search brackets. Use the 1,613-step case to show how endpoint agreement can coexist with a large trajectory error. Rerun the reported adjacent counts, the coarser Euler case, and the Euler scan. Check that the question, caption, ratio discussion, and conclusion all describe the same metric and search scope. Reproduction inputs and baseline outputs are below.
+**Original endpoint rerun.** An independent double-precision rerun of (48)–(49) reproduced the three adjacent pass/fail pairs and all Euler passes from 1 through 10,000 steps. RK4 references using 64 or 128 substeps per Euler step gave the same maximum angle difference and time to the reported precision for the 1,613-step example. At 15 s that Euler pole is moving in the opposite direction from the reference ($\dot\theta=-7.536$ rad/s versus $+4.258$ rad/s). Its energy has risen by 0.41191 J while the reference has lost 0.19167 J. Its swings grow wider and take progressively longer. The signed final-angle error changes from $+0.02508$ rad at 1,612 steps to $-0.00221$ at 1,613 and $-0.02934$ at 1,614.
+
+**Revised purpose.** The user clarified that the experiment is meant to determine when the methods start to deviate during the run. The revised test measures the maximum absolute unwrapped pole-angle difference at the end of each candidate step over the 15-second run. It keeps the reference method, model, duration, and strict 0.01 rad tolerance. The article describes the revised test and its results. The 1,613-step example remains part of the review evidence.
+
+**Fixed reference and comparison times.** The January 2020 article (`60ea4c6`) records the visual RK4 agreement at 0.001, 0.005, and 0.01 s and uses 0.001 s in its Euler–RK4 figure. It asks where the methods begin to depart from the reference path, although the table reports only the error at 15 s. The January text gives no exact reference timestep for that table. Use the 0.001 s RK4 run from the figure as the fixed reference. Against RK4 integrated at 5 microseconds, the three plotted timesteps differ by at most $7.34\times10^{-11}$, $3.97\times10^{-8}$, and $5.04\times10^{-7}$ rad, respectively, at shared step times. Compare only at the candidate step ends. Use linear interpolation between saved RK4 angles to obtain the reference at off-grid times. At 1,613 Euler steps, the first sampled failure occurs at 0.148791 s and the maximum difference is 3.46563893 rad at 9.308741 s.
+
+**Trajectory rerun.** Double the integer step count $N$ until a trial passes and bisect to adjacent passing and failing counts, using $\tau=15/N$. The initial brackets were 128–256 for RK4, 1,024–2,048 for Heun, and 1,048,576–2,097,152 for Euler.
+
+| Method | Passing steps | Timestep (s) | Max. absolute error (rad) | Adjacent coarser steps | Max. absolute error (rad) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Euler | 1,203,384 | 0.0000124648491 | 0.00999999646 | 1,203,383 | 0.01000000478 |
+| Heun RK2 | 1,053 | 0.0142450142 | 0.00999880005 | 1,052 | 0.01001151334 |
+| RK4 | 168 | 0.0892857143 | 0.00969372966 | 167 | 0.01000994175 |
+
+- Independently checked all three adjacent pass/fail pairs by calculating each off-grid reference angle with a short RK4 step from the preceding saved state. All six decisions matched the linear interpolation. Every coarser Heun and RK4 count failed, as did every Euler count from 1 through 10,000. Euler counts between that sweep and the search bracket were not exhaustively scanned.
+- An earlier check reconstructed both curves between steps with cubic Hermite interpolation and measured on a 5-microsecond grid. It gave the same Euler and RK4 results and required one extra Heun step. The 1,053-step Heun run reached 0.01000241 rad briefly between steps under that reconstruction. The article now uses the simpler stepwise comparison and states exactly when it checks the angle.
+- Item 1 is complete. The revised §6.2 question, caption, table, search description, ratios, and conclusion use the same pole-angle metric. The reported Heun timestep is about 1,143 times Euler's and RK4's is 7,163 times Euler's. The references to Table 5 in appendices D and E use the new description. The supporting console's existing `--analyse` command reproduces the former endpoint experiment below.
 
 ### Finding 5 (medium) — Match the energy diagnosis to the measured quantity
 
@@ -27,6 +43,8 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 **Evidence already checked.** The mechanical energy changes from 0 to about $+0.133487$ J at $0.005$ s and $+0.439176$ J at $0.01$ s over the 15-second Euler runs. At $0.001$ s, the net changes are about $-0.135175$ J for Euler and $-0.191671$ J for RK4. Euler at $0.001$ s has some individual steps with increased energy despite the net decrease.
 
 **Proposed change and verification.** Describe the amplitude and phase behaviour visible in the plots. Give the separately computed energy changes if retaining the energy diagnosis. Recompute $E$ from each complete simulated state using the expression below, then check the sign and size of the changes against the continuous power balance.
+
+**Shared numerical rerun.** Recomputed the energy changes from the full simulated states during the Finding 1 rerun and reproduced all four values above. The chain-rule derivative of $E$ agreed with $-b_c\dot x^2-b_p\dot\theta^2$ within $1.6\times10^{-15}$ W at the sampled states. The positive net changes in the coarser Euler runs therefore occur in the numerical solution to a system whose continuous energy is nonincreasing. The wording for Figures 5–6 awaits the Finding 5 discussion.
 
 ### Finding 4 (medium) — Keep the centripetal explanation in the pivot-relative frame
 
@@ -83,9 +101,9 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 | Heun RK2 | 426 | −0.00978980678 | 425 | −0.01012561831 |
 | RK4 | 168 | +0.00969372959 | 167 | +0.01000994168 |
 
-- The local prebuilt `CartPoleConsole.dll` under `D:/home/projects/code/cartpole-physics/main/src/CartPoleConsole/bin/Debug/net10.0/`, run with `dotnet` and `--analyse`, reproduced the three table rows and §6.4’s precision results. The single-versus-double maximum absolute angle differences at $\tau=0.001$ s were approximately $6.81344\times10^{-5}$, $1.03984\times10^{-5}$, and $4.11779\times10^{-5}$ rad for Euler, Heun, and RK4 respectively. The signed final differences were approximately $-5.63873\times10^{-5}$, $+4.14422\times10^{-6}$, and $+3.50004\times10^{-5}$ rad. The coarser Euler sweep and the energy check used the independent implementation. [Supporting C# repository](https://github.com/colgreen/cartpole-physics)
+- The local prebuilt `CartPoleConsole.dll` under `D:/home/projects/code/cartpole-physics/main/src/CartPoleConsole/bin/Debug/net10.0/`, run with `dotnet` and `--analyse`, reproduced the endpoint table rows from the review baseline and §6.4’s precision results. The single-versus-double maximum absolute angle differences at $\tau=0.001$ s were approximately $6.81344\times10^{-5}$, $1.03984\times10^{-5}$, and $4.11779\times10^{-5}$ rad for Euler, Heun, and RK4 respectively. The signed final differences were approximately $-5.63873\times10^{-5}$, $+4.14422\times10^{-6}$, and $+3.50004\times10^{-5}$ rad. The revised trajectory search, the coarser Euler sweep, and the energy check used the independent implementation. [Supporting C# repository](https://github.com/colgreen/cartpole-physics)
 - For the single pole, compute total mechanical energy up to a constant as $E=\tfrac12(m_c+m)\dot x^2+mr\cos\theta\,\dot x\dot\theta+\tfrac12(J+mr^2)\dot\theta^2+mgr\cos\theta$, with $J=mr^2/3$ for Table 4. The continuous power balance is $\dot E=f\dot x-b_c\dot x^2-b_p\dot\theta^2$. The general balance with a sum of pivot losses also agreed to floating-point roundoff across the mechanics samples.
 
 ## Resume
 
-Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Start by discussing finding 1 and agreeing on what Table 5 should claim. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
+Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Finding 1 is complete. Resume with Finding 5 and review the wording for Figures 5–6 against the energy rerun above. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
