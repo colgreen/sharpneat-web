@@ -54,6 +54,10 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 **Proposed change and verification.** Describe the inward relative acceleration as $r\dot\theta^2$. Introduce the force interpretation after adding the pivot acceleration in (7)–(8). Check the horizontal, instantaneously stationary pole with a nonzero rightward cart force. The relative radial term vanishes and the absolute radial component includes the cart acceleration along PG. This limit was checked in the review.
 
+**Verification and article revision.** Projecting (7)–(8) onto the outward direction along PG gives $\ddot x\sin\theta-r\dot\theta^2$. The terms proportional to $\ddot\theta$ cancel. With the pole pointing right and both velocities zero, (48)–(49) give $\ddot x=0.90909$ m/s² for a 1 N push and the Table 4 masses. The relative radial acceleration is zero, while the track-relative radial acceleration is 0.90909 m/s² outward. Section 3.1 now describes the inward relative acceleration and its magnitude. After (7)–(8), the article explains that Newton's second law uses the track-relative acceleration and that the cart acceleration can contribute along PG. The familiar inward force component $mr\dot\theta^2$ follows when the cart acceleration has zero component along PG. The edits are ready for review.
+
+**Complete.** The user approved the final wording. The brief centripetal explanation relates the inward acceleration to the circular path. The tangential explanation shows how it changes the speed along the path and uses the initial downward motion of a horizontal pole as an example. For the uniform pole at release, (5) gives zero horizontal relative acceleration and (6) gives a downward relative acceleration of $3g/4$.
+
 ### Finding 3 (medium) — Connect Figure 3 to the moments about P
 
 **Where and why.** [Figures 2–3](../../public/research/cart-pole/cart-pole-equations.html#combinedForces) show the combined and isolated systems. Figure 3’s caption correctly uses the hinge force’s moment about G to establish the direction of angular acceleration and $M_i$. The derivation in §3.5 changes the moment centre to P. A beginner has to connect those two readings while keeping clockwise-positive angle and anticlockwise-positive moment straight.
@@ -61,6 +65,8 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 **Evidence already checked.** The rendered Figure 3 shows the hinge force acting through P, the weight producing a clockwise moment about P, the pictured inertial force producing an anticlockwise moment about P, and the pictured body inertial moment pointing clockwise. The isolated-pole caption gives an example direction for $M_i$.
 
 **Proposed change and verification.** Add a brief walk through those four terms about P near the figure or at the start of §3.5. Trace the force lines of action on the rendered diagram and check the signs against (13)–(17). Confirm that a reader can explain how the same hinge force has a moment about G and zero moment about P.
+
+**Wording for agreement.** Start §3.5 by explicitly recalling that Figure 3's caption takes the hinge force's moment about G. In the pivot balance, the same force passes through P and has zero moment about P. Use the following paragraph to identify the three remaining moments in the depicted case and give their signs before introducing the general component rule. The SVG arrow directions give an anticlockwise hinge moment about G, a clockwise weight moment about P, and an anticlockwise inertial-force moment about P. The body inertial moment remains clockwise about either point. Thus $M_g$, $M_G$, and $M_i$ have signs negative, positive, and negative in this example. The arrow lengths are schematic.
 
 ### Finding 2 (medium) — Carry the applied force into the integration recipe
 
@@ -108,4 +114,4 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 ## Resume
 
-Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1 and 5 are complete. Resume with Finding 4 and clarify the pivot-relative acceleration before moving to the moments about P. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
+Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1, 5, and 4 are complete. Resume with the proposed opening to §3.5 under Finding 3. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.

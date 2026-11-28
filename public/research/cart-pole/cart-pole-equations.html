@@ -366,32 +366,21 @@
 
     <blockquote style="background-color:eeeeee; padding:20px">
         <p>
-            Equations (5) and (6) convert the motion of G, stated in terms of angle and distance from P, into XY acceleration components.
-            They describe two distinct effects: terms dependent on angular velocity ($\dot\theta$), and terms dependent on angular
-            acceleration ($\ddot\theta$). At this stage they describe motion only, not the forces that cause it.
+            Equations (5) and (6) give the XY components of G's acceleration relative to P. The terms involving $\dot\theta^2$
+            give the centripetal acceleration, and the terms involving $\ddot\theta$ give the tangential acceleration.
         </p>
         <p>
-            The terms dependent on angular velocity describe <a href="https://en.wikipedia.org/wiki/Centripetal_force">centripetal acceleration</a>.
-            This acceleration is directed along PG, towards the centre of rotation P, and is required whenever G is moving along a circular arc.
-            The magnitude of the corresponding centripetal force $F_c$ for a mass $m$ at a given radius $r$ and angular velocity $\omega$ is:
-        </p>
-        
-        $$ F_c = mr\omega^2 $$
-        <br/>
-
-        <p>
-            As a basic check, the x-axis centripetal term in equation (5) is zero when the pole is vertical and has its maximum magnitude
-            when the pole is horizontal. Similarly, the y-axis centripetal term in equation (6) is zero when the pole is horizontal and
-            has its maximum magnitude when the pole is vertical.
+            The centripetal acceleration has magnitude $r\dot\theta^2$ and points along PG towards P. It keeps G on its circular
+            path around P by changing the direction of G's velocity.
         </p>
         <p>
-            The terms dependent on angular acceleration describe tangential acceleration. This acceleration is perpendicular to PG, i.e. along
-            the circular arc swept out by G. If $\dot\theta$ is non-zero but constant then G has centripetal acceleration, but no tangential
-            acceleration. If $\dot\theta$ is changing then G also has tangential acceleration.
+            The tangential acceleration points along the tangent to G's circular path, perpendicular to PG, and has magnitude
+            $r|\ddot\theta|$. It speeds G up when it points in the direction of motion and slows G down when it points the other way.
+            For example, when the pole is released from rest in a horizontal position, the tangent is vertical and G starts to move
+            downwards relative to P.
         </p>
         <p>
-            These terms give the tangential-acceleration components for a given $\ddot\theta$. Section 3.5 relates $\ddot\theta$
-            to the moments acting on the pole and its rotational inertia.
+            Section 3.5 relates $\ddot\theta$ to the moments acting on the pole and its rotational inertia.
         </p>
     </blockquote>
 
@@ -441,6 +430,12 @@
 
     \end{align}
     <br/>
+
+    <p>
+        Newton's second law relates the resultant force on the pole to G's acceleration relative to the track. Along PG, this
+        acceleration includes the inward centripetal term and any component of the cart's acceleration along PG. When the cart's
+        acceleration has zero component along PG, the inward component of the resultant force has magnitude $mr\dot\theta^2$.
+    </p>
 
     <blockquote style="background-color:eeeeee;padding:20px">
         <p>
