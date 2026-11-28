@@ -2012,13 +2012,13 @@
     <br/>
 
     <p>
-        Figure 5 shows the pole-angle trajectories produced by Euler's method at timestep sizes of 0.001, 0.005, and 0.01 seconds. The
-        trajectories diverge substantially within the 15-second simulation. For the two larger timesteps, the maximum pole angle increases
-        on successive swings, indicating that the numerical method is adding energy to the simulated system.
+        In figure 5, the Euler runs diverge in the size and timing of their swings. At timesteps of 0.005 and 0.01 seconds, the swings
+        grow over the course of the simulation.
     </p>
     <p>
-        This behaviour is inconsistent with the damped, unforced model, for which mechanical energy should decrease over time. It demonstrates
-        that Euler's method at these timestep sizes introduces enough numerical error to distort the longer-term dynamics significantly.
+        Calculating the total kinetic and gravitational potential energy from the simulated states gives gains of about 0.13 J and
+        0.44 J over 15 seconds at those two timesteps, respectively. These gains come from numerical error. Friction removes energy
+        from the system, and there is no applied force to supply it.
     </p>
 
     <p>
@@ -2038,16 +2038,14 @@
     <br/>
     <figure>
         <br/>
-        <img src="euler-vs-RK4.png" alt="Line plot of pole angle over 15 seconds comparing Euler and fourth-order Runge-Kutta integration at the same 0.001-second timestep; the trajectories remain close but gradually shift apart."/>
+        <img src="euler-vs-RK4.png" alt="Pole angle over 15 seconds for Euler and RK4 at a timestep of 0.001 seconds. The peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's."/>
         <br/>
         <figcaption><b>Figure 6.</b><br/>Euler's method vs. fourth-order Runge-Kutta (RK4); timestep size 0.001 seconds.</figcaption>
     </figure>
     <br/>    
 
     <p>
-        Figure 6 shows that the Euler trajectory deviates by a modest but visible amount from the RK4 trajectory, even though both use a
-        timestep of 0.001 seconds. In both plotted trajectories, the maximum pole angle decreases on each successive swing, as expected
-        for this damped system with no external force supplying energy.
+        In figure 6, the peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's.
     </p>
     <p>
         We use the RK4 trajectory from figure 6 as a fixed reference and ask how large a timestep each method can use while keeping

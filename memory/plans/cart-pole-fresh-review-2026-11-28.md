@@ -44,7 +44,9 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 **Proposed change and verification.** Describe the amplitude and phase behaviour visible in the plots. Give the separately computed energy changes if retaining the energy diagnosis. Recompute $E$ from each complete simulated state using the expression below, then check the sign and size of the changes against the continuous power balance.
 
-**Shared numerical rerun.** Recomputed the energy changes from the full simulated states during the Finding 1 rerun and reproduced all four values above. The chain-rule derivative of $E$ agreed with $-b_c\dot x^2-b_p\dot\theta^2$ within $1.6\times10^{-15}$ W at the sampled states. The positive net changes in the coarser Euler runs therefore occur in the numerical solution to a system whose continuous energy is nonincreasing. The wording for Figures 5–6 awaits the Finding 5 discussion.
+**Numerical and plot checks.** Recomputed the energy changes from the full simulated states and reproduced all four values above. The chain-rule derivative of $E$ agreed with $-b_c\dot x^2-b_p\dot\theta^2$ within $1.6\times10^{-15}$ W at the sampled states. A trapezoidal sum of this dissipated power along the RK4 run predicted a loss of 0.191671362 J, within $4.1\times10^{-9}$ J of the measured loss. The same sum was negative along all Euler runs. In Figure 5, the peaks rise at 0.005 s and 0.01 s and their timing moves away from the 0.001 s run. In Figure 6, both sets of peaks fall, and the Euler peaks lag farther behind the RK4 peaks on each swing, from 0.001 s at the first peak to 0.168 s at the eighth.
+
+**Complete.** Figure 5's discussion describes the visible changes in swing size and timing and reports the two measured energy gains, +0.13 J and +0.44 J. The text attributes them to the simulated cart and pole's kinetic and gravitational potential energies and explains the numerical gain in terms of the unforced, dissipative model. Figure 6's discussion and alternative text describe the falling peaks and the increasing Euler lag. The two smaller-timestep energy changes and the energy expression are recorded here for verification.
 
 ### Finding 4 (medium) — Keep the centripetal explanation in the pivot-relative frame
 
@@ -106,4 +108,4 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 ## Resume
 
-Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Finding 1 is complete. Resume with Finding 5 and review the wording for Figures 5–6 against the energy rerun above. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
+Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1 and 5 are complete. Resume with Finding 4 and clarify the pivot-relative acceleration before moving to the moments about P. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
