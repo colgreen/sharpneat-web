@@ -151,15 +151,15 @@
     <p>
         Figure 1 is drawn as a centre-of-mass schematic. For an ideal point-mass pendulum, all of the pendulum's mass is located at G,
         which may be imagined as a bob attached to a massless rigid rod. For a physical pole, G is instead the pole's centre of mass.
-        The illustrated pole continues beyond G to a schematic endpoint; only for a uniform pole is G at its midpoint and the full
-        physical length twice the distance PG.
+        The illustrated pole continues beyond G to a schematic endpoint. A uniform pole has G at its midpoint, so its
+        full length is twice the distance PG.
     </p>
 
     <figure>
         <br/>
         <img src="cart-pole-model.svg" alt="Centre-of-mass schematic of a cart on a horizontal track with a pendulum or pole pivoted to the cart, showing points O, C, P, and G; coordinates x and theta; distance r from pivot P to centre of mass G; and the fixed XY and rotating RT coordinate frames. G is partway along the illustrated pole, which continues to a schematic endpoint." />
         <br/>
-        <figcaption><b>Figure 1.</b><br/>Centre-of-mass schematic of the cart-pole balancing model. Point G lies partway along the illustrated pole, and PG shows the centre-of-mass distance $r$. The endpoint beyond G is schematic; only for a uniform pole is $r$ half the full physical length.</figcaption>
+        <figcaption><b>Figure 1.</b><br/>Centre-of-mass schematic of the cart-pole balancing model. Point G lies partway along the illustrated pole, and PG shows the centre-of-mass distance $r$. The endpoint beyond G is schematic. For a uniform pole, $r$ is half the full physical length.</figcaption>
     </figure>
     <br/>
     <blockquote style="background-color:eeeeee; padding:20px">
@@ -980,9 +980,9 @@
     $$ F_f = -b_w \frac{\dot x}{r_w^2} \tag{26-R}$$
     <br/>
     <p>
-        Here $b_w$ is a rotational damping coefficient for the wheel bearings, with units of moment per angular velocity. Dividing cart
-        velocity by wheel radius $r_w$ gives wheel angular velocity; dividing the resulting damping moment by $r_w$ again converts it to
-        the opposing horizontal force at the wheel rim. Thus this is a velocity-proportional damping model, not a Coulomb-friction model.
+        Here $b_w$ is a rotational damping coefficient for the wheel bearings, with units of moment per angular velocity. For a wheel
+        rolling without slipping, its angular speed is the cart speed divided by $r_w$. Dividing the magnitude of the damping moment
+        by $r_w$ gives the magnitude of the opposing horizontal force at the wheel rim.
     </p>
     <br/>
     <br/>
@@ -1199,9 +1199,10 @@
     <p>
         The task of balancing an inverted pole can be made more difficult by attaching additional poles to the cart. Here the multiple-pole
         model consists of $N$ separate, unjointed poles. Each pole is attached directly to the same cart by its own pivot; the poles are not
-        connected to one another as they would be in a serial double pendulum. Each pivot's horizontal coordinate is the cart coordinate $x$
-        plus a fixed offset, so all pivots have the cart acceleration $\ddot x$. Pole $i$ has its own angle, angular motion, mass,
-        centre-of-mass distance, body inertia, and pivot friction moment. Figure 4 shows the two-pole instance of this topology.
+        connected to one another as they would be in a serial double pendulum. The model ignores collisions between poles. Each pivot's
+        horizontal coordinate is the cart coordinate $x$ plus a fixed offset, so all pivots have the cart acceleration $\ddot x$.
+        Pole $i$ has its own angle, angular motion, mass, centre-of-mass distance, body inertia, and pivot friction moment.
+        Figure 4 shows the two-pole instance of this topology.
     </p>
 
     <figure>
@@ -1774,6 +1775,9 @@
     $$ M_f = b_p \dot\theta \tag{32} $$
     <br/>
 
+    <p>
+        Use nonnegative damping coefficients for the cart and for the pivot of each pole.
+    </p>
     <p>
         For multiple poles, continue to the <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> in section 5.3.
     </p>
