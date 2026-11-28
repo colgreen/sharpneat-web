@@ -66,7 +66,7 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 **Proposed change and verification.** Add a brief walk through those four terms about P near the figure or at the start of §3.5. Trace the force lines of action on the rendered diagram and check the signs against (13)–(17). Confirm that a reader can explain how the same hinge force has a moment about G and zero moment about P.
 
-**Wording for agreement.** Start §3.5 by explicitly recalling that Figure 3's caption takes the hinge force's moment about G. In the pivot balance, the same force passes through P and has zero moment about P. Use the following paragraph to identify the three remaining moments in the depicted case and give their signs before introducing the general component rule. The SVG arrow directions give an anticlockwise hinge moment about G, a clockwise weight moment about P, and an anticlockwise inertial-force moment about P. The body inertial moment remains clockwise about either point. Thus $M_g$, $M_G$, and $M_i$ have signs negative, positive, and negative in this example. The arrow lengths are schematic.
+**Complete.** The approved opening of §3.5 explains that the cart's force on the pole acts at P and that its line of action passes below G in Figure 3. It uses a short list to identify the three remaining moments about P and explains the body inertial arrow in place. The lead-in to the calculation introduces $M_G$ by name as the moment of the inertial force about P. Checked the SVG arrow directions against $r_xF_y-r_yF_x$ and equations (13)–(17). About G, the cart's force has an anticlockwise moment. About P, the weight moment is clockwise and the inertial-force moment is anticlockwise. The body inertial moment remains clockwise about either point, consistent with $M_i=J\ddot\theta$ for anticlockwise angular acceleration.
 
 ### Finding 2 (medium) — Carry the applied force into the integration recipe
 
@@ -114,4 +114,4 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 ## Resume
 
-Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1, 5, and 4 are complete. Resume with the proposed opening to §3.5 under Finding 3. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
+Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1, 5, 4, and 3 are complete. Resume with Finding 2 and carry the applied force into the integration recipe. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
