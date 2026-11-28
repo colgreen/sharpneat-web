@@ -444,9 +444,9 @@
 
     <blockquote style="background-color:eeeeee;padding:20px">
         <p>
-            <b>Optional source note: Cannon's rotating-frame decomposition.</b> The main derivation continues with the XY component equations
-            above; this equivalent notation is not used later and may be skipped. Cannon [2] uses vector notation and the alternative
-            RT coordinate frame shown in figure 1. His equation (22.51), mapped to point G and distance $r$ and written with scalar
+            <b>Optional source note: Cannon's rotating-frame decomposition.</b> The main derivation uses the XY component equations
+            above. Cannon [2] expresses the same acceleration in vector form using the rotating RT coordinate frame shown in
+            figure 1. His equation (22.51), mapped to point G and distance $r$ and written with scalar
             multiplication explicit, gives the following concise definition of the pole mass centre's acceleration.
             <a href="#appendixC">Appendix C</a> provides the full Cannon comparison.
         </p>
@@ -1292,7 +1292,7 @@
     </blockquote>
     <br/>
     <p>
-        Rearranging (38) to give $\ddot\theta$:
+        Rearrange (38) to obtain $\ddot\theta_i$.
     </p>
     <br/>
 
@@ -1437,7 +1437,7 @@
     \end{align}
     <br/>
     <p>
-        Expanding the horizontal balance as in equations (37)-(39), but retaining $F_f$, gives:
+        Expand the horizontal balance as in the derivation of (39), keeping the cart friction force $F_f$.
     </p>
     <br/>
     \begin{align}
@@ -2673,9 +2673,7 @@
         </i>
     </blockquote>
     <p>
-        As per the discussion in section 6.2 and the results in table 5, it is likely that the experiments performed experienced some 
-        level of approximation error due to use of the simpler Euler method, but the authors did not consider the amount of error to 
-        be significant in the context of their experiments.
+        Section 6.2 and table 5 compare Euler and Runge-Kutta methods for the 15-second final-angle test in this paper.
     </p>
     <br/>
     <br/>    
@@ -2829,9 +2827,8 @@
         </i>
     </blockquote>
     <p>
-        The numerical method applied to the single-pole experiments mirrors the approach of Barto et al. [1]. As discussed in section 6.2,
-        Euler integration introduces more approximation error than the higher-order methods compared in table 5, although the significance
-        of that error for Wieland's experiments is not quantified in [5].
+        The single-pole experiments used the same method and timestep as Barto et al. [1].
+        Section 6.2 and table 5 compare methods for this paper's own 15-second final-angle test.
     </p>
     <br/>
     <br/>
