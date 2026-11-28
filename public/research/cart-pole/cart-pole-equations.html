@@ -108,8 +108,10 @@
             derivation</a> (4.1), and the <a href="#uniformMultiplePoles">multiple-pole specialization</a> (4.3). Read the
             <a href="#assumptions">recommended model assumptions</a> (5.1) before using the
             <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> (5.3).</li>
-        <li><b>Optional detail.</b> Sections <a href="#cartFrictionModels">3.7.1</a> and <a href="#pivotFrictionModels">3.7.2</a>
-            compare cart-track and pivot friction models. Appendices <a href="#appendixA">A</a> and <a href="#appendixB">B</a>
+        <li><b>Optional detail.</b> For the friction comparisons, start with the <a href="#physicalModel">physical model</a>
+            and the <a href="#derivation">derivation through section 3.3</a>. Then see <a href="#cartFrictionModels">section 3.7.1</a>
+            for cart-track friction or <a href="#pivotFrictionModels">section 3.7.2</a> for pivot friction.
+            Appendices <a href="#appendixA">A</a> and <a href="#appendixB">B</a>
             expand on the mechanics. Appendices <a href="#appendixC">C</a>, <a href="#appendixD">D</a>, and
             <a href="#appendixE">E</a> compare the derivation with Cannon, Barto et al., and Wieland, respectively.</li>
     </ul>
@@ -218,9 +220,10 @@
         $\mathbf{a}_G$ is the acceleration of its centre of mass G relative to the track.
     </p>
     <p>
-        Newton's third law says that the cart and pole exert equal and opposite forces on each other at P. The cart's
-        force on the pole appears in the force balance for the pole alone. When we consider the cart and pole together,
-        as in <a href="#combinedForces">figure 2</a>, both forces at P appear and cancel.
+        Newton's third law says that the cart and pole exert equal and opposite forces on each other at P. We write
+        the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. The force
+        balance for the pole alone includes $-\mathbf{N}_P$. When we consider the cart and pole together, as in
+        <a href="#combinedForces">figure 2</a>, both forces at P appear and cancel.
     </p>
 
     <h4>Moments and angular acceleration</h4>
@@ -553,15 +556,15 @@
         anticlockwise, while a rightward push above P turns it clockwise.
     </p>
     <p>
-        This rule explains why we can move the moment balance from G to the moving pivot P. Changing the reference point adds
-        the same vector $\overrightarrow{PG}$ to each force's position vector. The extra moments therefore add up to the
-        moment that the total force would produce at G. That force sum is zero once we include the pole's inertial force.
+        Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
+        position vector. The extra moments therefore add up to $[\overrightarrow{PG}\times\sum\mathbf{F}]_z$.
+        The force sum includes the pole's inertial force and is zero in dynamic equilibrium, so the extra moments cancel.
         The separate body inertial moment $M_i$ has no associated net force, so its value is the same about either point.
     </p>
     <p>
-        The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Equations (1) and (2)
-        give the components of the radial vector $r\mathbf{1}_R$ (vector PG) as $r\sin\theta$ and $r\cos\theta$. Substituting these four
-        components into the rule above gives the signed moment about P:
+        The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
+        $\mathbf{1}_R$ be the unit vector from P towards G. Equations (1) and (2) give the components of $r\mathbf{1}_R$
+        as $r\sin\theta$ and $r\cos\theta$. Substituting these four components into the rule above gives the signed moment about P:
     </p>
     <br/>
 
@@ -858,15 +861,15 @@
     </p>
 
     <p>
-        Cart-track sliding friction as defined by Coulomb's law is given by:
+        Coulomb's law gives the signed horizontal friction force $F_f$ on the cart.
     </p>
     <br/>
     $$ F_f = -\mu_c N_c \sgn(\dot x) \tag{21}$$
     <br/>
     <p>
         Here $\sgn(v)$ is the standard sign function: $+1$ when $v&gt;0$, $-1$ when $v&lt;0$, and $0$ when $v=0$. The leading minus sign
-        therefore makes $F_f$ oppose the cart's velocity. At exactly zero velocity this model sets $F_f=0$; as noted above, it does not
-        represent the static-friction forces that can act while the cart remains at rest.
+        therefore makes $F_f$ oppose the cart's velocity. At exactly zero velocity this model sets $F_f=0$ and leaves out
+        any static friction that can act while the cart remains at rest.
     </p>
     <p>
         Here $N_c$ is the upward normal reaction exerted by the track on the cart, and $\mu_c$ is the dimensionless coefficient of friction
@@ -876,9 +879,9 @@
     <br/>
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (21) assumes that the cart remains in contact with the track. If the pole's motion produces enough upward force to reduce
-            $N_c$ to zero, the cart loses contact with the track and this contact-friction model ceases to apply. A negative value of $N_c$ is
-            therefore outside the model's valid domain.
+            Equation (21) assumes that the cart remains in contact with the track. At $N_c=0$, the track exerts no normal
+            force. If the vertical balance requires a negative $N_c$, the track would have to pull downwards on the cart
+            to maintain contact. This model allows only an upward track reaction.
         </p>
     </blockquote>    
     <br/>
@@ -987,21 +990,19 @@
     <h4 id="pivotFrictionModels">3.7.2 Pivot Friction Models (Optional Detail)</h4>
     <h5>Coulomb Model</h5>
     <p>
-        The joint that connects the pole to the cart will also exhibit friction, resulting in an additional friction moment
-        that retards rotation of the pole. This friction is the result of surface contact within the joint, and as such this rotational 
-        friction can also be modelled with Coulomb's Law.
+        Friction in the joint between the cart and pole opposes rotation. For a turning pole, the Coulomb friction
+        force is proportional to the contact load. Multiplying by an effective radius gives the signed friction moment $M_f$.
     </p>
     <br/>
     $$ M_f = \mu_p r_p |\mathbf{N}_P|\sgn(\dot\theta) \tag{27}$$
     <br/>
 
     <p>
-        Here $M_f$ is the signed moment of friction, $\mu_p$ is the dimensionless Coulomb coefficient of friction at the pivot, $r_p$ is
-        an effective friction radius, and $\mathbf{N}_P$ is the resultant pivot reaction exerted by the pole on the cart at P. Its magnitude
-        is used here as an effective bearing load for the Coulomb model. Note that a positive (clockwise) angular velocity will result in a
-        positive (anticlockwise) friction moment
-        (see the conventions in table 1), hence no minus sign is required. The product $\mu_p|\mathbf{N}_P|$ is the tangential friction-force magnitude,
-        and multiplication by $r_p$ converts that force into a moment.
+        Here $\mu_p$ is the dimensionless coefficient of friction and $r_p$ is the effective friction radius. The bearing
+        load is the magnitude $|\mathbf{N}_P|$ of the force that the pole exerts on the cart at P. The sign function
+        $\sgn(\dot\theta)$ is $+1$ for positive angular velocity, $-1$ for negative angular velocity, and $0$ at rest.
+        A positive (clockwise) angular velocity therefore gives a positive (anticlockwise) friction moment, using the
+        conventions in table 1.
     </p>
     <p>
         The cart exerts the equal-and-opposite force $-\mathbf{N}_P$ on the pole, as shown in <a href="#poleForces">figure 3</a>.
@@ -1584,9 +1585,12 @@
         $mr^2+J=\frac{4}{3}mr^2$, into the general equations. For pole $i$ the same identities are
         $J_i=\frac{1}{3}m_i r_i^2$ and $m_i r_i^2+J_i=\frac{4}{3}m_i r_i^2$.
     </p>
+    <p>
+        For multiple poles, continue to the <a href="#uniformMultiplePoles">multiple-pole specialization</a> in section 4.3.
+    </p>
     <br/>
 
-    <h3>4.2 Single Pole Equations for a Uniform Pole</h3>
+    <h3 id="uniformSinglePole">4.2 Single Pole Equations for a Uniform Pole</h3>
     <p>
         We now apply the above substitutions to the friction-extended equations from section 3.7.3, to give the recommended
         cart-acceleration-first equations for a single uniform pole:
@@ -1755,7 +1759,8 @@
 
     <b>Cart-Track Friction</b>
     <p>
-        For cart-track friction we adopt the simplified linear damping model based on cart velocity from equation (26), repeated here:
+        For cart-track friction we adopt the linear damping model from equation (26). The coefficient $b_c$ is measured in
+        newton-seconds per metre (N s/m).
     </p>
     <br/>
     $$ F_f = -b_c \dot x \tag{26} $$
@@ -1768,6 +1773,10 @@
     <br/>
     $$ M_f = b_p \dot\theta \tag{32} $$
     <br/>
+
+    <p>
+        For multiple poles, continue to the <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> in section 5.3.
+    </p>
 
     <h3>5.2 Single Pole Equations</h3>
     <p>
@@ -2095,9 +2104,9 @@
 
     <h4>Euler Update</h4>
     <p>
-        Let $n$ denote the current timestep and $n+1$ the next timestep; for multiple poles, $i$ identifies a pole. For Euler's method
-        with timestep duration $\tau$, all quantities on the right-hand side of the update equations are evaluated from the same saved
-        state at timestep $n$:
+        Let $n$ denote the current timestep and $n+1$ the next timestep. The index $i$ identifies a pole. For a single pole,
+        omit $i$. For Euler's method with timestep duration $\tau$, all quantities on the right-hand side of the update equations
+        are evaluated from the same saved state at timestep $n$:
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
@@ -2499,9 +2508,8 @@
     <br/>
 
     <p>
-        For Cannon's uniform stick, the centre-of-mass distance $r$ is half the full pole length. With $J$ interpreted as body inertia about
-        the centre of mass, the $\frac{4}{3}$ factor represents the total pivot inertia for a uniform pole, rather than an adjustment to a
-        point-mass pendulum.
+        These are <a href="#uniformSinglePole">equations (44) and (45)</a> with the friction terms set to zero.
+        The $\frac{4}{3}$ factor comes from the total pivot inertia of Cannon's uniform stick.
     </p>
     <br/>
     <br/>
@@ -2533,7 +2541,8 @@
             <tr><td>$m=0.1\,\mathrm{kg}$</td><td>$m$</td><td>Pole mass.</td></tr>
             <tr><td>$m_c=1.0\,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
             <tr><td>$m_c+m$</td><td>$m_{\mathrm{tot}}$</td><td>Combined mass of the cart and pole.</td></tr>
-            <tr><td>$-\mu_c\sgn(\dot x_t)$, $\mu_c=0.0005\,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.</td></tr>
+            <tr><td>$-\mu_c\sgn(\dot x_t)$, $\mu_c=0.0005\,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.
+                The sign function $\sgn$ gives $+1$, $0$, or $-1$ for positive, zero, or negative velocity, respectively.</td></tr>
             <tr><td>$\mu_p=0.000002\,\mathrm{N\,m\,s/rad}$</td><td>$b_p$</td><td>Linear pivot damping coefficient.</td></tr>
             <tr><td>$\mu_p\dot\theta_t$</td><td>$M_f=b_p\dot\theta$</td><td>Pivot damping moment.</td></tr>
             <tr><td>$g=-9.8\,\mathrm{m/s^2}$</td><td>$g&gt;0$</td><td>Barto assigns $g$ the value $-9.8\,\mathrm{m/s^2}$, whereas this paper defines $g$ as a positive magnitude. The comparison below uses this paper's convention.</td></tr>
@@ -2607,9 +2616,8 @@
     <br/>
     <br/>
     <p>
-        Apart from the value assigned to $g$, the source equations have the same structure as the uniform-pole equations derived here once
-        the notation and friction terms are mapped. The following sections discuss the gravity-sign discrepancy and clarify the inertia and
-        friction parameters.
+        With the same signed friction loads and a positive gravitational magnitude, (D1) and (D2) give the same accelerations
+        as <a href="#uniformSinglePole">equations (44) and (45)</a>.
     </p>
     <br/>
     <b>Gravity Sign Discrepancy</b>
@@ -2621,9 +2629,8 @@
         $g=-9.8\,\mathrm{m/s^2}$ as listed in [1].
     </p>
     <p>
-        Taken literally, the negative value makes the upright equilibrium locally stable rather than unstable: for small $\theta$, the gravity
-        term accelerates the pole back towards $\theta=0$. The paper does not provide enough implementation detail to determine whether the
-        reported simulations used the listed negative value or a positive magnitude.
+        With the listed negative value, gravity would act to restore the pole towards upright for small $\theta$.
+        The paper leaves open which sign the simulations used.
     </p>
     <br/>
 
@@ -2705,7 +2712,8 @@
             <tr><td>$M=1.0 \,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
             <tr><td>$m=0.1 \,\mathrm{kg}$</td><td>$m$</td><td>Pole mass.</td></tr>
             <tr><td>$M+m$</td><td>$m_{\mathrm{tot}}$</td><td>Combined mass of the cart and pole.</td></tr>
-            <tr><td>$-\mu_c\sgn(\dot x)$, $\mu_c=0.0005 \,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.</td></tr>
+            <tr><td>$-\mu_c\sgn(\dot x)$, $\mu_c=0.0005 \,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.
+                The sign function $\sgn$ gives $+1$, $0$, or $-1$ for positive, zero, or negative velocity, respectively.</td></tr>
             <tr><td>$\mu_p\dot\theta$, $\mu_p=0.000002 \,\mathrm{N\,m\,s/rad}$</td><td>$M_f$</td><td>Signed pivot damping moment.</td></tr>
             <tr><td>$g=-9.8 \,\mathrm{m/s^2}$</td><td>$g_W=-g$</td><td>Wieland uses a signed gravitational acceleration; this paper uses the positive magnitude $g$.</td></tr>
             <tr><td>$\tilde F,\tilde m$</td><td>&mdash;</td><td>Effective pole force and mass, eliminated by substitution into (Wieland 9).</td></tr>
@@ -2774,7 +2782,7 @@
     <br/>
     <p>
         Wieland uses $g_W=-9.8\,\mathrm{m/s^2}$ as a signed acceleration, whereas this paper uses $g=9.8\,\mathrm{m/s^2}$ as a positive
-        magnitude. Substituting $g_W=-g$ into (E1) gives the uniform-pole cart-acceleration equation (45).
+        magnitude. Substituting $g_W=-g$ into (E1) gives the <a href="#uniformSinglePole">uniform-pole cart-acceleration equation (45)</a>.
     </p>
     <p>
         Applying the notation mappings and rearranging (Wieland 10) gives:
