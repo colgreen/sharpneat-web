@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="540" height="320"
+     role="img" aria-labelledby="title description">
+  <title id="title">Forces and inertial moment on the isolated pole</title>
+  <desc id="description">The cart-on-pole force acts at pivot P. Weight and a dashed inertial-force arrow act at the centre of mass G,
+    a distance r along the pole from P. A solid curved arrow with a plus sign indicates that anticlockwise moments are positive. The separate dashed curved
+    arrow shows the body inertial moment M i pointing clockwise for anticlockwise angular acceleration.</desc>
+  <style>
+    .rod { fill:none; stroke:#263746; stroke-width:6; stroke-linecap:round }
+    .point { fill:#263746 }
+    .dimension { fill:none; stroke:#52606a; stroke-width:1.5 }
+    .force { stroke:#263746; stroke-width:2.5; marker-end:url(#force-tip) }
+    .inertial { fill:none; stroke:#853b18; stroke-width:2.5; stroke-dasharray:6 3; marker-end:url(#inertial-tip) }
+    .symbol { fill:#182631; font:italic 21px Georgia,serif }
+    .note { fill:#182631; font:17px Arial,sans-serif }
+    .inertial-label { fill:#853b18 }
+    .sub { font-size:70%; baseline-shift:sub }
+    .sup { font-size:70%; baseline-shift:super }
+  </style>
+  <defs>
+    <marker id="force-tip" markerWidth="10" markerHeight="10" refX="9.5" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 10,5 0,10 Z" fill="#263746"/>
+    </marker>
+    <marker id="inertial-tip" markerWidth="10" markerHeight="10" refX="9.5" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 10,5 0,10 Z" fill="#853b18"/>
+    </marker>
+    <marker id="sign-tip" markerWidth="8" markerHeight="8" refX="7.5" refY="4"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 8,4 0,8 Z" fill="#52606a"/>
+    </marker>
+  </defs>
+
+  <path d="M227,252 355,69" class="rod"/>
+  <path d="M227,252 184,222 M311,132 268,102" class="dimension"/>
+  <path d="M190,226 274,106 M186,232 194,220 M270,112 278,100" class="dimension"/>
+  <text x="218" y="166" class="symbol">r</text>
+
+  <path d="M227,252 299,220" class="force"/>
+  <path d="M311,132 V202" class="force"/>
+  <path d="M311,132 249,74" class="inertial"/>
+  <path d="M457,124 A34,34 0 1 1 423,90" class="inertial"/>
+  <circle cx="227" cy="252" r="4" class="point"/>
+  <circle cx="311" cy="132" r="4" class="point"/>
+
+  <text x="216" y="275" class="symbol">P</text>
+  <text x="321" y="138" class="symbol">G</text>
+  <text x="303" y="231" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
+  <text x="318" y="201" class="symbol">mg</text>
+  <text x="216" y="69" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub">G</tspan></text>
+  <text x="409" y="130" class="symbol inertial-label">M<tspan class="sub">i</tspan></text>
+  <text x="423" y="182" class="note inertial-label" text-anchor="middle">Body inertial</text>
+  <text x="423" y="201" class="note inertial-label" text-anchor="middle">moment</text>
+
+  <path d="M106,78 A22,22 0 1 0 84,100" class="dimension" marker-end="url(#sign-tip)"/>
+  <text x="84" y="84" class="note" text-anchor="middle">+</text>
+  <text x="84" y="124" class="note" text-anchor="middle">Positive moment</text>
+  <text x="84" y="143" class="note" text-anchor="middle">direction</text>
+</svg>
