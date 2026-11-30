@@ -11,7 +11,7 @@ The review found no error in the recommended equations (48)–(51). The main tea
 - Reviewed revision `fc5dda061bb3fda53759aa8ae44439c1daec03e5` on `task/cart-pole-derivation-review`. The worktree was clean at the start and end of the review.
 - Read [AGENTS.md](../../AGENTS.md), [Lode Working](../../lode-working.md), the [memory summary](../summary.md), and the [memory map](../map.md). Formed an assessment by reading the article in order before consulting the [detailed cart-pole notes](../cart-pole-equations.md).
 - Audience assumes basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the existing static HTML/CSS structure.
-- All six findings are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
+- Finding 1 is complete. Findings 2–6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
 
 ## Prioritized findings
 
@@ -23,7 +23,9 @@ The review found no error in the recommended equations (48)–(51). The main tea
 
 **Proposed correction.** State $\sum M_G^{\mathrm{ext}}=-J\ddot\theta$ in §2.1. Use the Figure 3 example to connect this law with the opposing body inertial moment in equation (16).
 
-**Verification.** The hinge force in Figure 3 gives a positive moment about G, so $\ddot\theta<0$ and $M_i=J\ddot\theta<0$. Check that a reader can reach both signs using §2.1 and the figure.
+**Verification.** The hinge force in Figure 3 gives a positive moment about G, so $\ddot\theta<0$ and $M_{\mathrm{body}}=J\ddot\theta<0$. Check that a reader can reach both signs using §2.1 and the figure.
+
+**Completed.** Section 2.1 now gives the signed form of Newton's second law about G and connects the cancelling body inertial moment to (16). Figure 3's caption takes moments about G, explains why the weight and inertial force through G contribute zero moment there, and derives both negative signs from the positive hinge-force moment. The SVG geometry confirms the positive moment, and its dashed clockwise arrow agrees with the negative $M_{\mathrm{body}}$. The upright subscript labels the body inertial moment and leaves $i$ as the pole index.
 
 ### 2. State what keeps the cart on the track
 
@@ -93,4 +95,4 @@ All six classifications held against an RK4 reference using a $5\,\mu\mathrm s$ 
 
 ## Resume
 
-Start with finding 1. Agree on the wording for the signed moment law beside Figure 3, then test it against the figure and equation (16) before moving to finding 2.
+Resume with finding 2. Agree on how the paper should describe the cart's constraint to the track, then check the wording against the contact condition in section 3.7.1.

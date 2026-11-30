@@ -238,9 +238,14 @@
     </p>
     <p>
         The pole's <i>moment of inertia</i> $J$ measures how much moment is needed for a given angular acceleration
-        about G. For a given mass, spreading it farther from G increases $J$. The net external moment about G equals
-        $J$ times the angular acceleration. This holds even when G accelerates. Because G is the mass-weighted average
-        position, the moments from the acceleration shared by all parts of the pole cancel about G.
+        about G. For a given mass, spreading it farther from G increases $J$. Moments are positive anticlockwise, while
+        $\ddot\theta$ is positive clockwise. Newton's second law for rotation therefore gives the net external moment
+        about G as
+    </p>
+    $$ \sum M_G^{\mathrm{ext}}=-J\ddot\theta. $$
+    <p>
+        This holds even when G accelerates. Because G is the mass-weighted average position, the moments from the
+        acceleration shared by all parts of the pole cancel about G.
         <a href="#poleInertia">Section 4.1</a> calculates $J$ for a uniform pole.
     </p>
 
@@ -253,10 +258,10 @@
         In d'Alembert's method, $\mathbf{F}^i_G=-m\mathbf{a}_G$ is called the <i>inertial force</i> and is drawn at G.
     </p>
     <p>
-        The net external moment about G points in the direction of the angular acceleration. To write the moment
-        equation as a sum equal to zero, we add a term of the same magnitude in the opposite direction. This term is
-        the <i>body inertial moment</i> $M_i$. In figures 2 and 3, dashed arrows show the inertial terms and straight
-        solid arrows show physical forces.
+        To write the moment balance as a sum equal to zero, we add the <i>body inertial moment</i> $M_{\mathrm{body}}=J\ddot\theta$.
+        It cancels the net external moment about G. Equation (16) derives the same expression from the vector form.
+        In figures 2 and 3, straight solid arrows show the applied push, the weights, and the track and pivot reactions.
+        Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
         The cart's force on the pole acts through P, so it has zero moment about P. The inertial force acts at G and
@@ -272,11 +277,13 @@
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment M i pointing clockwise." />
-        <figcaption><b>Figure 3.</b><br/>Pole on its own. The solid curved arrow indicates that anticlockwise moments are positive. The weight
-            acts through G, and the cart's force at P gives an anticlockwise moment about G. The angular acceleration is
-            therefore anticlockwise. The dashed curved arrow shows $M_i$ pointing clockwise, so $M_i$ is negative in this
-            example.</figcaption>
+        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment pointing clockwise." />
+        <figcaption><b>Figure 3.</b><br/>Pole on its own, with moments taken about its centre of mass G. The weight $mg$
+            and the inertial force $\mathbf F^i_G$ both act through G, so their moments about G are zero. The cart's force
+            $-\mathbf N_P$ acts along a line that passes below G and gives an anticlockwise moment. The curved arrow marked
+            $+$ shows that this moment is positive. The resulting angular acceleration is anticlockwise, so $\ddot\theta&lt;0$
+            because $\theta$ increases clockwise. The dashed curved arrow shows the opposing clockwise body inertial moment,
+            $M_{\mathrm{body}}=J\ddot\theta&lt;0$.</figcaption>
     </figure>
 
     <br/>
@@ -565,7 +572,7 @@
         Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
         position vector. The extra moments therefore add up to $[\overrightarrow{PG}\times\sum\mathbf{F}]_z$.
         The force sum includes the pole's inertial force and is zero in dynamic equilibrium, so the extra moments cancel.
-        The separate body inertial moment $M_i$ has no associated net force, so its value is the same about either point.
+        The separate body inertial moment $M_{\mathrm{body}}$ has no associated net force, so its value is the same about either point.
     </p>
     <p>
         The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
@@ -655,7 +662,7 @@
 
             &= J\ddot\theta\hat{\mathbf z} \\[3ex]
 
-            M_i
+            M_{\mathrm{body}}
                 &= \left[-J\boldsymbol{\alpha}\right]_z \\[3ex]
 
                 &= J\ddot\theta \tag{16}
@@ -670,7 +677,7 @@
     </p>
     <p>
         Thus, when $\ddot\theta$ is positive, the angular acceleration is clockwise and the opposing inertial moment is anticlockwise,
-        so its signed z component $M_i$ is positive. Equation (16) now follows directly from the two sign conventions rather than requiring
+        so its signed z component $M_{\mathrm{body}}$ is positive. Equation (16) now follows directly from the two sign conventions rather than requiring
         a separate sign assumption.
     </p>
     <p>
@@ -679,7 +686,7 @@
     <br/>
     \begin{align}
 
-        M_G + M_g + M_i &= 0 \tag{17} \\[3ex]
+        M_G + M_g + M_{\mathrm{body}} &= 0 \tag{17} \\[3ex]
 
         mr ( r\ddot\theta + \ddot x \cos\theta ) -mgr\, \sin\theta + J \ddot\theta &= 0 \tag{18}
 
@@ -2252,7 +2259,7 @@
         <p>
             The three terms are, in order: the ordinary external moments about P; the moment of the centre-of-mass inertial force about P;
             and the rotational inertial moment of the body. In section 3.5, the second term becomes $M_G$ and includes the
-            $mr^2\ddot\theta$ contribution, while the third becomes $M_i=J\ddot\theta$. The ordinary pivot reaction contributes no moment
+            $mr^2\ddot\theta$ contribution, while the third becomes $M_{\mathrm{body}}=J\ddot\theta$. The ordinary pivot reaction contributes no moment
             about P because it is applied at P itself.
         </p>
     </div>
@@ -2333,7 +2340,7 @@
         These equations are the conversion between the paper's clockwise-positive angular-coordinate scalars and its
         right-hand-rule vectors. For example, the d'Alembert body inertial moment vector is
         $-J\boldsymbol{\alpha}=J\ddot\theta\hat{\mathbf z}$, so its signed scalar z component is
-        $M_i=J\ddot\theta$, as shown in equation (16). Similarly, when $\dot\theta&gt;0$ the pole rotates clockwise, so a damping moment
+        $M_{\mathrm{body}}=J\ddot\theta$, as shown in equation (16). Similarly, when $\dot\theta&gt;0$ the pole rotates clockwise, so a damping moment
         opposing that motion is anticlockwise and therefore has a positive signed value, consistent with $M_f=b_p\dot\theta$ in equation (32).
     </p>
     <br/>
