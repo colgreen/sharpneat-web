@@ -81,6 +81,10 @@ All six classifications held against an RK4 reference using a $5\,\mu\mathrm s$ 
 
 **Verification.** From a fresh checkout of the documented revision, confirm that the current command prints all three published passing counts and adjacent failures. The mismatch was confirmed by reading and running `src/CartPoleConsole/PaperAnalysis.cs` in the local companion checkout at `a761c4c`. The public checkout was outside that verification.
 
+Before the user pushed the two companion commits, the local checkout at `a761c4c` was two commits ahead of its last-fetched `origin/main` (`3ccea53`). The tracked revision has no `PaperAnalysis.cs`. A rerun of the local .NET 10 console confirmed the 426-step Heun endpoint result and the section 6.4 precision figures.
+
+Companion commit `33e1f7d7de5d687b2e76be3f9c40690b53bf2575` on `task/table5-reproduction` adds `--table5` and labels the legacy analysis by its endpoint metric. The documented command passed in a fresh local .NET 10 checkout. It reproduced passing counts 168, 1,053, and 1,203,384, alongside failures at 167, 1,052, and 1,203,383. The legacy command still reproduced the 426-step Heun endpoint result and the section 6.4 precision comparison. The remaining work is to publish the companion commit and verify the paper's link to its reproduction instructions.
+
 ### 6. Explain the scope of the historical timestep comparisons
 
 **Where.** The numerical integration paragraphs in [Appendix D](../../public/research/cart-pole/cart-pole-equations.html#appendixD) and [Appendix E](../../public/research/cart-pole/cart-pole-equations.html#appendixE), and reference [5].
