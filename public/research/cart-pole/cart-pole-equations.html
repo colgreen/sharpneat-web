@@ -2547,18 +2547,18 @@
         <span><b>Barto source values and notation mapping</b></span>
         <table class="notationTable">
             <tr><th>Barto source symbol and value</th><th>This paper</th><th>Meaning or mapping</th></tr>
-            <tr><td>$l=0.5\,\mathrm{m}$</td><td>$r$</td><td>Distance from the pivot to the pole's centre of mass.</td></tr>
+            <tr><td>$l=0.5\,\mathrm{m}$</td><td>$r$</td><td>Half the pole length in [1]. In the equations, it is the distance from the pivot to the pole's centre of mass.</td></tr>
             <tr><td>$F_t=\mathord{\pm}10.0\,\mathrm{N}$</td><td>$f$</td><td>Applied horizontal force at the instant being evaluated.</td></tr>
             <tr><td>$x_t,\dot x_t,\ddot x_t$</td><td>$x,\dot x,\ddot x$</td><td>Cart state at that instant.</td></tr>
             <tr><td>$\theta_t,\dot\theta_t,\ddot\theta_t$</td><td>$\theta,\dot\theta,\ddot\theta$</td><td>Pole state at that instant.</td></tr>
             <tr><td>$m=0.1\,\mathrm{kg}$</td><td>$m$</td><td>Pole mass.</td></tr>
             <tr><td>$m_c=1.0\,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
             <tr><td>$m_c+m$</td><td>$m_{\mathrm{tot}}$</td><td>Combined mass of the cart and pole.</td></tr>
-            <tr><td>$-\mu_c\sgn(\dot x_t)$, $\mu_c=0.0005\,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.
+            <tr><td>$-\mu_c\sgn(\dot x_t)$, $\mu_c=0.0005$</td><td>$F_f$</td><td>Signed cart-track friction force. The equations give $\mu_c$ units of N.
                 The sign function $\sgn$ gives $+1$, $0$, or $-1$ for positive, zero, or negative velocity, respectively.</td></tr>
-            <tr><td>$\mu_p=0.000002\,\mathrm{N\,m\,s/rad}$</td><td>$b_p$</td><td>Linear pivot damping coefficient.</td></tr>
+            <tr><td>$\mu_p=0.000002$</td><td>$b_p$</td><td>Linear pivot damping coefficient. The equations give $\mu_p$ units of N m s/rad.</td></tr>
             <tr><td>$\mu_p\dot\theta_t$</td><td>$M_f=b_p\dot\theta$</td><td>Pivot damping moment.</td></tr>
-            <tr><td>$g=-9.8\,\mathrm{m/s^2}$</td><td>$g&gt;0$</td><td>Barto assigns $g$ the value $-9.8\,\mathrm{m/s^2}$, whereas this paper defines $g$ as a positive magnitude. The comparison below uses this paper's convention.</td></tr>
+            <tr><td>$g=-9.8\,\mathrm{m/s^2}$</td><td>$g&gt;0$</td><td>Value printed in [1]. The comparison uses the positive magnitude, as explained below.</td></tr>
         </table>
     </blockquote>
     <br/>
@@ -2635,23 +2635,21 @@
     <br/>
     <b>Gravity Sign Discrepancy</b>
     <p>
-        The negative value assigned to $g$ in [1] is inconsistent with (Barto pole) and the stated angle convention. In figure 1 of [1],
-        $\theta$ is measured clockwise from the upright vertical, as it is in this paper. For a small positive angle, gravity should therefore
-        make a positive contribution to $\ddot\theta$, causing the pole to fall farther from the upright position. The source pole equation has a
-        $g\sin\theta$ term that produces this behaviour when $g$ is a positive gravitational-acceleration magnitude, not when
-        $g=-9.8\,\mathrm{m/s^2}$ as listed in [1].
+        Figure 1 in [1] shows $\theta$ measured clockwise from upright, as in this paper. For a small positive tilt, gravity should
+        accelerate the pole farther from upright. The term $g\sin\theta$ in (Barto pole) gives that result with $g=+9.8\,\mathrm{m/s^2}$.
+        The printed negative value would make gravity restore the pole towards upright.
     </p>
     <p>
-        With the listed negative value, gravity would act to restore the pole towards upright for small $\theta$.
-        The paper leaves open which sign the simulations used.
+        Barto, Sutton, and Anderson explain in their 2021 retrospective [7, p. 44, note 4] that the 1983 appendix printed the wrong
+        sign for gravity. Their simulations used the correct sign.
     </p>
     <br/>
 
     <b>Agreement on Rotational Inertia</b>
     <p>
-        The $\frac{4}{3}$ term in (Barto pole) agrees with the uniform-pole equations discussed in section 4 and Appendix C. Barto's $l$
-        maps to the centre-of-mass distance $r$; because the source pole is uniform, this is also its half length. The factor represents the
-        total pivot inertia $mr^2 + J = \frac{4}{3}mr^2$ and is not a discrepancy.
+        With $l$ mapped to the centre-of-mass distance $r$, the $\frac{4}{3}$ factor in (Barto pole) implies a total pivot inertia of
+        $\frac{4}{3}mr^2$. This matches the uniform rod in section 4 and Appendix C, where $J=\frac{1}{3}mr^2$ and the total pivot
+        inertia is $mr^2+J$.
     </p>
     <br/>
 
@@ -2881,6 +2879,12 @@
                 <br/>&nbsp;&nbsp;&nbsp;
                 <a href="https://books.google.co.uk/books?hl=en&lr=&id=_Z6jBQAAQBAJ&oi=fnd&pg=PA91#v=onepage&q&f=false">[google books]</a>
                 <a href="https://ieeexplore.ieee.org/abstract/document/155416">[ieee]</a>
+            </td></tr>
+
+            <tr><td>[7] Barto, Andrew G.; Sutton, Richard S.; Anderson, Charles W. (2021) Looking Back on the Actor–Critic Architecture.
+                IEEE Transactions on Systems, Man, and Cybernetics: Systems, Vol. 51, No. 1, pp. 40–50.
+                <br/>&nbsp;&nbsp;&nbsp;
+                <a href="https://doi.org/10.1109/TSMC.2020.3041775">[doi]</a>
             </td></tr>
         </table>
         <br/>
