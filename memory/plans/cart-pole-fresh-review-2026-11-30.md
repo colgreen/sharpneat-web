@@ -11,7 +11,7 @@ The review found no error in the recommended equations (48)–(51). The main tea
 - Reviewed revision `fc5dda061bb3fda53759aa8ae44439c1daec03e5` on `task/cart-pole-derivation-review`. The worktree was clean at the start and end of the review.
 - Read [AGENTS.md](../../AGENTS.md), [Lode Working](../../lode-working.md), the [memory summary](../summary.md), and the [memory map](../map.md). Formed an assessment by reading the article in order before consulting the [detailed cart-pole notes](../cart-pole-equations.md).
 - Audience assumes basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the existing static HTML/CSS structure.
-- Findings 1–4 are complete. Findings 5 and 6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
+- Findings 1–4 and 6 are complete. Finding 5 awaits publication of the verified companion revision. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
 
 ## Prioritized findings
 
@@ -93,7 +93,9 @@ Companion commit `33e1f7d7de5d687b2e76be3f9c40690b53bf2575` on `task/table5-repr
 
 **Proposed correction.** State that difference where the historical timesteps are quoted. In reference [5], link directly to the proceedings chapter and label the IEEE item as a related publication.
 
-**Verification.** Check the wording against Barto’s trial protocol and Wieland’s Tables 1–2 and integration note. Open the reference links and confirm that they identify the intended publications. [Barto et al.](https://www.derongliu.org/adp/adp-cdrom/Barto1983.pdf) · [Wieland’s proceedings chapter](https://doi.org/10.1016/B978-1-4832-1448-1.50015-9)
+**Verification.** Check the wording against Barto’s trial protocol and Wieland’s Tables 1–2 and integration note. Open the reference links and confirm that they identify the intended publications. [Barto et al.](https://www.derongliu.org/adp/adp-cdrom/refs/barto19830834.pdf) · [Wieland’s proceedings chapter](https://doi.org/10.1016/B978-1-4832-1448-1.50015-9)
+
+**Completed.** Appendix D gives the starting state and failure limits for Barto et al.'s balancing trials and describes the conditions used for Table 5. Appendix E states Wieland's basic fitness measure and angle cutoff. The paragraphs were checked against Barto et al.'s section IX and appendix and Wieland's pp. 95 and 100-101. The two DOI records identify the proceedings chapter and the related IEEE conference paper in reference [5].
 
 ## Checks completed and limits
 
@@ -105,4 +107,4 @@ Companion commit `33e1f7d7de5d687b2e76be3f9c40690b53bf2575` on `task/table5-repr
 
 ## Resume
 
-Resume with finding 5. Agree on where to put the current Table 5 runner and how to label the older endpoint-only analysis.
+Finish finding 5 after the companion runner is published. Verify the public revision and link Table 5 to its reproduction instructions.
