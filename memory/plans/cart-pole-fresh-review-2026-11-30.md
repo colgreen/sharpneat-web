@@ -11,7 +11,7 @@ The review found no error in the recommended equations (48)–(51). The main tea
 - Reviewed revision `fc5dda061bb3fda53759aa8ae44439c1daec03e5` on `task/cart-pole-derivation-review`. The worktree was clean at the start and end of the review.
 - Read [AGENTS.md](../../AGENTS.md), [Lode Working](../../lode-working.md), the [memory summary](../summary.md), and the [memory map](../map.md). Formed an assessment by reading the article in order before consulting the [detailed cart-pole notes](../cart-pole-equations.md).
 - Audience assumes basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the existing static HTML/CSS structure.
-- Findings 1–3 are complete. Findings 4–6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
+- Findings 1–4 are complete. Findings 5 and 6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
 
 ## Prioritized findings
 
@@ -69,6 +69,8 @@ The review found no error in the recommended equations (48)–(51). The main tea
 
 All six classifications held against an RK4 reference using a $5\,\mu\mathrm s$ step. An exhaustive check of coarser counts found no other passes for RK4 or Heun. Euler’s global threshold remains unverified.
 
+**Completed.** The Table 5 lead-in now reports the passing timesteps found by the search. A fresh run using the published parameters, unwrapped pole angles, and linear reference interpolation reproduced all three passing counts and their adjacent coarser failures. All six classifications also held against the finer $5\,\mu\mathrm s$ RK4 reference.
+
 ### 5. Give Table 5 a reproducible companion entry point
 
 **Where.** §6.2, Table 5, §6.4, and [companion repository [6]](https://github.com/colgreen/cartpole-physics).
@@ -99,4 +101,4 @@ All six classifications held against an RK4 reference using a $5\,\mu\mathrm s$ 
 
 ## Resume
 
-Resume with finding 4. Agree on wording that states what the Table 5 search establishes and identifies where the pole-angle differences are measured.
+Resume with finding 5. Agree on where to put the current Table 5 runner and how to label the older endpoint-only analysis.
