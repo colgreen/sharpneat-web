@@ -2715,15 +2715,15 @@
         <table class="notationTable">
             <tr><th>Wieland source symbol and value</th><th>This paper</th><th>Meaning or mapping</th></tr>
             <tr><td>$x\in[-2.4,2.4] \,\mathrm{m}$</td><td>$x$</td><td>Cart position.</td></tr>
-            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical.</td></tr>
+            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical. Figure 1 of [5] shows the upright reference.</td></tr>
             <tr><td>$F\in[-10,10] \,\mathrm{N}$</td><td>$f$</td><td>Applied horizontal force.</td></tr>
-            <tr><td>$l=0.5 \,\mathrm{m}$</td><td>$r$</td><td>Distance from the pivot to the pole's centre of mass.</td></tr>
+            <tr><td>$l=0.5 \,\mathrm{m}$</td><td>$r$</td><td>Half the pole length in [5]. In the equations, it is the distance from the pivot to the pole's centre of mass.</td></tr>
             <tr><td>$M=1.0 \,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
             <tr><td>$m=0.1 \,\mathrm{kg}$</td><td>$m$</td><td>Pole mass.</td></tr>
             <tr><td>$M+m$</td><td>$m_{\mathrm{tot}}$</td><td>Combined mass of the cart and pole.</td></tr>
-            <tr><td>$-\mu_c\sgn(\dot x)$, $\mu_c=0.0005 \,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.
+            <tr><td>$-\mu_c\sgn(\dot x)$, $\mu_c=0.0005$</td><td>$F_f$</td><td>Signed cart-track friction force. The equations give $\mu_c$ units of N.
                 The sign function $\sgn$ gives $+1$, $0$, or $-1$ for positive, zero, or negative velocity, respectively.</td></tr>
-            <tr><td>$\mu_p\dot\theta$, $\mu_p=0.000002 \,\mathrm{N\,m\,s/rad}$</td><td>$M_f$</td><td>Signed pivot damping moment.</td></tr>
+            <tr><td>$\mu_p\dot\theta$, $\mu_p=0.000002$</td><td>$M_f$</td><td>Signed pivot damping moment. The equations give $\mu_p$ units of N m s/rad.</td></tr>
             <tr><td>$g=-9.8 \,\mathrm{m/s^2}$</td><td>$g_W=-g$</td><td>Wieland uses a signed gravitational acceleration; this paper uses the positive magnitude $g$.</td></tr>
             <tr><td>$\tilde F,\tilde m$</td><td>&mdash;</td><td>Effective pole force and mass, eliminated by substitution into (Wieland 9).</td></tr>
         </table>       
@@ -2734,6 +2734,11 @@
         (E2) below are this appendix's derivations in local notation. Wieland's $\mu_c$ and $\mu_p$ remain source symbols above; they denote
         a constant friction-force magnitude and a rotational damping coefficient, respectively, rather than this paper's local dimensionless
         Coulomb coefficients. Their physical terms are represented below by the local signed quantities $F_f$ and $M_f$.
+    </p>
+    <p>
+        With the pole upright and its angular velocity zero, (Wieland 10) reduces to $\ddot\theta=-3\ddot x/(4l)$. A rightward
+        cart acceleration makes the pole start to tip left. With $x$ positive to the right, this negative $\ddot\theta$ corresponds
+        to anticlockwise angular acceleration, giving the same clockwise-positive angle convention as in this paper.
     </p>
     <p>
         Apply the table mappings first to Wieland's effective pole force. In particular, $l\mapsto r$,
@@ -2807,10 +2812,14 @@
 
     <b>Moment of Inertia</b>
     <p>
-        The $\frac{3}{4}$ factor in equation (E1) and the $\frac{4}{3}$ factor in equation (E2) are two algebraically related forms of the
-        same uniform-pole inertia contribution, consistent with the equations discussed in section 4 and Appendix C. Wieland's source $l$
-        maps to the centre-of-mass distance $r$; for his uniform pole, this is also the half length. The total moment of inertia about the pivot is
-        $mr^2 + J = \frac{4}{3}mr^2$.
+        In section 4.1 of [5], Wieland assumes that the pole's mass is evenly distributed. To approximate motion near upright, he
+        assumes small angles and velocities and sets friction to zero. He uses $\sin\theta\approx\theta$ and $\cos\theta\approx1$
+        and drops the $\dot\theta^2$ term in the cart equation.
+    </p>
+    <p>
+        Equation (Wieland 10) retains the full angle dependence and includes pivot damping. Both versions use the same pole inertia.
+        In (E2), the denominator $\frac{4}{3}r$ is the pivot inertia divided by $mr$. This gives a pivot inertia of
+        $\frac{4}{3}mr^2$, the uniform-rod value $mr^2+J$ from section 4.
     </p>
 
     <br/>

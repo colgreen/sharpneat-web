@@ -6,7 +6,7 @@
 - Article under review is [Equations of Motion for the Cart and Pole Control Task](../../public/research/cart-pole/cart-pole-equations.html). The reviewer read the memory summary and map, worked through the article in reading order, and recorded an initial assessment before opening the detailed [earlier review records](../cart-pole-equations.md).
 - Assume a motivated sixth-form maths student who knows basic algebra, calculus, trigonometry, and summation notation and has little prior mechanics.
 - The sequence from model and geometry to balances, uniform-pole specialization, and cart-first evaluation is sound. The checks found no error in recommended equations (48)–(51). The main teaching bottleneck is the step from identifying forces to taking moments about the moving pivot. The highest-priority finding concerns the interpretation of Table 5.
-- All seven items are open for discussion. Agree on each focused change and its verification before editing the article. Keep the symbols, sign conventions, and equation numbers already in use wherever the agreed change allows.
+- The review opened seven items for discussion. Each focused change was reviewed against its verification criteria. The existing symbols, sign conventions, and equation numbers were retained.
 
 ## Findings in execution order
 
@@ -98,6 +98,8 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 **Appendix D complete.** The work is split by appendix at the user's direction. The approved Appendix D changes distinguish Barto's printed values from the inferred friction units and inertia and cite the authors' retrospective on the gravity sign as reference [7]. Appendix E follows as a separate edit.
 
+**Appendix E complete.** The approved mapping table gives the printed friction values and places the inferred units in the interpretation column. The angle explanation connects Figure 1's upright reference with the sign of (Wieland 10) under rightward cart acceleration. The inertia discussion explains the frictionless, small-angle and small-velocity approximation in Wieland's section 4.1 and identifies the same inertia in the full pole equation. Equation (E2) retains the arrangement of (44), making the substitution $g_W=-g$ easy to check.
+
 ## Verification record
 
 ### Mechanics and reading routes
@@ -122,6 +124,6 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 - The local prebuilt `CartPoleConsole.dll` under `D:/home/projects/code/cartpole-physics/main/src/CartPoleConsole/bin/Debug/net10.0/`, run with `dotnet` and `--analyse`, reproduced the endpoint table rows from the review baseline and §6.4’s precision results. The single-versus-double maximum absolute angle differences at $\tau=0.001$ s were approximately $6.81344\times10^{-5}$, $1.03984\times10^{-5}$, and $4.11779\times10^{-5}$ rad for Euler, Heun, and RK4 respectively. The signed final differences were approximately $-5.63873\times10^{-5}$, $+4.14422\times10^{-6}$, and $+3.50004\times10^{-5}$ rad. The revised trajectory search, the coarser Euler sweep, and the energy check used the independent implementation. [Supporting C# repository](https://github.com/colgreen/cartpole-physics)
 - For the single pole, compute total mechanical energy up to a constant as $E=\tfrac12(m_c+m)\dot x^2+mr\cos\theta\,\dot x\dot\theta+\tfrac12(J+mr^2)\dot\theta^2+mgr\cos\theta$, with $J=mr^2/3$ for Table 4. The continuous power balance is $\dot E=f\dot x-b_c\dot x^2-b_p\dot\theta^2$. The general balance with a sum of pivot losses also agreed to floating-point roundoff across the mechanics samples.
 
-## Resume
+## Closeout
 
-Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1–6 and the Appendix D portion of Finding 7 are complete. Resume with Appendix E. Record the outcome here.
+All seven findings are complete. This plan records the review baseline, the approved changes, and the verification results.
