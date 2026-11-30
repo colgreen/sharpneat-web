@@ -2118,8 +2118,11 @@
     <p>
         The general simulation procedure is to begin with the current model state, evaluate the equations of motion as required by the
         chosen integration method, calculate the state at the next timestep, and repeat until the desired simulation duration has been
-        reached. Euler, RK2, and RK4 all follow this outer timestep-based procedure, but differ in the number and location of the derivative
-        evaluations performed within each timestep.
+        reached. Euler, RK2, and RK4 differ in the number and placement of their derivative evaluations within each step.
+    </p>
+    <p>
+        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step. The companion
+        implementation [6] takes one force value per timestep.
     </p>
 
     <h4>Euler Update</h4>
@@ -2129,24 +2132,48 @@
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
-        <li>Obtain the applied force $f_n$. Use the prescribed force at time $t_n$, or let a feedback controller compute the force
-            from the saved state. Then calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
+        <li>Obtain the step's force $f_n$ from the prescribed input at $t_n$ or from a controller using the saved state.
+            Calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
         <li>Evaluate each $\ddot\theta_{i,n}$, substituting the calculated value of $\ddot x_n$ and otherwise using the same saved state.</li><br/>
         <li>Calculate the next cart state: $x_{n+1}=x_n+\tau\dot x_n$ and $\dot x_{n+1}=\dot x_n+\tau\ddot x_n$.</li><br/>
         <li>For each pole, calculate the next state: $\theta_{i,n+1}=\theta_{i,n}+\tau\dot\theta_{i,n}$ and
             $\dot\theta_{i,n+1}=\dot\theta_{i,n}+\tau\ddot\theta_{i,n}$.</li><br/>
         <li>Replace the current state with all of the newly calculated timestep-$n+1$ values simultaneously, then begin the next timestep.</li><br/>
     </ol>
+    <h4>Runge-Kutta Updates</h4>
     <p>
-        RK2 and RK4 use the same outer timestep loop as Euler's method, with derivative evaluations at several stages within each
-        step. Each stage has a time and a trial state. At each stage, evaluate a prescribed force $f(t)$ at the stage time. If the
-        force depends on the state, use the trial state. Use that force and trial state to calculate the cart acceleration first,
-        then the pole accelerations.
+        Write the cart and pole positions and velocities together as a state vector
+        $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$. For a trial state $\mathbf{s}$ and the
+        step's force $f_n$, let $\mathbf{D}(\mathbf{s},f_n)$ return the time derivatives
+        $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$ in that order. Calculate the cart
+        acceleration first, then use it to calculate the pole accelerations from the same trial state.
     </p>
     <p>
-        If a controller sets the force at the start of a timestep and holds it for the whole step, use the same force at every
-        stage. The Runge-Kutta implementations in the accompanying source code repository [6] take one force value per timestep.
+        Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
+        state adds an increment to $\mathbf{s}_n$. Multiplying a derivative vector by a time interval gives that increment.
     </p>
+
+    <h5>Heun's Method (RK2)</h5>
+    <p>
+        Take a full Euler trial step, then advance from the saved state using the average of the derivatives at the start
+        and at the trial state.
+    </p>
+    \begin{align*}
+        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_1,f_n) \\[1ex]
+        \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{2}(\mathbf{k}_1+\mathbf{k}_2).
+    \end{align*}
+
+    <h5>Classical Runge-Kutta (RK4)</h5>
+    <p>
+        Evaluate two derivatives at trial states halfway through the step and one at a trial state at the end. Use all
+        four derivatives to advance from the saved state.
+    </p>
+    \begin{align*}
+        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_1,f_n) \\[1ex]
+        \mathbf{k}_3 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_2,f_n) \\[1ex]
+        \mathbf{k}_4 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_3,f_n) \\[1ex]
+        \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{6}(\mathbf{k}_1+2\mathbf{k}_2+2\mathbf{k}_3+\mathbf{k}_4).
+    \end{align*}
     <br/>
 
     <h3>6.4 Floating-point Precision Considerations</h3>

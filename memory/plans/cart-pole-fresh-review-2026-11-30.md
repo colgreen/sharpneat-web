@@ -11,7 +11,7 @@ The review found no error in the recommended equations (48)–(51). The main tea
 - Reviewed revision `fc5dda061bb3fda53759aa8ae44439c1daec03e5` on `task/cart-pole-derivation-review`. The worktree was clean at the start and end of the review.
 - Read [AGENTS.md](../../AGENTS.md), [Lode Working](../../lode-working.md), the [memory summary](../summary.md), and the [memory map](../map.md). Formed an assessment by reading the article in order before consulting the [detailed cart-pole notes](../cart-pole-equations.md).
 - Audience assumes basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the existing static HTML/CSS structure.
-- Findings 1 and 2 are complete. Findings 3–6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
+- Findings 1–3 are complete. Findings 4–6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
 
 ## Prioritized findings
 
@@ -45,9 +45,11 @@ The review found no error in the recommended equations (48)–(51). The main tea
 
 **Consequence.** Both main routes jump directly to §6.3. The Euler update is complete, but the RK2 and RK4 paragraphs describe force evaluation without giving the stage times, trial states, or weights.
 
-**Proposed correction.** Keep the direct route for Euler and give readers a precise reference or compact stage recipe for Heun and classical RK4. Keep the distinction between stage-dependent and held force explicit.
+**Proposed correction.** Keep the direct route for Euler and give readers a precise reference or compact stage recipe for Heun and classical RK4. Use one applied force per timestep, held constant throughout its stages.
 
 **Verification.** Implement one step from the material on each route. With Table 4’s initial state, an Euler step of $0.001\,\mathrm s$ leaves the angle unchanged and sets angular velocity to $0.0147\,\mathrm{rad/s}$. Compare each Runge–Kutta step with the corresponding companion implementation for a held force.
+
+**Completed.** Section 6.3 gives the full Euler update and adds the trial states and weights for Heun and classical RK4. At the user's direction, the applied force is chosen once per timestep and held throughout its stages. The first Table 4 Euler step at $0.001\,\mathrm s$ leaves the angle at $\pi/2$ and gives angular velocity $0.0147\,\mathrm{rad/s}$. An independent implementation of the three recipes matched the compiled local C# companion source for one and two poles across 18 updates, including nonzero forces that change at timestep boundaries.
 
 ### 4. Describe Table 5 as a search using candidate step ends
 
@@ -97,4 +99,4 @@ All six classifications held against an RK4 reference using a $5\,\mu\mathrm s$ 
 
 ## Resume
 
-Resume with finding 3. Agree on how to present the Runge–Kutta stages in section 6.3, then verify the Euler, Heun, and RK4 updates.
+Resume with finding 4. Agree on wording that states what the Table 5 search establishes and identifies where the pole-angle differences are measured.
