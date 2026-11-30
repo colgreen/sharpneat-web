@@ -3,7 +3,7 @@
   <title id="title">Forces and inertial moment on the isolated pole</title>
   <desc id="description">The cart-on-pole force acts at pivot P. Weight and a dashed inertial-force arrow act at the centre of mass G,
     a distance r along the pole from P. A solid curved arrow with a plus sign indicates that anticlockwise moments are positive. The separate dashed curved
-    arrow shows the body inertial moment M i pointing clockwise for anticlockwise angular acceleration.</desc>
+    arrow shows the body inertial moment pointing clockwise for anticlockwise angular acceleration.</desc>
   <style>
     .rod { fill:none; stroke:#263746; stroke-width:6; stroke-linecap:round }
     .point { fill:#263746 }
@@ -48,7 +48,7 @@
   <text x="303" y="231" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
   <text x="318" y="201" class="symbol">mg</text>
   <text x="216" y="69" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
-  <text x="409" y="130" class="symbol inertial-label">M<tspan class="sub">i</tspan></text>
+  <text x="423" y="130" class="symbol inertial-label" text-anchor="middle">M<tspan class="sub" font-style="normal">body</tspan></text>
   <text x="423" y="182" class="note inertial-label" text-anchor="middle">Body inertial</text>
   <text x="423" y="201" class="note inertial-label" text-anchor="middle">moment</text>
 

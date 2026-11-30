@@ -135,10 +135,14 @@
 
     <h2 id="physicalModel">2. The Cart-Pole Physical Model</h2>
     <p>
-        In figure 1 a cart moves along a horizontal track without rising, falling, or pitching. A rigid pole is attached to the cart at
-        a hinge whose pivot P is fixed relative to the cart. The hinge allows the pole to turn in the $xy$ plane. Thus $x$ locates the
-        cart and $\theta$ gives the orientation of the pole. In the balancing task the pole starts near upright, and a variable
-        horizontal force $f$ is applied to the cart to keep it balanced.
+        The model in figure 1 constrains the cart to move horizontally at a fixed height and with a fixed orientation.
+        In practice, the cart might be heavy enough to stay on the track throughout the motion, or a guide might hold
+        it against the track.
+    </p>
+    <p>
+        A rigid pole is attached to the cart at a hinge whose pivot P is fixed relative to the cart. The hinge allows the pole
+        to turn in the $xy$ plane. Thus $x$ locates the cart and $\theta$ gives the orientation of the pole. In the balancing task
+        the pole starts near upright, and a variable horizontal force $f$ is applied to the cart to keep it balanced.
     </p>
     <p>
         Upright balance is unstable: a small tilt makes gravity tip the pole farther from upright. For a downward-hanging pole, gravity
@@ -238,9 +242,14 @@
     </p>
     <p>
         The pole's <i>moment of inertia</i> $J$ measures how much moment is needed for a given angular acceleration
-        about G. For a given mass, spreading it farther from G increases $J$. The net external moment about G equals
-        $J$ times the angular acceleration. This holds even when G accelerates. Because G is the mass-weighted average
-        position, the moments from the acceleration shared by all parts of the pole cancel about G.
+        about G. For a given mass, spreading it farther from G increases $J$. Moments are positive anticlockwise, while
+        $\ddot\theta$ is positive clockwise. Newton's second law for rotation therefore gives the net external moment
+        about G as
+    </p>
+    $$ \sum M_G^{\mathrm{ext}}=-J\ddot\theta. $$
+    <p>
+        This holds even when G accelerates. Because G is the mass-weighted average position, the moments from the
+        acceleration shared by all parts of the pole cancel about G.
         <a href="#poleInertia">Section 4.1</a> calculates $J$ for a uniform pole.
     </p>
 
@@ -253,10 +262,10 @@
         In d'Alembert's method, $\mathbf{F}^i_G=-m\mathbf{a}_G$ is called the <i>inertial force</i> and is drawn at G.
     </p>
     <p>
-        The net external moment about G points in the direction of the angular acceleration. To write the moment
-        equation as a sum equal to zero, we add a term of the same magnitude in the opposite direction. This term is
-        the <i>body inertial moment</i> $M_i$. In figures 2 and 3, dashed arrows show the inertial terms and straight
-        solid arrows show physical forces.
+        To write the moment balance as a sum equal to zero, we add the <i>body inertial moment</i> $M_{\mathrm{body}}=J\ddot\theta$.
+        It cancels the net external moment about G. Equation (16) derives the same expression from the vector form.
+        In figures 2 and 3, straight solid arrows show the applied push, the weights, and the track and pivot reactions.
+        Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
         The cart's force on the pole acts through P, so it has zero moment about P. The inertial force acts at G and
@@ -272,11 +281,13 @@
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment M i pointing clockwise." />
-        <figcaption><b>Figure 3.</b><br/>Pole on its own. The solid curved arrow indicates that anticlockwise moments are positive. The weight
-            acts through G, and the cart's force at P gives an anticlockwise moment about G. The angular acceleration is
-            therefore anticlockwise. The dashed curved arrow shows $M_i$ pointing clockwise, so $M_i$ is negative in this
-            example.</figcaption>
+        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment pointing clockwise." />
+        <figcaption><b>Figure 3.</b><br/>Pole on its own, with moments taken about its centre of mass G. The weight $mg$
+            and the inertial force $\mathbf F^i_G$ both act through G, so their moments about G are zero. The cart's force
+            $-\mathbf N_P$ acts along a line that passes below G and gives an anticlockwise moment. The curved arrow marked
+            $+$ shows that this moment is positive. The resulting angular acceleration is anticlockwise, so $\ddot\theta&lt;0$
+            because $\theta$ increases clockwise. The dashed curved arrow shows the opposing clockwise body inertial moment,
+            $M_{\mathrm{body}}=J\ddot\theta&lt;0$.</figcaption>
     </figure>
 
     <br/>
@@ -565,7 +576,7 @@
         Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
         position vector. The extra moments therefore add up to $[\overrightarrow{PG}\times\sum\mathbf{F}]_z$.
         The force sum includes the pole's inertial force and is zero in dynamic equilibrium, so the extra moments cancel.
-        The separate body inertial moment $M_i$ has no associated net force, so its value is the same about either point.
+        The separate body inertial moment $M_{\mathrm{body}}$ has no associated net force, so its value is the same about either point.
     </p>
     <p>
         The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
@@ -655,7 +666,7 @@
 
             &= J\ddot\theta\hat{\mathbf z} \\[3ex]
 
-            M_i
+            M_{\mathrm{body}}
                 &= \left[-J\boldsymbol{\alpha}\right]_z \\[3ex]
 
                 &= J\ddot\theta \tag{16}
@@ -670,7 +681,7 @@
     </p>
     <p>
         Thus, when $\ddot\theta$ is positive, the angular acceleration is clockwise and the opposing inertial moment is anticlockwise,
-        so its signed z component $M_i$ is positive. Equation (16) now follows directly from the two sign conventions rather than requiring
+        so its signed z component $M_{\mathrm{body}}$ is positive. Equation (16) now follows directly from the two sign conventions rather than requiring
         a separate sign assumption.
     </p>
     <p>
@@ -679,7 +690,7 @@
     <br/>
     \begin{align}
 
-        M_G + M_g + M_i &= 0 \tag{17} \\[3ex]
+        M_G + M_g + M_{\mathrm{body}} &= 0 \tag{17} \\[3ex]
 
         mr ( r\ddot\theta + \ddot x \cos\theta ) -mgr\, \sin\theta + J \ddot\theta &= 0 \tag{18}
 
@@ -878,16 +889,16 @@
         any static friction that can act while the cart remains at rest.
     </p>
     <p>
-        Here $N_c$ is the upward normal reaction exerted by the track on the cart, and $\mu_c$ is the dimensionless coefficient of friction
-        between the cart and the track. While the cart remains in contact with the track, $N_c$ is nonnegative.
+        Equation (21) describes a cart supported from below. Here $N_c$ is the nonnegative upward normal reaction from the
+        supporting surface, and $\mu_c$ is the dimensionless coefficient of friction between the cart and that surface.
     </p>
 
     <br/>
-    <blockquote style="background-color:eeeeee; padding: 14px">
+    <blockquote id="trackContact" style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (21) assumes that the cart remains in contact with the track. At $N_c=0$, the track exerts no normal
-            force. If the vertical balance requires a negative $N_c$, the track would have to pull downwards on the cart
-            to maintain contact. This model allows only an upward track reaction.
+            Equation (22) below gives the vertical force required to keep the cart at a fixed height. For a cart supported
+            from below, $N_c=0$ means the track carries no load. A negative result calls for a downward force, so a cart
+            supported only from below would lift off.
         </p>
     </blockquote>    
     <br/>
@@ -1751,8 +1762,9 @@
     <h3 id="assumptions">5.1 Assumptions</h3>
 
     <p>
-        The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>. They add the
-        following choices for pole inertia and friction.
+        The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
+        horizontal cart motion at a fixed height. For a cart supported from below, <a href="#trackContact">section 3.7.1</a>
+        explains how to check that the cart stays in contact. The following choices specify the pole inertia and friction.
     </p>
 
     <b>Rotational Inertia</b>
@@ -2062,9 +2074,9 @@
         In figure 6, the peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's.
     </p>
     <p>
-        We use the RK4 trajectory from figure 6 as a fixed reference and ask how large a timestep each method can use while keeping
-        its pole angle within 0.01 radians of that reference at every step of the 15-second run. We compare Euler's method, Heun's
-        second-order Runge-Kutta method (RK2), and RK4 itself at coarser timesteps.
+        We use the RK4 trajectory from figure 6 as a fixed reference. For Euler's method, Heun's second-order Runge-Kutta
+        method (RK2), and RK4, we search for a timestep that meets the pole-angle tolerance. Table 5 reports the timestep
+        found for each method.
     </p>
     <br/>
 
@@ -2080,6 +2092,10 @@
         </table>      
     </blockquote>
 
+    <p>
+        To reproduce Table 5 and the failures at the adjacent coarser timesteps, follow the
+        <a href="https://github.com/colgreen/cartpole-physics/blob/33e1f7d7de5d687b2e76be3f9c40690b53bf2575/README.md#reproduce-table-5">companion console instructions</a>.
+    </p>
     <p>
         To check the reference, we repeated the RK4 simulation with a timestep of 5 microseconds. The two pole-angle trajectories
         differed by at most about $7.3\times10^{-11}$ radians at the times shared by both runs, well below the 0.01-radian tolerance.
@@ -2106,8 +2122,11 @@
     <p>
         The general simulation procedure is to begin with the current model state, evaluate the equations of motion as required by the
         chosen integration method, calculate the state at the next timestep, and repeat until the desired simulation duration has been
-        reached. Euler, RK2, and RK4 all follow this outer timestep-based procedure, but differ in the number and location of the derivative
-        evaluations performed within each timestep.
+        reached. Euler, RK2, and RK4 differ in the number and placement of their derivative evaluations within each step.
+    </p>
+    <p>
+        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step. The companion
+        implementation [6] takes one force value per timestep.
     </p>
 
     <h4>Euler Update</h4>
@@ -2117,24 +2136,48 @@
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
-        <li>Obtain the applied force $f_n$. Use the prescribed force at time $t_n$, or let a feedback controller compute the force
-            from the saved state. Then calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
+        <li>Obtain the step's force $f_n$ from the prescribed input at $t_n$ or from a controller using the saved state.
+            Calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
         <li>Evaluate each $\ddot\theta_{i,n}$, substituting the calculated value of $\ddot x_n$ and otherwise using the same saved state.</li><br/>
         <li>Calculate the next cart state: $x_{n+1}=x_n+\tau\dot x_n$ and $\dot x_{n+1}=\dot x_n+\tau\ddot x_n$.</li><br/>
         <li>For each pole, calculate the next state: $\theta_{i,n+1}=\theta_{i,n}+\tau\dot\theta_{i,n}$ and
             $\dot\theta_{i,n+1}=\dot\theta_{i,n}+\tau\ddot\theta_{i,n}$.</li><br/>
         <li>Replace the current state with all of the newly calculated timestep-$n+1$ values simultaneously, then begin the next timestep.</li><br/>
     </ol>
+    <h4>Runge-Kutta Updates</h4>
     <p>
-        RK2 and RK4 use the same outer timestep loop as Euler's method, with derivative evaluations at several stages within each
-        step. Each stage has a time and a trial state. At each stage, evaluate a prescribed force $f(t)$ at the stage time. If the
-        force depends on the state, use the trial state. Use that force and trial state to calculate the cart acceleration first,
-        then the pole accelerations.
+        Write the cart and pole positions and velocities together as a state vector
+        $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$. For a trial state $\mathbf{s}$ and the
+        step's force $f_n$, let $\mathbf{D}(\mathbf{s},f_n)$ return the time derivatives
+        $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$ in that order. Calculate the cart
+        acceleration first, then use it to calculate the pole accelerations from the same trial state.
     </p>
     <p>
-        If a controller sets the force at the start of a timestep and holds it for the whole step, use the same force at every
-        stage. The Runge-Kutta implementations in the accompanying source code repository [6] take one force value per timestep.
+        Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
+        state adds an increment to $\mathbf{s}_n$. Multiplying a derivative vector by a time interval gives that increment.
     </p>
+
+    <h5>Heun's Method (RK2)</h5>
+    <p>
+        Take a full Euler trial step, then advance from the saved state using the average of the derivatives at the start
+        and at the trial state.
+    </p>
+    \begin{align*}
+        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_1,f_n) \\[1ex]
+        \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{2}(\mathbf{k}_1+\mathbf{k}_2).
+    \end{align*}
+
+    <h5>Classical Runge-Kutta (RK4)</h5>
+    <p>
+        Evaluate two derivatives at trial states halfway through the step and one at a trial state at the end. Use all
+        four derivatives to advance from the saved state.
+    </p>
+    \begin{align*}
+        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_1,f_n) \\[1ex]
+        \mathbf{k}_3 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_2,f_n) \\[1ex]
+        \mathbf{k}_4 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_3,f_n) \\[1ex]
+        \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{6}(\mathbf{k}_1+2\mathbf{k}_2+2\mathbf{k}_3+\mathbf{k}_4).
+    \end{align*}
     <br/>
 
     <h3>6.4 Floating-point Precision Considerations</h3>
@@ -2252,7 +2295,7 @@
         <p>
             The three terms are, in order: the ordinary external moments about P; the moment of the centre-of-mass inertial force about P;
             and the rotational inertial moment of the body. In section 3.5, the second term becomes $M_G$ and includes the
-            $mr^2\ddot\theta$ contribution, while the third becomes $M_i=J\ddot\theta$. The ordinary pivot reaction contributes no moment
+            $mr^2\ddot\theta$ contribution, while the third becomes $M_{\mathrm{body}}=J\ddot\theta$. The ordinary pivot reaction contributes no moment
             about P because it is applied at P itself.
         </p>
     </div>
@@ -2333,7 +2376,7 @@
         These equations are the conversion between the paper's clockwise-positive angular-coordinate scalars and its
         right-hand-rule vectors. For example, the d'Alembert body inertial moment vector is
         $-J\boldsymbol{\alpha}=J\ddot\theta\hat{\mathbf z}$, so its signed scalar z component is
-        $M_i=J\ddot\theta$, as shown in equation (16). Similarly, when $\dot\theta&gt;0$ the pole rotates clockwise, so a damping moment
+        $M_{\mathrm{body}}=J\ddot\theta$, as shown in equation (16). Similarly, when $\dot\theta&gt;0$ the pole rotates clockwise, so a damping moment
         opposing that motion is anticlockwise and therefore has a positive signed value, consistent with $M_f=b_p\dot\theta$ in equation (32).
     </p>
     <br/>
@@ -2684,7 +2727,9 @@
         </i>
     </blockquote>
     <p>
-        Section 6.2 and table 5 compare the pole-angle trajectories from Euler and Runge-Kutta methods over this paper's 15-second run.
+        Barto et al.'s trials began with the cart centred and the pole upright, both at rest. They measured how long the
+        controller kept the pole within $12^\circ$ of vertical and the cart within $2.4\,\mathrm{m}$ of the track centre.
+        Section 6.2 starts with a horizontal pole, applies zero force, and compares pole angles over a fixed 15-second run.
     </p>
     <br/>
     <br/>    
@@ -2847,8 +2892,9 @@
         </i>
     </blockquote>
     <p>
-        The single-pole experiments used the same method and timestep as Barto et al. [1].
-        Section 6.2 and table 5 compare pole-angle trajectories from different methods over this paper's 15-second run.
+        Wieland's basic controller score measured how long the poles stayed within their angle limits and the cart stayed on
+        the track. The reported data and plots used a $15^\circ$ cutoff. Table 5 measures pole-angle error against an RK4
+        reference over the 15-second run.
     </p>
     <br/>
     <br/>
@@ -2886,8 +2932,9 @@
                 In <i>Connectionist Models: Proceedings of the 1990 Summer School</i>, edited by David S. Touretzky et al.,
                 Morgan Kaufmann, ISBN 1-55860-156-2, pp. 91-102
                 <br/>&nbsp;&nbsp;&nbsp;
+                <a href="https://doi.org/10.1016/B978-1-4832-1448-1.50015-9">[proceedings chapter]</a>
                 <a href="https://books.google.co.uk/books?hl=en&lr=&id=_Z6jBQAAQBAJ&oi=fnd&pg=PA91#v=onepage&q&f=false">[google books]</a>
-                <a href="https://ieeexplore.ieee.org/abstract/document/155416">[ieee]</a>
+                <a href="https://doi.org/10.1109/IJCNN.1991.155416">[related IEEE conference paper]</a>
             </td></tr>
 
             <tr><td>[7] Barto, Andrew G.; Sutton, Richard S.; Anderson, Charles W. (2021) Looking Back on the Actor–Critic Architecture.
