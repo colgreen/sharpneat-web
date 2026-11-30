@@ -135,10 +135,14 @@
 
     <h2 id="physicalModel">2. The Cart-Pole Physical Model</h2>
     <p>
-        In figure 1 a cart moves along a horizontal track without rising, falling, or pitching. A rigid pole is attached to the cart at
-        a hinge whose pivot P is fixed relative to the cart. The hinge allows the pole to turn in the $xy$ plane. Thus $x$ locates the
-        cart and $\theta$ gives the orientation of the pole. In the balancing task the pole starts near upright, and a variable
-        horizontal force $f$ is applied to the cart to keep it balanced.
+        The model in figure 1 constrains the cart to move horizontally at a fixed height and with a fixed orientation.
+        In practice, the cart might be heavy enough to stay on the track throughout the motion, or a guide might hold
+        it against the track.
+    </p>
+    <p>
+        A rigid pole is attached to the cart at a hinge whose pivot P is fixed relative to the cart. The hinge allows the pole
+        to turn in the $xy$ plane. Thus $x$ locates the cart and $\theta$ gives the orientation of the pole. In the balancing task
+        the pole starts near upright, and a variable horizontal force $f$ is applied to the cart to keep it balanced.
     </p>
     <p>
         Upright balance is unstable: a small tilt makes gravity tip the pole farther from upright. For a downward-hanging pole, gravity
@@ -885,16 +889,16 @@
         any static friction that can act while the cart remains at rest.
     </p>
     <p>
-        Here $N_c$ is the upward normal reaction exerted by the track on the cart, and $\mu_c$ is the dimensionless coefficient of friction
-        between the cart and the track. While the cart remains in contact with the track, $N_c$ is nonnegative.
+        Equation (21) describes a cart supported from below. Here $N_c$ is the nonnegative upward normal reaction from the
+        supporting surface, and $\mu_c$ is the dimensionless coefficient of friction between the cart and that surface.
     </p>
 
     <br/>
-    <blockquote style="background-color:eeeeee; padding: 14px">
+    <blockquote id="trackContact" style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (21) assumes that the cart remains in contact with the track. At $N_c=0$, the track exerts no normal
-            force. If the vertical balance requires a negative $N_c$, the track would have to pull downwards on the cart
-            to maintain contact. This model allows only an upward track reaction.
+            Equation (22) below gives the vertical force required to keep the cart at a fixed height. For a cart supported
+            from below, $N_c=0$ means the track carries no load. A negative result calls for a downward force, so a cart
+            supported only from below would lift off.
         </p>
     </blockquote>    
     <br/>
@@ -1758,8 +1762,9 @@
     <h3 id="assumptions">5.1 Assumptions</h3>
 
     <p>
-        The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>. They add the
-        following choices for pole inertia and friction.
+        The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
+        horizontal cart motion at a fixed height. For a cart supported from below, <a href="#trackContact">section 3.7.1</a>
+        explains how to check that the cart stays in contact. The following choices specify the pole inertia and friction.
     </p>
 
     <b>Rotational Inertia</b>

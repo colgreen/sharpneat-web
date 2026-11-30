@@ -11,7 +11,7 @@ The review found no error in the recommended equations (48)–(51). The main tea
 - Reviewed revision `fc5dda061bb3fda53759aa8ae44439c1daec03e5` on `task/cart-pole-derivation-review`. The worktree was clean at the start and end of the review.
 - Read [AGENTS.md](../../AGENTS.md), [Lode Working](../../lode-working.md), the [memory summary](../summary.md), and the [memory map](../map.md). Formed an assessment by reading the article in order before consulting the [detailed cart-pole notes](../cart-pole-equations.md).
 - Audience assumes basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the existing static HTML/CSS structure.
-- Finding 1 is complete. Findings 2–6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
+- Findings 1 and 2 are complete. Findings 3–6 are open for discussion. Agree on each focused change with the user before editing, then verify it before moving to the next finding.
 
 ## Prioritized findings
 
@@ -36,6 +36,8 @@ The review found no error in the recommended equations (48)–(51). The main tea
 **Proposed correction.** Specify in §2 whether the main model assumes a captive guide that can supply a downward reaction or assumes continued contact with an ordinary track. Tie that choice to the contact condition in §3.7.1.
 
 **Verification.** With Table 4’s parameters and an upright pole at $\dot\theta=16\,\mathrm{rad/s}$, (22) gives $N_c=-2.02\,\mathrm N$. Confirm that the proposed wording explains this state and the $N_c=0$ boundary.
+
+**Completed.** The user confirmed that the original intention was a cart heavy enough to stay in contact over the intended motions, then chose to state the more general constraint. Sections 2 and 5.1 now require horizontal cart motion at a fixed height. Section 2 uses a sufficiently heavy cart and a guide holding the cart against the track as examples of how this constraint could be realised in practice. Section 3.7.1 explains the contact check for support from below. Using the parameters in Table 4, (22) gives zero normal load at about $14.68\,\mathrm{rad/s}$ for an upright pole and a required reaction of $-2.02\,\mathrm N$ at $16\,\mathrm{rad/s}$, which would cause lift-off on an ordinary track.
 
 ### 3. Make the integration reading routes implementable
 
@@ -95,4 +97,4 @@ All six classifications held against an RK4 reference using a $5\,\mu\mathrm s$ 
 
 ## Resume
 
-Resume with finding 2. Agree on how the paper should describe the cart's constraint to the track, then check the wording against the contact condition in section 3.7.1.
+Resume with finding 3. Agree on how to present the Runge–Kutta stages in section 6.3, then verify the Euler, Heun, and RK4 updates.
