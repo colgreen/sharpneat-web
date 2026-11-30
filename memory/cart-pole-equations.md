@@ -19,7 +19,7 @@ Last updated: 2026-07-22
   Sections 5.2 and 5.3 restate the uniform-pole bounds $m_c+m/4$ and $m_c+\frac14\sum_i m_i$, respectively. They also inventory
   the current state, input, and parameters required by (48)-(51), and require every right-hand-side value to come from one instantaneous
   state without advancing any state variable between the cart- and pole-acceleration evaluations.
-- Section 6 now identifies RK2 as Heun's method and separates visual trajectory agreement in Figure 4 from the endpoint-only metric in Table 5. Table 5 measures absolute pole-angle error at exactly 15 seconds against the fine RK4 reference; it does not establish a full-trajectory error bound or a universal timestep. The accepted RK2 and RK4 timesteps are respectively about 2,825 and exactly 7,163 times Euler's timestep, so both exceed it by more than three orders of magnitude for this endpoint experiment.
+- The July F10 revision identified RK2 as Heun's method and clarified the endpoint-only scope of the table at that time. The [November follow-up](plans/cart-pole-fresh-review-2026-11-28.md) replaced the endpoint comparison with a pole-angle trajectory test.
 - The two Cannon detours in the main derivation are explicitly labelled as optional source notes. They tell readers that the main route does not depend on the rotating-frame notation or applied-force-sign comparison and link to Appendix C through its stable `appendixC` fragment. The first identifies equation (9) as an adaptation of Cannon's (22.51), retains his unit-vector symbols, and writes scalar multiplication explicitly; equation (13) uses the matching radial-vector form $r\mathbf{1}_R$. The second note distinguishes Cannon's positive applied traction force from the opposing d'Alembert inertial force and describes the §2.2 force convention as his usual rather than universal choice.
 - The F15 editorial pass distinguishes physical parameters from initial state in section 6.2, standardizes indexed angular-velocity squares as $\dot\theta_i^2$, defines $g$ as a positive magnitude rather than a “directionless” one, states that table 2's $\theta$ is in radians, corrects the numerical-plot alternative text, and displays both the original 2020 publication date and the 2026 revision date.
 - The F16 friction pass treats $m_cg$ in (25) and $mg/2$ in (31) as empirical constant-load choices to calibrate rather than generally preferable approximations. It scopes the discontinuity warning to simple fixed-step smooth-ODE integration, retains velocity-proportional damping as the adopted smooth model for that workflow, and states that cart and pivot damping act on distinct generalized velocities and are not substitutes.
@@ -137,7 +137,7 @@ Last updated: 2026-07-22
 - Keep reaction directions explicit: $N_c$ is the upward track-on-cart scalar reaction, while $\mathbf N_P$ is the pole-on-cart pivot-reaction vector and $-\mathbf N_P$ acts on the pole.
 - Preserve the denominator guarantees: (20) has denominator $mr^2[m_c+m\sin^2\theta]+J(m_c+m)>0$; (41) has denominator at least $m_c>0$; the uniform-pole denominators in (48) and (50) are at least $m_c+m/4$ and $m_c+\frac14\sum_i m_i$.
 - When implementing (48)-(51), evaluate every right-hand-side quantity from the same instantaneous state. Compute $\ddot x$ first, pass only that intermediate into the angular-acceleration equation(s), and do not advance the cart or pole state between those evaluations.
-- Treat Table 5 only as an endpoint experiment: its metric is the absolute pole-angle error at exactly 15 seconds against the fine RK4 reference. Do not infer a whole-trajectory accuracy bound or a universal timestep from it. If trajectory accuracy matters, report maximum absolute errors in $x$, $\dot x$, $\theta$, and $\dot\theta$ over the sampled interval. Keep the RK2 label tied to Heun's method.
+- Table 5 compares the unwrapped pole angles at the end of every candidate step over 15 seconds against a fixed RK4 run at 0.001 s. The test covers the measured angle and the stated model, duration, and tolerance. A full-state comparison would also need errors in $x$, $\dot x$, and $\dot\theta$. Keep the RK2 label tied to Heun's method.
 - Keep the Cannon blocks after (8) and (12) visibly labelled as optional source notes, with clear skip language and links to Appendix C. Do not let their source notation or convention become an unexplained branch of the main derivation.
 - Retain explicit scalar-times-unit-vector notation in (9) and (13): $\ddot x\mathbf{1}_x$, $r\ddot\theta\mathbf{1}_T$, $-r\dot\theta^2\mathbf{1}_R$, and $r\mathbf{1}_R$. Use `RT` consistently for the rotating coordinate frame.
 - Keep physical parameters distinct from initial state variables in numerical experiment descriptions; write indexed angular-velocity squares as $\dot\theta_i^2$; describe $g$ as a positive magnitude whose direction is encoded by equation signs; and retain both the original-publication and last-revised dates.
@@ -161,16 +161,16 @@ Last updated: 2026-07-22
 ## Numerical Reproduction
 
 - Solution: `/mnt/d/home/projects/code/cartpole-physics/main/src/CartPolePhysics.sln`.
-- Analysis command, from the source directory:
+- Analysis command for the former endpoint experiment and the current precision comparison, from the source directory:
 
   ```text
   dotnet run --project CartPoleConsole/CartPoleConsole.csproj --no-build --no-restore -- --analyse
   ```
 
 - Article experiment: `m_c=1`, `m=0.1`, `L=1`, `r=0.5`, `g=9.8`, `b_c=0.1`, `b_p=0.001`, initial `theta=pi/2`, all other initial state values and applied force zero, duration 15 seconds.
-- RK4 reference: `tau=0.000005`, `theta(15)=2.8896449084416695` rad in the C# record. The paper reports `2.8896449084417` rad, which also agrees with the November independent rerun.
-- Table 5 thresholds: RK4 168 steps, RK2 426 steps, Euler 1,203,384 steps.
-- Expected signed errors at the thresholds: `+0.0096937296`, `-0.0097898068`, and `-0.0099999965` rad, respectively.
+- Current Table 5 uses RK4 at `tau=0.001` as the reference. Its angle differs from RK4 at `tau=0.000005` by at most `7.34e-11` rad at shared step times. Compare at every candidate step end and linearly interpolate the reference at off-grid times. The largest measured absolute error must be strictly below 0.01 rad. The search found RK4 168 steps, Heun RK2 1,053 steps, and Euler 1,203,384 steps. The [review plan](plans/cart-pole-fresh-review-2026-11-28.md) records adjacent failures and convergence checks.
+- Figure 6's published PNG matches the plot in the supporting repository. Its two 0.001-second CSVs each contain 15,001 samples from 0 to 15 seconds. An independent rerun of (48)–(49) matched every angle in both CSVs within `1e-13` rad. The RK4 series is the reference used for the current Table 5.
+- The existing C# console's endpoint reference is `tau=0.000005`, `theta(15)=2.8896449084416695` rad. It reports the former counts of 168, 426, and 1,203,384 steps with signed endpoint errors of `+0.0096937296`, `-0.0097898068`, and `-0.0099999965` rad, respectively.
 - At `tau=0.001`, maximum absolute single-versus-double angle differences are approximately `6.81e-5` rad for Euler, `1.04e-5` for RK2, and `4.12e-5` for RK4.
 
 ## Source and Editing Guidance

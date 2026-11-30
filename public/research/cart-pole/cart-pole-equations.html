@@ -102,12 +102,14 @@
         <li><b>Single pole.</b> Read the <a href="#physicalModel">physical model and mechanics</a> (section 2) and the
             <a href="#derivation">single-pole derivation</a> (sections 3.1–3.6). Continue with <a href="#frictionEquations">the friction
             terms</a> (3.7.3), the <a href="#uniformPole">uniform-pole specialization</a> (4.1–4.2), the
-            <a href="#recommended">recommended equations</a> (5.1–5.2), and <a href="#integration">numerical integration</a> (6).</li>
+            <a href="#recommended">recommended equations</a> (5.1–5.2), and the
+            <a href="#integrationProcedure">integration procedure</a> (6.3).</li>
         <li><b>Multiple poles.</b> Start with the same model, single-pole derivation, and friction terms. Then follow the
             <a href="#multiplePoles">multiple-pole extension</a> (3.8), the <a href="#poleInertia">uniform-pole inertia
             derivation</a> (4.1), and the <a href="#uniformMultiplePoles">multiple-pole specialization</a> (4.3). Read the
             <a href="#assumptions">recommended model assumptions</a> (5.1) before using the
-            <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> (5.3).</li>
+            <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> (5.3). Then follow the
+            <a href="#integrationProcedure">integration procedure</a> (6.3).</li>
         <li><b>Optional detail.</b> For the friction comparisons, start with the <a href="#physicalModel">physical model</a>
             and the <a href="#derivation">derivation through section 3.3</a>. Then see <a href="#cartFrictionModels">section 3.7.1</a>
             for cart-track friction or <a href="#pivotFrictionModels">section 3.7.2</a> for pivot friction.
@@ -366,32 +368,21 @@
 
     <blockquote style="background-color:eeeeee; padding:20px">
         <p>
-            Equations (5) and (6) convert the motion of G, stated in terms of angle and distance from P, into XY acceleration components.
-            They describe two distinct effects: terms dependent on angular velocity ($\dot\theta$), and terms dependent on angular
-            acceleration ($\ddot\theta$). At this stage they describe motion only, not the forces that cause it.
+            Equations (5) and (6) give the XY components of G's acceleration relative to P. The terms involving $\dot\theta^2$
+            give the centripetal acceleration, and the terms involving $\ddot\theta$ give the tangential acceleration.
         </p>
         <p>
-            The terms dependent on angular velocity describe <a href="https://en.wikipedia.org/wiki/Centripetal_force">centripetal acceleration</a>.
-            This acceleration is directed along PG, towards the centre of rotation P, and is required whenever G is moving along a circular arc.
-            The magnitude of the corresponding centripetal force $F_c$ for a mass $m$ at a given radius $r$ and angular velocity $\omega$ is:
-        </p>
-        
-        $$ F_c = mr\omega^2 $$
-        <br/>
-
-        <p>
-            As a basic check, the x-axis centripetal term in equation (5) is zero when the pole is vertical and has its maximum magnitude
-            when the pole is horizontal. Similarly, the y-axis centripetal term in equation (6) is zero when the pole is horizontal and
-            has its maximum magnitude when the pole is vertical.
+            The centripetal acceleration has magnitude $r\dot\theta^2$ and points along PG towards P. It keeps G on its circular
+            path around P by changing the direction of G's velocity.
         </p>
         <p>
-            The terms dependent on angular acceleration describe tangential acceleration. This acceleration is perpendicular to PG, i.e. along
-            the circular arc swept out by G. If $\dot\theta$ is non-zero but constant then G has centripetal acceleration, but no tangential
-            acceleration. If $\dot\theta$ is changing then G also has tangential acceleration.
+            The tangential acceleration points along the tangent to G's circular path, perpendicular to PG, and has magnitude
+            $r|\ddot\theta|$. It speeds G up when it points in the direction of motion and slows G down when it points the other way.
+            For example, when the pole is released from rest in a horizontal position, the tangent is vertical and G starts to move
+            downwards relative to P.
         </p>
         <p>
-            These terms give the tangential-acceleration components for a given $\ddot\theta$. Section 3.5 relates $\ddot\theta$
-            to the moments acting on the pole and its rotational inertia.
+            Section 3.5 relates $\ddot\theta$ to the moments acting on the pole and its rotational inertia.
         </p>
     </blockquote>
 
@@ -441,6 +432,12 @@
 
     \end{align}
     <br/>
+
+    <p>
+        Newton's second law relates the resultant force on the pole to G's acceleration relative to the track. Along PG, this
+        acceleration includes the inward centripetal term and any component of the cart's acceleration along PG. When the cart's
+        acceleration has zero component along PG, the inward component of the resultant force has magnitude $mr\dot\theta^2$.
+    </p>
 
     <blockquote style="background-color:eeeeee;padding:20px">
         <p>
@@ -533,15 +530,24 @@
 
     <h3>3.5 Moments About Pivot P</h3>
     <p>
-        For the balance about P we isolate the pole, as shown in <a href="#poleForces">figure 3</a>. The cart-on-pole force
-        $-\mathbf{N}_P$ is applied at P itself, so it has zero moment about P. Section 3.7.2 considers a separate friction
-        moment for a non-ideal pivot.
+        Here we take moments about P. The cart's force on the pole acts at P, so its moment about P is zero. The caption of
+        <a href="#poleForces">figure 3</a> takes moments about G. The force's line of action passes below G in the figure,
+        so the force has a moment about G.
+        Section 3.7.2 considers the separate moment due to pivot friction.
     </p>
     <p>
-        Three terms contribute to this balance: the moment $M_g$ of the pole's weight, the moment $M_G$ of the inertial force at G,
-        and the body inertial moment $M_i$. The acceleration of G includes the cart's acceleration and the motion of G around P.
-        Both the cart acceleration and the tangential part of that relative motion contribute to $M_G$. The radial part points
-        along PG and gives zero moment about P.
+        Figure 3 shows the three contributions that remain in the moment balance about P.
+    </p>
+    <ul>
+        <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
+        <li>The inertial force at G points up and to the left, giving an anticlockwise (positive) moment.</li>
+        <li>The dashed curved arrow shows the body inertial moment. It accounts for the pole's angular acceleration about G and
+            points in the opposite direction, clockwise (negative) in this example.</li>
+    </ul>
+    <p>
+        We write $M_G$ for the moment of the inertial force about P. The part of this force along PG passes through P and has zero
+        moment. The calculation below shows how the cart's acceleration and G's tangential acceleration relative to P contribute
+        to $M_G$.
     </p>
     <p>
         To calculate the remaining moments, consider a planar position vector $\mathbf{r}=(r_x,r_y)$ from the pivot to the point where a
@@ -907,8 +913,12 @@
 
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            When the pole is upright, the $\dot\theta^2$ term represents the pole mass pulling upward on the cart as it moves around the pivot.
-            This reduces the upward reaction required from the track, as indicated by its negative sign in equation (22).
+            When the pole is upright, $\theta=0$, so $\sin\theta=0$ and $\cos\theta=1$. Equation (22) then reduces to
+            $N_c=m_{\mathrm{tot}}g-mr\dot\theta^2$. The load on the track is reduced by $mr\dot\theta^2$ from its value at rest.
+        </p>
+        <p>
+            At $r\dot\theta^2=g$, the track reaction equals the cart's own weight $m_cg$, so the pole exerts zero vertical force
+            on the cart. The pole pushes down on the cart at lower angular speeds and pulls up at higher angular speeds.
         </p>
     </blockquote>
     <br/>
@@ -1862,7 +1872,7 @@
     <br/>
 
     <p>
-        For a single-pole simulation, continue to <a href="#integration">numerical integration</a> in section 6.
+        For a single-pole simulation, continue to the <a href="#integrationProcedure">integration procedure</a> in section 6.3.
     </p>
 
     <h3 id="recommendedMultiplePoles">5.3 Multiple Pole Equations</h3>
@@ -1926,6 +1936,10 @@
         </table>       
     </blockquote>
     <br/>
+
+    <p>
+        For a multiple-pole simulation, continue to the <a href="#integrationProcedure">integration procedure</a> in section 6.3.
+    </p>
 
     <h2 id="integration">6. Numerical Integration</h2>
     <p>
@@ -2012,13 +2026,13 @@
     <br/>
 
     <p>
-        Figure 5 shows the pole-angle trajectories produced by Euler's method at timestep sizes of 0.001, 0.005, and 0.01 seconds. The
-        trajectories diverge substantially within the 15-second simulation. For the two larger timesteps, the maximum pole angle increases
-        on successive swings, indicating that the numerical method is adding energy to the simulated system.
+        In figure 5, the Euler runs diverge in the size and timing of their swings. At timesteps of 0.005 and 0.01 seconds, the swings
+        grow over the course of the simulation.
     </p>
     <p>
-        This behaviour is inconsistent with the damped, unforced model, for which mechanical energy should decrease over time. It demonstrates
-        that Euler's method at these timestep sizes introduces enough numerical error to distort the longer-term dynamics significantly.
+        Calculating the total kinetic and gravitational potential energy from the simulated states gives gains of about 0.13 J and
+        0.44 J over 15 seconds at those two timesteps, respectively. These gains come from numerical error. Friction removes energy
+        from the system, and there is no applied force to supply it.
     </p>
 
     <p>
@@ -2038,67 +2052,57 @@
     <br/>
     <figure>
         <br/>
-        <img src="euler-vs-RK4.png" alt="Line plot of pole angle over 15 seconds comparing Euler and fourth-order Runge-Kutta integration at the same 0.001-second timestep; the trajectories remain close but gradually shift apart."/>
+        <img src="euler-vs-RK4.png" alt="Pole angle over 15 seconds for Euler and RK4 at a timestep of 0.001 seconds. The peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's."/>
         <br/>
         <figcaption><b>Figure 6.</b><br/>Euler's method vs. fourth-order Runge-Kutta (RK4); timestep size 0.001 seconds.</figcaption>
     </figure>
     <br/>    
 
     <p>
-        Figure 6 shows that the Euler trajectory deviates by a modest but visible amount from the RK4 trajectory, even though both use a
-        timestep of 0.001 seconds. Because the RK4 trajectories at timestep sizes 0.001, 0.005, and 0.01 seconds agree closely, we use the
-        RK4 trajectory as the visual reference for this figure. It is not assumed to be an exact solution, and this graphical comparison
-        does not establish a trajectory-wide error bound. The finer reference used for the final-angle test in table 5 is defined separately
-        below. In both plotted trajectories, the maximum pole angle decreases on each successive swing, as expected for this damped system
-        with no external force supplying energy.
+        In figure 6, the peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's.
     </p>
     <p>
-        We now ask a narrower quantitative question: for each method, how large can the timestep be while the absolute pole-angle error
-        at exactly 15 seconds remains below 0.01 radians relative to a fine-step RK4 reference? We compare Euler's method, Heun's
-        second-order Runge-Kutta method (RK2), and RK4:
+        We use the RK4 trajectory from figure 6 as a fixed reference and ask how large a timestep each method can use while keeping
+        its pole angle within 0.01 radians of that reference at every step of the 15-second run. We compare Euler's method, Heun's
+        second-order Runge-Kutta method (RK2), and RK4 itself at coarser timesteps.
     </p>
     <br/>
 
     <blockquote style="padding:20px">
-        <span><b>Table 5: Approximate timestep threshold per method for an absolute pole-angle error at 15 seconds of less than 0.01 radians (approx. 0.57°)</b></span>
+        <span><b>Table 5. Timesteps found by the search that kept the pole-angle error below 0.01 radians (approx. 0.57°) at the end of every step</b></span>
         <br/>
         <br/>
         <table class="tg" align="center">
-            <tr><th>Method</th><th>Timestep (seconds)</th><th>Steps over 15 seconds</th><th>Signed pole-angle error at 15 seconds (rad)</th> </tr>
-            <tr><td>RK4</td><td>0.0892857</td><td>168</td><td>+0.00969373</td></tr>
-            <tr><td>RK2 (Heun)</td><td>0.0352113</td><td>426</td><td>-0.00978981</td></tr>
-            <tr><td>Euler</td><td>0.0000124648</td><td>1,203,384</td><td>-0.0099999965</td></tr>
+            <tr><th>Method</th><th>Timestep (seconds)</th><th>Steps over 15 seconds</th><th>Maximum absolute pole-angle error (rad)</th></tr>
+            <tr><td>RK4</td><td>0.0892857</td><td>168</td><td>0.00969373</td></tr>
+            <tr><td>RK2 (Heun)</td><td>0.0142450</td><td>1,053</td><td>0.00999880</td></tr>
+            <tr><td>Euler</td><td>0.0000124648</td><td>1,203,384</td><td>0.0099999965</td></tr>
         </table>      
     </blockquote>
 
     <p>
-        The reference pole angle was calculated using RK4 with a timestep of 0.000005 seconds (3,000,000 steps), giving
-        $\theta(15)\approx 2.8896449084417$ radians. Halving the reference timestep from 0.00001 seconds changed this value by about
-        $8\times10^{-13}$ radians. Because this change is far below the 0.01-radian tolerance, it supports treating the reference as
-        numerically converged for this final pole-angle metric; it does not establish a trajectory-wide error bound. Candidate timesteps
-        were restricted to $15/N$ seconds for integer step counts $N$, so that every run ended exactly at 15 seconds. For each method,
-        the step count was increased until the strict acceptance
-        criterion $|e|&lt;0.01$ radians was met, then a binary search identified the endpoint-error threshold: the smallest accepted $N$ within
-        the search bracket. Signed error is defined as the candidate final angle minus the reference final angle. The immediately coarser
-        counts failed for all three methods: 167 steps for RK4, 425 for RK2, and 1,203,383 for Euler.
+        To check the reference, we repeated the RK4 simulation with a timestep of 5 microseconds. The two pole-angle trajectories
+        differed by at most about $7.3\times10^{-11}$ radians at the times shared by both runs, well below the 0.01-radian tolerance.
+    </p>
+    <p>
+        At the end of each candidate step, we compare the pole angles at the same time, without wrapping them modulo $2\pi$. If the
+        time falls between two saved reference points, we estimate the reference angle by linear interpolation. A candidate passes
+        if the largest measured absolute difference is strictly less than 0.01 radians.
+    </p>
+    <p>
+        Each candidate uses $N$ steps of $15/N$ seconds so that the simulation ends at exactly 15 seconds. For each method, we doubled
+        $N$, starting at 2, until a trial passed. We then used binary search between the last failing trial and the first passing trial
+        until the counts were adjacent. The table reports the passing count. The immediately coarser counts of 167 for RK4, 1,052 for
+        RK2, and 1,203,383 for Euler all failed.
     </p>
 
-    <br/> 
     <p>
-        For this final-angle experiment, RK2's accepted timestep is about 2,825 times Euler's, and RK4's is 7,163 times Euler's; both
-        ratios exceed three orders of magnitude. RK2 and RK4 therefore meet this particular tolerance with far fewer timesteps. The limits
-        in table 5 apply only to the model parameters, 15-second duration, final-angle error measure, and tolerance used here; they do not
-        establish full-trajectory accuracy or a universal timestep recommendation.
-    </p>
-    <p>
-        For another use case, choose convergence metrics that match the intended result. If only a final angle matters, an endpoint test like
-        table 5 may be sufficient. If the full state trajectory matters, compare quantities such as $x$, $\dot x$, $\theta$, and $\dot\theta$
-        over the sampled time interval—for example by bounding the maximum absolute error in each quantity. Reduce the timestep until further
-        reductions change every required metric by less than its chosen tolerance.
+        In table 5, the RK2 timestep is about 1,143 times as long as Euler's, and the RK4 timestep is 7,163 times as long.
+        Both methods meet the pole-angle tolerance with far fewer steps in this experiment.
     </p>
     <br/>
 
-    <h3>6.3 General Procedure for Numerical Integration</h3>
+    <h3 id="integrationProcedure">6.3 General Procedure for Numerical Integration</h3>
     <p>
         The general simulation procedure is to begin with the current model state, evaluate the equations of motion as required by the
         chosen integration method, calculate the state at the next timestep, and repeat until the desired simulation duration has been
@@ -2108,13 +2112,13 @@
 
     <h4>Euler Update</h4>
     <p>
-        Let $n$ denote the current timestep and $n+1$ the next timestep. The index $i$ identifies a pole. For a single pole,
-        omit $i$. For Euler's method with timestep duration $\tau$, all quantities on the right-hand side of the update equations
-        are evaluated from the same saved state at timestep $n$:
+        The current timestep has index $n$, starts at time $t_n$, and has duration $\tau$. The index $i$ identifies a pole.
+        For a single pole, omit $i$. In Euler's method, calculate all state updates from the same saved state:
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
-        <li>Evaluate $\ddot x_n$ from that saved state.</li><br/>
+        <li>Obtain the applied force $f_n$. Use the prescribed force at time $t_n$, or let a feedback controller compute the force
+            from the saved state. Then calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
         <li>Evaluate each $\ddot\theta_{i,n}$, substituting the calculated value of $\ddot x_n$ and otherwise using the same saved state.</li><br/>
         <li>Calculate the next cart state: $x_{n+1}=x_n+\tau\dot x_n$ and $\dot x_{n+1}=\dot x_n+\tau\ddot x_n$.</li><br/>
         <li>For each pole, calculate the next state: $\theta_{i,n+1}=\theta_{i,n}+\tau\dot\theta_{i,n}$ and
@@ -2122,9 +2126,14 @@
         <li>Replace the current state with all of the newly calculated timestep-$n+1$ values simultaneously, then begin the next timestep.</li><br/>
     </ol>
     <p>
-        RK2 and RK4 use the same outer timestep loop, but evaluate the derivatives at intermediate trial states before calculating the next
-        state. Implementing Euler's method provides a useful first step towards understanding these higher-order Runge-Kutta methods. A detailed
-        description of the methods is outside the scope of this paper; implementations can be found in the accompanying source code repository [6].
+        RK2 and RK4 use the same outer timestep loop as Euler's method, with derivative evaluations at several stages within each
+        step. Each stage has a time and a trial state. At each stage, evaluate a prescribed force $f(t)$ at the stage time. If the
+        force depends on the state, use the trial state. Use that force and trial state to calculate the cart acceleration first,
+        then the pole accelerations.
+    </p>
+    <p>
+        If a controller sets the force at the start of a timestep and holds it for the whole step, use the same force at every
+        stage. The Runge-Kutta implementations in the accompanying source code repository [6] take one force value per timestep.
     </p>
     <br/>
 
@@ -2538,18 +2547,18 @@
         <span><b>Barto source values and notation mapping</b></span>
         <table class="notationTable">
             <tr><th>Barto source symbol and value</th><th>This paper</th><th>Meaning or mapping</th></tr>
-            <tr><td>$l=0.5\,\mathrm{m}$</td><td>$r$</td><td>Distance from the pivot to the pole's centre of mass.</td></tr>
+            <tr><td>$l=0.5\,\mathrm{m}$</td><td>$r$</td><td>Half the pole length in [1]. In the equations, it is the distance from the pivot to the pole's centre of mass.</td></tr>
             <tr><td>$F_t=\mathord{\pm}10.0\,\mathrm{N}$</td><td>$f$</td><td>Applied horizontal force at the instant being evaluated.</td></tr>
             <tr><td>$x_t,\dot x_t,\ddot x_t$</td><td>$x,\dot x,\ddot x$</td><td>Cart state at that instant.</td></tr>
             <tr><td>$\theta_t,\dot\theta_t,\ddot\theta_t$</td><td>$\theta,\dot\theta,\ddot\theta$</td><td>Pole state at that instant.</td></tr>
             <tr><td>$m=0.1\,\mathrm{kg}$</td><td>$m$</td><td>Pole mass.</td></tr>
             <tr><td>$m_c=1.0\,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
             <tr><td>$m_c+m$</td><td>$m_{\mathrm{tot}}$</td><td>Combined mass of the cart and pole.</td></tr>
-            <tr><td>$-\mu_c\sgn(\dot x_t)$, $\mu_c=0.0005\,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.
+            <tr><td>$-\mu_c\sgn(\dot x_t)$, $\mu_c=0.0005$</td><td>$F_f$</td><td>Signed cart-track friction force. The equations give $\mu_c$ units of N.
                 The sign function $\sgn$ gives $+1$, $0$, or $-1$ for positive, zero, or negative velocity, respectively.</td></tr>
-            <tr><td>$\mu_p=0.000002\,\mathrm{N\,m\,s/rad}$</td><td>$b_p$</td><td>Linear pivot damping coefficient.</td></tr>
+            <tr><td>$\mu_p=0.000002$</td><td>$b_p$</td><td>Linear pivot damping coefficient. The equations give $\mu_p$ units of N m s/rad.</td></tr>
             <tr><td>$\mu_p\dot\theta_t$</td><td>$M_f=b_p\dot\theta$</td><td>Pivot damping moment.</td></tr>
-            <tr><td>$g=-9.8\,\mathrm{m/s^2}$</td><td>$g&gt;0$</td><td>Barto assigns $g$ the value $-9.8\,\mathrm{m/s^2}$, whereas this paper defines $g$ as a positive magnitude. The comparison below uses this paper's convention.</td></tr>
+            <tr><td>$g=-9.8\,\mathrm{m/s^2}$</td><td>$g&gt;0$</td><td>Value printed in [1]. The comparison uses the positive magnitude, as explained below.</td></tr>
         </table>
     </blockquote>
     <br/>
@@ -2626,23 +2635,21 @@
     <br/>
     <b>Gravity Sign Discrepancy</b>
     <p>
-        The negative value assigned to $g$ in [1] is inconsistent with (Barto pole) and the stated angle convention. In figure 1 of [1],
-        $\theta$ is measured clockwise from the upright vertical, as it is in this paper. For a small positive angle, gravity should therefore
-        make a positive contribution to $\ddot\theta$, causing the pole to fall farther from the upright position. The source pole equation has a
-        $g\sin\theta$ term that produces this behaviour when $g$ is a positive gravitational-acceleration magnitude, not when
-        $g=-9.8\,\mathrm{m/s^2}$ as listed in [1].
+        Figure 1 in [1] shows $\theta$ measured clockwise from upright, as in this paper. For a small positive tilt, gravity should
+        accelerate the pole farther from upright. The term $g\sin\theta$ in (Barto pole) gives that result with $g=+9.8\,\mathrm{m/s^2}$.
+        The printed negative value would make gravity restore the pole towards upright.
     </p>
     <p>
-        With the listed negative value, gravity would act to restore the pole towards upright for small $\theta$.
-        The paper leaves open which sign the simulations used.
+        Barto, Sutton, and Anderson explain in their 2021 retrospective [7, p. 44, note 4] that the 1983 appendix printed the wrong
+        sign for gravity. Their simulations used the correct sign.
     </p>
     <br/>
 
     <b>Agreement on Rotational Inertia</b>
     <p>
-        The $\frac{4}{3}$ term in (Barto pole) agrees with the uniform-pole equations discussed in section 4 and Appendix C. Barto's $l$
-        maps to the centre-of-mass distance $r$; because the source pole is uniform, this is also its half length. The factor represents the
-        total pivot inertia $mr^2 + J = \frac{4}{3}mr^2$ and is not a discrepancy.
+        With $l$ mapped to the centre-of-mass distance $r$, the $\frac{4}{3}$ factor in (Barto pole) implies a total pivot inertia of
+        $\frac{4}{3}mr^2$. This matches the uniform rod in section 4 and Appendix C, where $J=\frac{1}{3}mr^2$ and the total pivot
+        inertia is $mr^2+J$.
     </p>
     <br/>
 
@@ -2677,7 +2684,7 @@
         </i>
     </blockquote>
     <p>
-        Section 6.2 and table 5 compare Euler and Runge-Kutta methods for the 15-second final-angle test in this paper.
+        Section 6.2 and table 5 compare the pole-angle trajectories from Euler and Runge-Kutta methods over this paper's 15-second run.
     </p>
     <br/>
     <br/>    
@@ -2708,15 +2715,15 @@
         <table class="notationTable">
             <tr><th>Wieland source symbol and value</th><th>This paper</th><th>Meaning or mapping</th></tr>
             <tr><td>$x\in[-2.4,2.4] \,\mathrm{m}$</td><td>$x$</td><td>Cart position.</td></tr>
-            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical.</td></tr>
+            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical. Figure 1 of [5] shows the upright reference.</td></tr>
             <tr><td>$F\in[-10,10] \,\mathrm{N}$</td><td>$f$</td><td>Applied horizontal force.</td></tr>
-            <tr><td>$l=0.5 \,\mathrm{m}$</td><td>$r$</td><td>Distance from the pivot to the pole's centre of mass.</td></tr>
+            <tr><td>$l=0.5 \,\mathrm{m}$</td><td>$r$</td><td>Half the pole length in [5]. In the equations, it is the distance from the pivot to the pole's centre of mass.</td></tr>
             <tr><td>$M=1.0 \,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
             <tr><td>$m=0.1 \,\mathrm{kg}$</td><td>$m$</td><td>Pole mass.</td></tr>
             <tr><td>$M+m$</td><td>$m_{\mathrm{tot}}$</td><td>Combined mass of the cart and pole.</td></tr>
-            <tr><td>$-\mu_c\sgn(\dot x)$, $\mu_c=0.0005 \,\mathrm{N}$</td><td>$F_f$</td><td>Signed cart-track friction force.
+            <tr><td>$-\mu_c\sgn(\dot x)$, $\mu_c=0.0005$</td><td>$F_f$</td><td>Signed cart-track friction force. The equations give $\mu_c$ units of N.
                 The sign function $\sgn$ gives $+1$, $0$, or $-1$ for positive, zero, or negative velocity, respectively.</td></tr>
-            <tr><td>$\mu_p\dot\theta$, $\mu_p=0.000002 \,\mathrm{N\,m\,s/rad}$</td><td>$M_f$</td><td>Signed pivot damping moment.</td></tr>
+            <tr><td>$\mu_p\dot\theta$, $\mu_p=0.000002$</td><td>$M_f$</td><td>Signed pivot damping moment. The equations give $\mu_p$ units of N m s/rad.</td></tr>
             <tr><td>$g=-9.8 \,\mathrm{m/s^2}$</td><td>$g_W=-g$</td><td>Wieland uses a signed gravitational acceleration; this paper uses the positive magnitude $g$.</td></tr>
             <tr><td>$\tilde F,\tilde m$</td><td>&mdash;</td><td>Effective pole force and mass, eliminated by substitution into (Wieland 9).</td></tr>
         </table>       
@@ -2727,6 +2734,11 @@
         (E2) below are this appendix's derivations in local notation. Wieland's $\mu_c$ and $\mu_p$ remain source symbols above; they denote
         a constant friction-force magnitude and a rotational damping coefficient, respectively, rather than this paper's local dimensionless
         Coulomb coefficients. Their physical terms are represented below by the local signed quantities $F_f$ and $M_f$.
+    </p>
+    <p>
+        With the pole upright and its angular velocity zero, (Wieland 10) reduces to $\ddot\theta=-3\ddot x/(4l)$. A rightward
+        cart acceleration makes the pole start to tip left. With $x$ positive to the right, this negative $\ddot\theta$ corresponds
+        to anticlockwise angular acceleration, giving the same clockwise-positive angle convention as in this paper.
     </p>
     <p>
         Apply the table mappings first to Wieland's effective pole force. In particular, $l\mapsto r$,
@@ -2800,10 +2812,14 @@
 
     <b>Moment of Inertia</b>
     <p>
-        The $\frac{3}{4}$ factor in equation (E1) and the $\frac{4}{3}$ factor in equation (E2) are two algebraically related forms of the
-        same uniform-pole inertia contribution, consistent with the equations discussed in section 4 and Appendix C. Wieland's source $l$
-        maps to the centre-of-mass distance $r$; for his uniform pole, this is also the half length. The total moment of inertia about the pivot is
-        $mr^2 + J = \frac{4}{3}mr^2$.
+        In section 4.1 of [5], Wieland assumes that the pole's mass is evenly distributed. To approximate motion near upright, he
+        assumes small angles and velocities and sets friction to zero. He uses $\sin\theta\approx\theta$ and $\cos\theta\approx1$
+        and drops the $\dot\theta^2$ term in the cart equation.
+    </p>
+    <p>
+        Equation (Wieland 10) retains the full angle dependence and includes pivot damping. Both versions use the same pole inertia.
+        In (E2), the denominator $\frac{4}{3}r$ is the pivot inertia divided by $mr$. This gives a pivot inertia of
+        $\frac{4}{3}mr^2$, the uniform-rod value $mr^2+J$ from section 4.
     </p>
 
     <br/>
@@ -2832,7 +2848,7 @@
     </blockquote>
     <p>
         The single-pole experiments used the same method and timestep as Barto et al. [1].
-        Section 6.2 and table 5 compare methods for this paper's own 15-second final-angle test.
+        Section 6.2 and table 5 compare pole-angle trajectories from different methods over this paper's 15-second run.
     </p>
     <br/>
     <br/>
@@ -2872,6 +2888,12 @@
                 <br/>&nbsp;&nbsp;&nbsp;
                 <a href="https://books.google.co.uk/books?hl=en&lr=&id=_Z6jBQAAQBAJ&oi=fnd&pg=PA91#v=onepage&q&f=false">[google books]</a>
                 <a href="https://ieeexplore.ieee.org/abstract/document/155416">[ieee]</a>
+            </td></tr>
+
+            <tr><td>[7] Barto, Andrew G.; Sutton, Richard S.; Anderson, Charles W. (2021) Looking Back on the Actor–Critic Architecture.
+                IEEE Transactions on Systems, Man, and Cybernetics: Systems, Vol. 51, No. 1, pp. 40–50.
+                <br/>&nbsp;&nbsp;&nbsp;
+                <a href="https://doi.org/10.1109/TSMC.2020.3041775">[doi]</a>
             </td></tr>
         </table>
         <br/>
