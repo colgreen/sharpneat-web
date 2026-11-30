@@ -102,12 +102,14 @@
         <li><b>Single pole.</b> Read the <a href="#physicalModel">physical model and mechanics</a> (section 2) and the
             <a href="#derivation">single-pole derivation</a> (sections 3.1–3.6). Continue with <a href="#frictionEquations">the friction
             terms</a> (3.7.3), the <a href="#uniformPole">uniform-pole specialization</a> (4.1–4.2), the
-            <a href="#recommended">recommended equations</a> (5.1–5.2), and <a href="#integration">numerical integration</a> (6).</li>
+            <a href="#recommended">recommended equations</a> (5.1–5.2), and the
+            <a href="#integrationProcedure">integration procedure</a> (6.3).</li>
         <li><b>Multiple poles.</b> Start with the same model, single-pole derivation, and friction terms. Then follow the
             <a href="#multiplePoles">multiple-pole extension</a> (3.8), the <a href="#poleInertia">uniform-pole inertia
             derivation</a> (4.1), and the <a href="#uniformMultiplePoles">multiple-pole specialization</a> (4.3). Read the
             <a href="#assumptions">recommended model assumptions</a> (5.1) before using the
-            <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> (5.3).</li>
+            <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> (5.3). Then follow the
+            <a href="#integrationProcedure">integration procedure</a> (6.3).</li>
         <li><b>Optional detail.</b> For the friction comparisons, start with the <a href="#physicalModel">physical model</a>
             and the <a href="#derivation">derivation through section 3.3</a>. Then see <a href="#cartFrictionModels">section 3.7.1</a>
             for cart-track friction or <a href="#pivotFrictionModels">section 3.7.2</a> for pivot friction.
@@ -1866,7 +1868,7 @@
     <br/>
 
     <p>
-        For a single-pole simulation, continue to <a href="#integration">numerical integration</a> in section 6.
+        For a single-pole simulation, continue to the <a href="#integrationProcedure">integration procedure</a> in section 6.3.
     </p>
 
     <h3 id="recommendedMultiplePoles">5.3 Multiple Pole Equations</h3>
@@ -1930,6 +1932,10 @@
         </table>       
     </blockquote>
     <br/>
+
+    <p>
+        For a multiple-pole simulation, continue to the <a href="#integrationProcedure">integration procedure</a> in section 6.3.
+    </p>
 
     <h2 id="integration">6. Numerical Integration</h2>
     <p>
@@ -2092,7 +2098,7 @@
     </p>
     <br/>
 
-    <h3>6.3 General Procedure for Numerical Integration</h3>
+    <h3 id="integrationProcedure">6.3 General Procedure for Numerical Integration</h3>
     <p>
         The general simulation procedure is to begin with the current model state, evaluate the equations of motion as required by the
         chosen integration method, calculate the state at the next timestep, and repeat until the desired simulation duration has been
@@ -2102,13 +2108,13 @@
 
     <h4>Euler Update</h4>
     <p>
-        Let $n$ denote the current timestep and $n+1$ the next timestep. The index $i$ identifies a pole. For a single pole,
-        omit $i$. For Euler's method with timestep duration $\tau$, all quantities on the right-hand side of the update equations
-        are evaluated from the same saved state at timestep $n$:
+        The current timestep has index $n$, starts at time $t_n$, and has duration $\tau$. The index $i$ identifies a pole.
+        For a single pole, omit $i$. In Euler's method, calculate all state updates from the same saved state:
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
-        <li>Evaluate $\ddot x_n$ from that saved state.</li><br/>
+        <li>Obtain the applied force $f_n$. Use the prescribed force at time $t_n$, or let a feedback controller compute the force
+            from the saved state. Then calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
         <li>Evaluate each $\ddot\theta_{i,n}$, substituting the calculated value of $\ddot x_n$ and otherwise using the same saved state.</li><br/>
         <li>Calculate the next cart state: $x_{n+1}=x_n+\tau\dot x_n$ and $\dot x_{n+1}=\dot x_n+\tau\ddot x_n$.</li><br/>
         <li>For each pole, calculate the next state: $\theta_{i,n+1}=\theta_{i,n}+\tau\dot\theta_{i,n}$ and
@@ -2116,9 +2122,14 @@
         <li>Replace the current state with all of the newly calculated timestep-$n+1$ values simultaneously, then begin the next timestep.</li><br/>
     </ol>
     <p>
-        RK2 and RK4 use the same outer timestep loop, but evaluate the derivatives at intermediate trial states before calculating the next
-        state. Implementing Euler's method provides a useful first step towards understanding these higher-order Runge-Kutta methods. A detailed
-        description of the methods is outside the scope of this paper; implementations can be found in the accompanying source code repository [6].
+        RK2 and RK4 use the same outer timestep loop as Euler's method, with derivative evaluations at several stages within each
+        step. Each stage has a time and a trial state. At each stage, evaluate a prescribed force $f(t)$ at the stage time. If the
+        force depends on the state, use the trial state. Use that force and trial state to calculate the cart acceleration first,
+        then the pole accelerations.
+    </p>
+    <p>
+        If a controller sets the force at the start of a timestep and holds it for the whole step, use the same force at every
+        stage. The Runge-Kutta implementations in the accompanying source code repository [6] take one force value per timestep.
     </p>
     <br/>
 
