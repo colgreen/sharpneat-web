@@ -82,6 +82,8 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 **Proposed change and verification.** Describe the load reduction and reserve “pulls upward” for $r\dot\theta^2>g$. Substitute zero speed and speeds on either side of the threshold into (22) and (29), within the model’s contact regime. The vertical and hinge force balances were independently checked during the review.
 
+**Complete.** The note substitutes $\theta=0$ in (22) and compares the upright track reaction $N_c=m_{\mathrm{tot}}g-mr\dot\theta^2$ with the cart's own weight $m_cg$ to explain the vertical force from the pole. At $r\dot\theta^2/g=0$, $0.5$, $1$, and $1.5$ with the Table 4 parameters, (22) gives track reactions of 10.78, 10.29, 9.80, and 9.31 N. Equation (29) independently gives pole-on-cart vertical forces of −0.98, −0.49, 0, and +0.49 N. All four points retain track contact and satisfy $N_c+(\mathbf N_P)_y=m_cg$.
+
 ### Finding 7 (low) — Make the inferences in the historical mappings explicit
 
 **Where and why.** The [Barto](../../public/research/cart-pole/cart-pole-equations.html#appendixD) and [Wieland](../../public/research/cart-pole/cart-pole-equations.html#appendixE) mapping tables present friction units under “source symbol and value.” The originals print the coefficient values without units. Both sources give $l$ as half the pole length. The equations imply pivot inertia consistent with the slender uniform rod. Wieland’s table describes angle measured from vertical. The direction of the cart-coupling term in (10) implies the clockwise-positive mapping for the local axes.
@@ -116,4 +118,4 @@ Finding numbers refer to the original review. Verify findings 1 and 5 in the sam
 
 ## Resume
 
-Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1–5 are complete. Resume with Finding 6 and clarify the reduction in track load at upright. Follow the order above, discussing and verifying each proposed change before moving on. Record the outcome for each finding here.
+Read [the summary](../summary.md), [the map](../map.md), and this plan. Check the current revision and worktree. Findings 1–6 are complete. Resume with Finding 7 and make the inferences in the historical mappings explicit. Record the outcome here.
