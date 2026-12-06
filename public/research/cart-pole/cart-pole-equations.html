@@ -2801,11 +2801,11 @@
     <br/>
 
     <blockquote style="background-color:eeeeee; padding:20px">
-        <span><b>Wieland source values and notation mapping</b></span>
+        <span><b>Wieland's single-pole values and notation mapping</b></span>
         <table class="notationTable">
             <tr><th>Wieland source symbol and value</th><th>This paper</th><th>Meaning or mapping</th></tr>
-            <tr><td>$x\in[-2.4,2.4] \,\mathrm{m}$</td><td>$x$</td><td>Cart position.</td></tr>
-            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical. Figure 1 of [5] shows the upright reference.</td></tr>
+            <tr><td>$x\in[-2.4,2.4] \,\mathrm{m}$</td><td>$x$</td><td>Cart position. The range gives the track limits in the control experiments.</td></tr>
+            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical. The range gives the angle limits in the control experiments. Figure 1 of [5] shows the upright reference.</td></tr>
             <tr><td>$F\in[-10,10] \,\mathrm{N}$</td><td>$f$</td><td>Applied horizontal force.</td></tr>
             <tr><td>$l=0.5 \,\mathrm{m}$</td><td>$r$</td><td>Half the pole length in [5]. In the equations, it is the distance from the pivot to the pole's centre of mass.</td></tr>
             <tr><td>$M=1.0 \,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
@@ -2896,6 +2896,38 @@
 
     <p>
         With the same substitution $g_W=-g$, equation (E2) is the uniform-pole angular-acceleration equation (44).
+    </p>
+    <br/>
+    <b id="wielandMultiplePoles">Multiple Poles</b>
+    <p>
+        Apply the table mappings to Wieland's equations (11) and (12) for separate poles [5, p. 100], using $l_i\mapsto r_i$
+        and $g_W=-g$. The source terms $-\mu_c\sgn(\dot x)$ and $\mu_{p,i}\dot\theta_i$ become $F_f$ and $M_{f,i}$.
+        With the superscript $\mathrm{W}$ identifying Wieland's mapped quantities, the effective force and mass are:
+    </p>
+    \begin{align*}
+        \tilde F_i^{\mathrm{W}} &= m_i r_i\dot\theta_i^2\sin\theta_i
+            -\frac{3}{4}m_i g\sin\theta_i\cos\theta_i + \frac{3M_{f,i}\cos\theta_i}{4r_i}, \\[2ex]
+        \tilde m_i^{\mathrm{W}} &= m_i\left(1-\frac{3}{4}\cos^2\theta_i\right).
+    \end{align*}
+    <p>
+        With these definitions, Wieland's equations become:
+    </p>
+    \begin{align*}
+        \ddot x &= \frac{f+F_f+\sum_i\tilde F_i^{\mathrm{W}}}{m_c+\sum_i\tilde m_i^{\mathrm{W}}}, \\[2ex]
+        \ddot\theta_i &= \frac{g\sin\theta_i-\ddot x\cos\theta_i-\cfrac{M_{f,i}}{m_i r_i}}{\frac{4}{3}r_i}.
+    \end{align*}
+    <p>
+        Expanding the sums in the cart equation gives (46), and the angular equation is (47). For $N=1$, these reduce
+        to (E1) and (E2) with $g_W=-g$.
+    </p>
+    <p>
+        In section 3.8, $\tilde{F_i}$ is the horizontal inertial force of pole $i$. Substituting (47) into (36) gives:
+    </p>
+    $$ \tilde{F_i} = \tilde F_i^{\mathrm{W}}-\tilde m_i^{\mathrm{W}}\ddot x. $$
+    <p>
+        In the cart balance, moving the term in $\ddot x$ to the left adds $\tilde m_i^{\mathrm{W}}$ to the coefficient
+        of $\ddot x$ and leaves $\tilde F_i^{\mathrm{W}}$ in the numerator. For an upright pole with zero angular velocity,
+        $\tilde F_i^{\mathrm{W}}=0$ and $\tilde m_i^{\mathrm{W}}=m_i/4$, giving $\tilde{F_i}=-m_i\ddot x/4$.
     </p>
     <br/>
     <br/>

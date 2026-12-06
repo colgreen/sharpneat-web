@@ -9,11 +9,9 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–6 are complete. Finding 7 is open. Agree on each focused article edit and verify it before moving on.
+- All seven findings are complete.
 
-## Findings in suggested work order
-
-Finish with the indexed Wieland comparison in Appendix E.
+## Findings in work order
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -83,6 +81,8 @@ Finish with the indexed Wieland comparison in Appendix E.
 
 **Verification.** Compare the indexed numerator, denominator, and angular equation term by term with (46)–(47), then recover the existing single-pole comparison at $N=1$. For an upright pole with zero angular velocity in an accelerating cart, Wieland’s effective force is zero, his effective mass is $m_i/4$, and the local inertial force is $-m_i\ddot x/4$.
 
+**Completed.** Appendix E maps Wieland's indexed equations and relates the mapped effective force and mass to (36). The notation table identifies the experimental track and angle limits. Checked the formulas and ranges against the scans of pp. 100–101, matched the numerator, denominator, and angular equation to (46)–(47), and verified the single-pole reduction and upright case. An independent solve of the coupled force and moment balances over 1,000 states with one to five poles reproduced the mapped accelerations within $3\times10^{-14}$ in SI units. [Appendix E comparison](../../public/research/cart-pole/cart-pole-equations.html#wielandMultiplePoles)
+
 ## Completed checks and remaining uncertainty
 
 - Reconstructed the combined horizontal balance and the pole’s moment balance about G from the real hinge forces. Checked dimensions, damping signs, denominator bounds, the one-pole reduction, point-mass and uniform-rod inertia, upright and downward rest, and the horizontal-pole case. Checks across 1,000 states with one to four poles gave force, moment, and power residuals below `3.1e-14` in SI units.
@@ -94,4 +94,4 @@ Finish with the indexed Wieland comparison in Appendix E.
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 7 on Wieland’s effective force. [Project summary](../summary.md) · [Memory map](../map.md)
+For later revisions, read the project summary and memory map, confirm the current Git revision and working-copy changes, and use the checks above to verify the relevant article sections. [Project summary](../summary.md) · [Memory map](../map.md)
