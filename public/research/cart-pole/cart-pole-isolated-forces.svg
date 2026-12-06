@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="540" height="320"
      role="img" aria-labelledby="title description">
   <title id="title">Forces and inertial moment on the isolated pole</title>
-  <desc id="description">The cart-on-pole force acts at pivot P. Weight and a dashed inertial-force arrow act at the centre of mass G,
+  <desc id="description">The cart-on-pole force acts at pivot P. Weight and a dashed inertial-force arrow act at the pole's midpoint G,
     a distance r along the pole from P. A solid curved arrow with a plus sign indicates that anticlockwise moments are positive. The separate dashed curved
     arrow shows the body inertial moment pointing clockwise for anticlockwise angular acceleration.</desc>
   <style>
@@ -32,22 +32,22 @@
   </defs>
 
   <path d="M227,252 355,69" class="rod"/>
-  <path d="M227,252 184,222 M311,132 268,102" class="dimension"/>
-  <path d="M190,226 274,106 M186,232 194,220 M270,112 278,100" class="dimension"/>
-  <text x="218" y="166" class="symbol">r</text>
+  <path d="M227,252 184,222 M291,160.5 248,130.5" class="dimension"/>
+  <path d="M190,226 254,134.5 M186,232 194,220 M250,140.5 258,128.5" class="dimension"/>
+  <text x="208" y="181" class="symbol">r</text>
 
   <path d="M227,252 299,220" class="force"/>
-  <path d="M311,132 V202" class="force"/>
-  <path d="M311,132 249,74" class="inertial"/>
+  <path d="M291,160.5 V214.5" class="force"/>
+  <path d="M291,160.5 229,102.5" class="inertial"/>
   <path d="M457,124 A34,34 0 1 1 423,90" class="inertial"/>
   <circle cx="227" cy="252" r="4" class="point"/>
-  <circle cx="311" cy="132" r="4" class="point"/>
+  <circle cx="291" cy="160.5" r="4" class="point"/>
 
   <text x="216" y="275" class="symbol">P</text>
-  <text x="321" y="138" class="symbol">G</text>
+  <text x="301" y="166.5" class="symbol">G</text>
   <text x="303" y="231" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
-  <text x="318" y="201" class="symbol">mg</text>
-  <text x="216" y="69" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
+  <text x="298" y="202" class="symbol">mg</text>
+  <text x="196" y="97.5" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
   <text x="423" y="130" class="symbol inertial-label" text-anchor="middle">M<tspan class="sub" font-style="normal">body</tspan></text>
   <text x="423" y="182" class="note inertial-label" text-anchor="middle">Body inertial</text>
   <text x="423" y="201" class="note inertial-label" text-anchor="middle">moment</text>

@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–4 are complete. Findings 5–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
+- Findings 1–5 are complete. Findings 6 and 7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
 
 ## Findings in work order
 
@@ -58,7 +58,9 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 **Proposed correction.** Specify a slender uniform rod hinged at one end at the start of §4 and in the recommended assumptions. Qualify the matching statements in §2, Figure 1's caption, and the notation tables. Keep $r=PG$ for the general model.
 
-**Verification.** A 1 m uniform rod hinged 0.25 m from one end has $r=0.25$ m and $J=mL^2/12$. Check that the text directs this case to the general equations, and that moving the hinge to the end recovers $r=L/2$ and $J=mr^2/3$.
+**Resolution (2026-12-06).** Sections 4 and 5 specify a slender uniform rod hinged at one end. Section 4 links to the general single- and multiple-pole equations for a hinge partway along a rod. Section 2, the notation and experiment tables, and the concluding inertia comparisons qualify the half-length relation and the resulting inertia factors. Figures 1–4 illustrate uniform rods with $G$ or $G_i$ at each pole's midpoint.
+
+**Verification.** A 1 m uniform rod hinged 0.25 m from one end has $r=0.25$ m and $J=mL^2/12$. The inertia about the hinge from direct integration agrees with $J+mr^2$. Moving the hinge to the end gives $r=0.5$ m and makes $J=mr^2/3$. At those end-hinge values, the specialized accelerations matched the general equations in one- and two-pole checks. Checked the five midpoint coordinates and force anchors and inspected rendered copies of all four SVGs.
 
 ### Finding 6. Make the Euler checkpoint usable from the advertised route
 
@@ -84,4 +86,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Findings 1–4 are complete. Discuss Finding 5 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
+Findings 1–5 are complete. Discuss Finding 6 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)

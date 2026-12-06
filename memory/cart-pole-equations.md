@@ -56,14 +56,14 @@ Last updated: 2026-11-30
 - Corrected the interpretation of `J`: it is the pole body's moment of inertia about centre of mass `G`, not total inertia about pivot `P`.
 - Kept the two pivot-inertia contributions explicit: centre-of-mass motion contributes `mr^2`, body rotation contributes `J`, and total pivot inertia is `mr^2+J`.
 - For an ideal point mass, `J=0`.
-- For a uniform pole, `r=L/2` and `J=(1/3)mr^2`, giving total pivot inertia `(4/3)mr^2`.
+- A slender uniform rod has `J=mL^2/12`. With a hinge at one end, `r=L/2` and `J=(1/3)mr^2`, giving total pivot inertia `(4/3)mr^2`.
 - Replaced the former `7/3` and `3/7` factors with the correct uniform-pole `4/3` and `3/4` factors.
 - Removed the model-specific `alpha` inertia shorthand and retained `mr^2+J` or `m_i r_i^2+J_i` in general equations.
 - Reframed section 4 as a specialization of the general rigid-body equations for a uniform pole, rather than a separate hybrid model.
 
 ### Symbols and Equation Presentation
 
-- Defined `r`/`r_i` as pivot-to-centre-of-mass distance wherever the centre of mass lies. Only a uniform pole imposes `r=L/2`.
+- Defined `r`/`r_i` as pivot-to-centre-of-mass distance. The recommended specialization uses `r=L/2` for a slender uniform rod hinged at one end.
 - Removed local `l`, `hat l`, and indexed variants. Source `l` remains only in source-faithful Appendix C-E displays and maps to local `r`.
 - Retained `L` for full physical pole length and `J` for body inertia about `G`.
 - Use uppercase geometric-point subscripts such as `x_G`, `y_G`, `F^i_G`, `N_P`, and `M_G`. The relative offsets use `x_{G/P}` and `y_{G/P}`, with `G/P` read as G relative to P. [December top-down review, Finding 2](plans/cart-pole-top-down-review-2026-12-06.md#finding-2-explain-the-coordinates-relative-to-p-before-equations-1-and-2)
@@ -110,6 +110,7 @@ Last updated: 2026-11-30
 - Added accessible SVG title/description metadata and clarified that `PG` locates the centre of mass rather than necessarily showing the full physical pole length.
 - Used a restrained colour treatment: muted slate blue for the cart, blue for the applied force `f`, and muted red for weight `mg`; the pole, coordinate frames, dimensions, labels, and ground remain neutral.
 - Force arrows have separate colour-matched SVG marker definitions, so shared geometric arrowheads remain black.
+- On 2026-12-06, Figures 1–4 adopted the geometry of slender uniform rods hinged at one end. Each centre-of-mass marker is halfway from its pivot to its tip. The pole weight and inertial-force arrows in the force diagrams start at the marked midpoint, and the centre-of-mass dimensions end there. The captions identify the illustrated geometry while the text defines `r=PG` for the general model.
 
 ### Appendices and Prose
 
@@ -128,7 +129,7 @@ Last updated: 2026-11-30
 - Keep local `g` as a positive gravitational-acceleration magnitude; signs in the equations encode direction.
 - Preserve literal source notation in source-labelled Appendix C-E displays and map it explicitly before using local equations.
 - Keep source dimensional `mu` parameters distinct from local dimensionless Coulomb coefficients.
-- Keep `r` general. The uniform-pole specialization uses `r=L/2`.
+- Keep `r` general. The recommended specialization assumes a slender uniform rod hinged at one end. For an interior hinge, supply the actual `r` and body inertia to the general equations.
 - Keep vector/scalar typography and uppercase point subscripts consistent.
 - Keep multiple-pole pivot damping indexed as `b_{p,i}`.
 - Keep the nonsingular cart-acceleration-first route as the main instructional path. Derive the opposite elimination only where a source comparison requires it, currently Appendix D.

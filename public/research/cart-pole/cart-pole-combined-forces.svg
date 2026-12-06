@@ -2,7 +2,8 @@
      role="img" aria-labelledby="title description">
   <title id="title">Forces on the combined cart and pole</title>
   <desc id="description">The system boundary encloses the cart and pole. Solid arrows show their weights, the applied force and the
-    track reaction. Dashed arrows show the cart and pole inertial forces. An inset shows the two equal and opposite reactions at P.</desc>
+    track reaction. Dashed arrows show the cart and pole inertial forces. The pole's weight and inertial force act at its midpoint G.
+    An inset shows the two equal and opposite reactions at P.</desc>
   <style>
     .body { fill:#d8e2e9; stroke:#263746; stroke-width:2 }
     .rod { fill:none; stroke:#263746; stroke-width:6; stroke-linecap:round }
@@ -41,22 +42,22 @@
   <path d="M362,235 H466" class="force"/>
   <path d="M319,337 V289" class="force"/>
   <path d="M227,236 V322" class="force"/>
-  <path d="M352,110 V181" class="force"/>
+  <path d="M339,128.5 V182.5" class="force"/>
   <path d="M227,236 H151" class="inertial"/>
-  <path d="M352,110 290,52" class="inertial"/>
+  <path d="M339,128.5 277,70.5" class="inertial"/>
 
   <circle cx="227" cy="236" r="3.5" class="point"/>
   <circle cx="285" cy="206" r="4" class="point"/>
-  <circle cx="352" cy="110" r="4" class="point"/>
+  <circle cx="339" cy="128.5" r="4" class="point"/>
   <text x="235" y="229" class="symbol">C</text>
   <text x="302" y="202" class="symbol">P</text>
-  <text x="364" y="115" class="symbol">G</text>
+  <text x="351" y="133.5" class="symbol">G</text>
   <text x="477" y="241" class="symbol">f</text>
   <text x="330" y="343" class="symbol">N<tspan class="sub">c</tspan></text>
   <text x="236" y="331" class="symbol">m<tspan class="sub">c</tspan><tspan>g</tspan></text>
-  <text x="360" y="184" class="symbol">mg</text>
+  <text x="347" y="185.5" class="symbol">mg</text>
   <text x="147" y="228" class="symbol inertial-label" style="font-size:18px">−m<tspan class="sub">c</tspan><tspan>ẍ</tspan></text>
-  <text x="250" y="47" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
+  <text x="249" y="65.5" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
 
   <rect x="16" y="29" width="222" height="122" rx="4" fill="#f4f7f9" stroke="#687580"/>
   <text x="28" y="52" class="note">Internal reactions at P</text>

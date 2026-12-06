@@ -9,7 +9,7 @@
    role="img"
    aria-labelledby="multiple-pole-title multiple-pole-description">
   <title id="multiple-pole-title">Two separate poles attached to one cart</title>
-  <desc id="multiple-pole-description">A topology schematic of two unjointed poles of unequal illustrated lengths attached directly to the same cart at separate pivots P1 and P2. Each pole extends beyond its centre of mass G1 or G2 and has its own angle. Dimension lines mark the centre-of-mass distances r1 and r2 from the pivots. The poles are not connected to one another, and both pivots move horizontally with the cart.</desc>
+  <desc id="multiple-pole-description">Two uniform rods of unequal lengths are hinged at one end to the same cart at separate pivots P1 and P2. Each rod has its own angle and its centre of mass G1 or G2 at its midpoint. Dimension lines mark the distances r1 and r2 from the pivots to the centres of mass. Both pivots move horizontally with the cart.</desc>
   <style type="text/css">
     .cart-body { fill:#7893a8;stroke:#263746;stroke-width:2 }
     .wheel { fill:#667783;stroke:#263746;stroke-width:3 }
@@ -21,7 +21,7 @@
     .dimension { fill:none;stroke:#000000;stroke-width:1.25;marker-start:url(#dimensionArrow);marker-end:url(#dimensionArrow) }
     .dimension-guide { fill:none;stroke:#5f5f5f;stroke-width:1.25;stroke-dasharray:6 4 }
     .symbol { font-style:italic;font-size:28px;font-family:serif;fill:#000000 }
-    .angle-symbol { font-size:24px }
+    .angle-symbol { font-size:20px }
     .point-label { font-size:24px;font-family:serif;fill:#000000 }
   </style>
   <defs>
@@ -57,10 +57,10 @@
   <rect x="60" y="390" width="600" height="60" style="fill:url(#groundHatch)" />
   <path d="M 60,390 H 660" style="fill:none;stroke:#000000;stroke-width:4" />
 
-  <path d="M 300,275 269.543417,284.818174 M 246.307,108.441 215.850417,118.259174" class="dimension-guide" />
-  <path d="M 269.543417,284.818174 215.850417,118.259174" class="dimension" />
-  <path d="M 420,275 448.501123,289.549433 M 478.88,159.659 507.381123,174.208433" class="dimension-guide" />
-  <path d="M 448.501123,289.549433 507.381123,174.208433" class="dimension" />
+  <path d="M 300,275 269.543417,284.818174 M 261.6475,156.029 231.190917,165.847174" class="dimension-guide" />
+  <path d="M 269.543417,284.818174 231.190917,165.847174" class="dimension" />
+  <path d="M 420,275 448.501123,289.549433 M 462.057,192.614 490.558123,207.163433" class="dimension-guide" />
+  <path d="M 448.501123,289.549433 490.558123,207.163433" class="dimension" />
 
   <rect x="213.249" y="300" width="293.502" height="60" rx="3" class="cart-body" />
   <path d="M 272.562,300 V 275 A 27.438,15.853 0 0 1 327.438,275 V 300 Z" class="cart-body" />
@@ -77,21 +77,21 @@
   <path d="M 300,275 223.295,37.058" class="pole" />
   <path d="M 420,275 504.114,110.228" class="pole" />
 
-  <path d="M 300,165 A 110,110 0 0 0 266.25,170.306" class="angle" />
-  <path d="M 420,165 A 110,110 0 0 1 470.014,177.027" class="angle" />
+  <path d="M 300,197 A 78,78 0 0 0 276.068050,200.762127" class="angle" />
+  <path d="M 420,197 A 78,78 0 0 1 455.464293,205.528539" class="angle" />
 
   <circle cx="300" cy="275" r="5" class="point" />
   <circle cx="420" cy="275" r="5" class="point" />
-  <circle cx="246.307" cy="108.441" r="7" class="point" />
-  <circle cx="478.88" cy="159.659" r="7" class="point" />
+  <circle cx="261.6475" cy="156.029" r="7" class="point" />
+  <circle cx="462.057" cy="192.614" r="7" class="point" />
 
   <text x="313.96402" y="258.74551" class="point-label">P₁</text>
   <text x="376.89459" y="259.90231" class="point-label">P₂</text>
-  <text x="248.78258" y="98.12738" class="point-label">G₁</text>
-  <text x="445.07797" y="150.26054" class="point-label">G₂</text>
-  <text x="288.0372" y="193.66852" class="symbol angle-symbol" text-anchor="middle">θ₁</text>
-  <text x="436.08817" y="213.06992" class="symbol angle-symbol" text-anchor="middle">θ₂</text>
-  <text x="190" y="136.77119" class="symbol">r₁</text>
-  <text x="509" y="191.6293" class="symbol">r₂</text>
+  <text x="264.12308" y="145.71538" class="point-label">G₁</text>
+  <text x="428.25497" y="183.21554" class="point-label">G₂</text>
+  <text x="289.5" y="218.5" class="symbol angle-symbol" text-anchor="middle">θ₁</text>
+  <text x="434.5" y="221" class="symbol angle-symbol" text-anchor="middle">θ₂</text>
+  <text x="225" y="230" class="symbol">r₁</text>
+  <text x="480" y="252" class="symbol">r₂</text>
   <text x="352" y="340" class="point-label">C</text>
 </svg>
