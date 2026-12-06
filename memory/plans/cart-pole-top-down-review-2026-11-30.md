@@ -9,11 +9,11 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- All seven findings are open. Agree on each focused article edit and verify it before moving on.
+- Finding 1 is complete. Findings 2–7 are open. Agree on each focused article edit and verify it before moving on.
 
 ## Findings in suggested work order
 
-Start with the local wording changes in findings 1–3. Then address the shared track-contact guidance and add the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
+Continue with the local wording changes in findings 2–3. Then address the shared track-contact guidance and add the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -22,6 +22,8 @@ Start with the local wording changes in findings 1–3. Then address the shared 
 **Proposed correction.** Add one sentence beside (32) in §5.1. Positive $\dot\theta$ is clockwise, so the opposing moment is anticlockwise and therefore positive.
 
 **Verification.** Follow either reading route to §5.1 and check that the sentence explains the sign without a detour. With positive damping and $\dot\theta<0$, $M_f$ is clockwise and opposes anticlockwise motion. The damping power is $M_f(-\dot\theta)=-b_p\dot\theta^2$.
+
+**Completed on 2026-12-06.** Added the explanation directly after (32) in §5.1 and traced both implementation routes to it. Checked that the damping moment opposes rotation in either direction for $b_p>0$ and that the damping power is nonpositive for $b_p\geq0$. [Article §5.1](../../public/research/cart-pole/cart-pole-equations.html#assumptions)
 
 ### Finding 2. Make Table 5 clear when read on its own
 
@@ -82,4 +84,4 @@ Start with the local wording changes in findings 1–3. Then address the shared 
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Start the article discussion with finding 1 at equation (32) in §5.1. [Project summary](../summary.md) · [Memory map](../map.md) · [Article §5.1](../../public/research/cart-pole/cart-pole-equations.html#assumptions)
+Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 2 on Table 5. [Project summary](../summary.md) · [Memory map](../map.md)
