@@ -2164,6 +2164,25 @@
             $\dot\theta_{i,n+1}=\dot\theta_{i,n}+\tau\ddot\theta_{i,n}$.</li><br/>
         <li>Replace the current state with all of the newly calculated timestep-$n+1$ values simultaneously, then begin the next timestep.</li><br/>
     </ol>
+    <h5 id="eulerExample">Worked Euler Step</h5>
+    <p>
+        Use the physical parameters from table 4. Start with the cart and upright pole at rest,
+        $(x_0,\dot x_0,\theta_0,\dot\theta_0)=(0,0,0,0)$. Apply a rightward force $f_0=1\,\mathrm{N}$ for one step of
+        duration $\tau=0.01\,\mathrm{s}$. With $\sin\theta_0=0$, $\cos\theta_0=1$, and both velocities zero, evaluating
+        (48) and then (49) gives:
+    </p>
+    \begin{align*}
+        \ddot x_0 &= \frac{f_0}{m_c+m/4} \approx +0.975610\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta_0 &= -\frac{3\ddot x_0}{4r} \approx -1.463415\,\mathrm{rad/s^2}.
+    \end{align*}
+    <p>
+        The saved velocities are both zero, so $x_1=0$ and $\theta_1=0$. The new velocities are:
+    </p>
+    \begin{align*}
+        \dot x_1 &= \tau\ddot x_0 \approx +0.00975610\,\mathrm{m/s}, \\[1ex]
+        \dot\theta_1 &= \tau\ddot\theta_0 \approx -0.01463415\,\mathrm{rad/s}.
+    \end{align*}
+
     <h4>Runge-Kutta Updates</h4>
     <p>
         Write the cart and pole positions and velocities together as a state vector

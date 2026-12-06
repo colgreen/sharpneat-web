@@ -9,11 +9,11 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–4 are complete. Findings 5–7 are open. Agree on each focused article edit and verify it before moving on.
+- Findings 1–5 are complete. Findings 6–7 are open. Agree on each focused article edit and verify it before moving on.
 
 ## Findings in suggested work order
 
-Continue with the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
+Continue with the optional wheel-bearing explanation, then finish with the historical comparison.
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -63,6 +63,8 @@ Continue with the Euler example. Finish with the optional wheel-bearing explanat
 
 **Verification.** The upright, stationary state gives $\ddot x=f/(m_c+m/4)\approx+0.975610$ m/s² and $\ddot\theta=-3\ddot x/(4r)\approx-1.463415$ rad/s² using (48)–(49). Forward Euler uses the old velocities, so $x$ and $\theta$ remain zero while $\dot x\approx+0.00975610$ m/s and $\dot\theta\approx-0.01463415$ rad/s.
 
+**Completed.** Added the example after the Euler update in §6.3. Direct evaluation of (48)–(49) reproduced the displayed values. Using the updated velocities for the position and angle would give nonzero values, so the example checks the saved-state update. [Worked Euler step](../../public/research/cart-pole/cart-pole-equations.html#eulerExample)
+
 ### Finding 6. Qualify the optional wheel-bearing interpretation
 
 **Location and consequence.** Equation (26-R) gives the equivalent horizontal resistance from bearing damping. The rim-force explanation in §3.7.1 can be read as giving the total horizontal contact force on an accelerating wheel.
@@ -90,4 +92,4 @@ Continue with the Euler example. Finish with the optional wheel-bearing explanat
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 5 on the worked Euler step. [Project summary](../summary.md) · [Memory map](../map.md)
+Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 6 on the wheel-bearing interpretation. [Project summary](../summary.md) · [Memory map](../map.md)
