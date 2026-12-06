@@ -145,6 +145,11 @@
         the pole starts near upright, and a variable horizontal force $f$ is applied to the cart to keep it balanced.
     </p>
     <p>
+        The model assumes enough clearance for the pole to swing throughout the motion. It omits impacts with the cart,
+        the track, and mechanical stops. For example, a side-mounted hinge can place the pole's swing plane beyond the side
+        of both the cart and the track, with room below the pivot for the pole to pass through the downward vertical.
+    </p>
+    <p>
         Upright balance is unstable: a small tilt makes gravity tip the pole farther from upright. For a downward-hanging pole, gravity
         instead acts to restore it towards the downward vertical.
     </p>
@@ -155,17 +160,16 @@
         resistance force and a pivot friction moment.
     </p>
     <p>
-        Figure 1 is drawn as a centre-of-mass schematic. For an ideal point-mass pendulum, all of the pendulum's mass is located at G,
-        which may be imagined as a bob attached to a massless rigid rod. For a physical pole, G is instead the pole's centre of mass.
-        The illustrated pole continues beyond G to a schematic endpoint. A uniform pole has G at its midpoint, so its
-        full length is twice the distance PG.
+        Figure 1 shows a uniform rod hinged at one end, with its centre of mass G at the midpoint. In the general model,
+        $r=PG$ is the distance from the pivot to the centre of mass. For an ideal point-mass pendulum, the mass is
+        concentrated at G, as in a bob attached to a massless rigid rod.
     </p>
 
     <figure style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-model.svg" alt="Centre-of-mass schematic of a cart on a horizontal track with a pendulum or pole pivoted to the cart, showing points O, C, P, and G; coordinates x and theta; distance r from pivot P to centre of mass G; and the fixed XY and rotating RT coordinate frames. G is partway along the illustrated pole, which continues to a schematic endpoint." />
+        <img src="cart-pole-model.svg" alt="Cart on a horizontal track with a uniform rod hinged at one end at P. Its centre of mass G is halfway along the rod. The diagram marks the cart position x, the pole angle theta, the distance r from P to G, and the fixed XY and rotating RT frames." />
         <br/>
-        <figcaption><b>Figure 1.</b><br/>Centre-of-mass schematic of the cart-pole balancing model. Point G lies partway along the illustrated pole, and PG shows the centre-of-mass distance $r$. The endpoint beyond G is schematic. For a uniform pole, $r$ is half the full physical length.</figcaption>
+        <figcaption><b>Figure 1.</b><br/>Cart-pole model illustrated with a uniform rod hinged at one end. The centre of mass G is at the midpoint, so the marked distance $r=PG$ is half the rod's full length.</figcaption>
     </figure>
     <br/>
     <blockquote style="background-color:eeeeee; padding:20px">
@@ -176,7 +180,7 @@
             <tr><td>$P$ &nbsp;</td><td>Pivot point of the inverted pendulum.</td></tr>
             <tr><td>$G$ &nbsp;</td><td>The pendulum or pole's centre of mass, located at distance $r$ from point P.</td></tr>
             <tr><td>$L$ &nbsp;</td><td>Full physical length of the pole.</td></tr>
-            <tr><td>$r$ &nbsp;</td><td>Distance from pivot point P to the pendulum or pole's centre of mass. For a uniform pole $r=L/2$.</td></tr>
+            <tr><td>$r$ &nbsp;</td><td>Distance from pivot point P to the pendulum or pole's centre of mass. For a uniform pole hinged at one end, $r=L/2$.</td></tr>
             <tr><td>$R,T$ &nbsp;</td><td>The radial-tangential (<i>RT</i>) coordinate frame. The radial <i>R</i> axis is parallel to the pendulum
                 (vector PG), and the tangential <i>T</i> axis is perpendicular to it. This frame rotates and moves horizontally relative
                 to the fixed (or 'world') Cartesian coordinate frame.</td></tr>
@@ -275,14 +279,15 @@
 
     <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-combined-forces.svg" alt="The dashed system boundary encloses the cart and pole. Solid arrows show the applied force, upward track reaction and both downward weights. Dashed arrows show the cart and pole inertial forces. An inset at P shows equal and opposite internal reactions that cancel." />
+        <img src="cart-pole-combined-forces.svg" alt="The dashed system boundary encloses the cart and pole. Solid arrows show the applied force, upward track reaction and both downward weights. Dashed arrows show the cart and pole inertial forces. The pole's weight and inertial force act at its midpoint G. An inset at P shows equal and opposite internal reactions that cancel." />
         <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ shows the track reaction.
-            The inset at P shows the two hinge forces that cancel in the combined balance.</figcaption>
+            The pole's weight and inertial force act at its midpoint G. The inset at P shows the two hinge forces that
+            cancel in the combined balance.</figcaption>
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment pointing clockwise." />
-        <figcaption><b>Figure 3.</b><br/>Pole on its own, with moments taken about its centre of mass G. The weight $mg$
+        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at the midpoint G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment pointing clockwise." />
+        <figcaption><b>Figure 3.</b><br/>Pole on its own, with moments taken about its centre of mass G at the midpoint. The weight $mg$
             and the inertial force $\mathbf F^i_G$ both act through G, so their moments about G are zero. The cart's force
             $-\mathbf N_P$ acts along a line that passes below G and gives an anticlockwise moment. The curved arrow marked
             $+$ shows that this moment is positive. The resulting angular acceleration is anticlockwise, so $\ddot\theta&lt;0$
@@ -298,14 +303,18 @@
     <h3>3.1 Acceleration of Point G Relative to Point P</h3>
 
     <p>
-        The position of the pole's centre of mass G relative to P is determined by the constant distance $r$ and the angle $\theta$,
-        measured from the vertical as shown in figure 1. Thus its horizontal component uses $\sin\theta$, and its vertical component
-        uses $\cos\theta$:
+        Let $(x_G,y_G)$ and $(x_P,y_P)$ be the coordinates of G and P in the fixed XY frame. To measure G relative to P,
+        use the moving pivot as the origin and keep the same horizontal and vertical directions. We write the resulting offsets
+        as $x_{G/P}=x_G-x_P$ and $y_{G/P}=y_G-y_P$, where $G/P$ means G relative to P.
+    </p>
+    <p>
+        These offsets follow from the constant distance $r$ and the angle $\theta$, measured from the vertical as shown in figure 1.
+        The horizontal component uses $\sin\theta$, and the vertical component uses $\cos\theta$.
     </p>
     <br/>
     \begin{align}
-        x_{G|P} &= r\sin\theta \tag{1} \\[3ex]
-        y_{G|P} &= r\cos\theta \tag{2}
+        x_{G/P} &= r\sin\theta \tag{1} \\[3ex]
+        y_{G/P} &= r\cos\theta \tag{2}
     \end{align}
     <br/>
 
@@ -316,13 +325,13 @@
     <p>Velocity (x-axis):</p>
     \begin{align}
 
-        \frac{d(x_{G|P})}{dt} &= \frac{d(r\sin\theta)}{dt} \\[3ex]
+        \frac{d(x_{G/P})}{dt} &= \frac{d(r\sin\theta)}{dt} \\[3ex]
 
                &= \frac{d(r\sin\theta)}{d\theta} \cdot \frac{d\theta}{dt} \tag*{Chain rule} \\[3ex]
 
-        \dot x_{G|P} &= r (\cos\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
+        \dot x_{G/P} &= r (\cos\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
 
-        \dot x_{G|P} &= r\dot\theta \cos\theta \tag{3}
+        \dot x_{G/P} &= r\dot\theta \cos\theta \tag{3}
 
     \end{align}
     <br/>
@@ -330,13 +339,13 @@
     <p>Velocity (y-axis):</p>
     \begin{align}
 
-        \frac{d(y_{G|P})}{dt} &= \frac{d(r\cos\theta)}{dt} \\[3ex]
+        \frac{d(y_{G/P})}{dt} &= \frac{d(r\cos\theta)}{dt} \\[3ex]
 
                &= \frac{d(r\cos\theta)}{d\theta} \cdot \frac{d\theta}{dt} \tag*{Chain rule} \\[3ex]
 
-        \dot y_{G|P} &= r (-\sin\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
+        \dot y_{G/P} &= r (-\sin\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
 
-        \dot y_{G|P} &= -r\dot\theta \sin\theta \tag{4}
+        \dot y_{G/P} &= -r\dot\theta \sin\theta \tag{4}
 
     \end{align}
     <br/>
@@ -349,7 +358,7 @@
 
     \begin{align}
 
-        \frac{d(\dot x_{G|P})}{dt} = \frac{d^2(x_{G|P})}{dt^2} &= \frac{d(r \dot\theta \cos\theta)}{dt} \\[3ex]
+        \frac{d(\dot x_{G/P})}{dt} = \frac{d^2(x_{G/P})}{dt^2} &= \frac{d(r \dot\theta \cos\theta)}{dt} \\[3ex]
 
             &= r \left[ \frac{d(\dot\theta \cos\theta)}{dt} \right] \\[3ex]
 
@@ -357,14 +366,14 @@
 
             &= r \left[ \frac{d\dot\theta}{dt} \cos\theta + \dot\theta \frac{d(\cos\theta)}{d\theta} \cdot \frac{d\theta}{dt} \right] \tag*{Chain rule} \\[3ex]
 
-        \ddot x_{G|P} &= r \left[ \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right] \tag{5}
+        \ddot x_{G/P} &= r \left[ \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right] \tag{5}
 
     \end{align}
     <br/>
     <p>Acceleration (y-axis):</p>
     \begin{align}
 
-        \frac{d(\dot y_{G|P})}{dt} = \frac{d^2(y_{G|P})}{dt^2} &= \frac{d(-r \dot\theta \sin\theta)}{dt} \\[3ex]
+        \frac{d(\dot y_{G/P})}{dt} = \frac{d^2(y_{G/P})}{dt^2} &= \frac{d(-r \dot\theta \sin\theta)}{dt} \\[3ex]
 
             &= -r \left[ \frac{d(\dot\theta \sin\theta)}{dt} \right] \\[3ex]
 
@@ -372,7 +381,7 @@
 
             &= -r \left[ \frac{d\dot\theta}{dt} \sin\theta + \dot\theta \frac{d(\sin\theta)}{d\theta} \cdot \frac{d\theta}{dt} \right] \tag*{Chain rule} \\[3ex]
 
-        \ddot y_{G|P} &= -r \left[ \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right] \tag{6}
+        \ddot y_{G/P} &= -r \left[ \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right] \tag{6}
 
     \end{align}
     <br/>
@@ -418,15 +427,16 @@
     <br/>
 
     <p>
-        Thus any fixed offset between the cart and P has no effect on their acceleration relationship. To obtain G's
-        acceleration relative to the track (its <i>absolute acceleration</i>), we add the acceleration of P to the
-        acceleration of G relative to P.
+        Thus any fixed offset between the cart and P has no effect on their acceleration relationship. The coordinate definitions
+        in section 3.1 give $x_G=x_P+x_{G/P}$ and $y_G=y_P+y_{G/P}$. Differentiating twice with respect to time gives G's
+        acceleration relative to the track (its <i>absolute acceleration</i>) as the sum of P's acceleration and G's
+        acceleration relative to P.
     </p>
 
     <p>Absolute acceleration (x-axis):</p>
     \begin{align}
 
-        \ddot x_G &= \ddot x_{G|P} + \ddot x_P \\[3ex]
+        \ddot x_G &= \ddot x_{G/P} + \ddot x_P \\[3ex]
 
         \ddot x_G &= r \left( \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right) + \ddot x \tag{7}
 
@@ -437,7 +447,7 @@
     
     \begin{align}
 
-        \ddot y_G &= \ddot y_{G|P} + \ddot y_P \\[3ex]
+        \ddot y_G &= \ddot y_{G/P} + \ddot y_P \\[3ex]
 
         \ddot y_G &= -r \left( \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right) \tag{8}
 
@@ -541,13 +551,14 @@
 
     <h3>3.5 Moments About Pivot P</h3>
     <p>
-        Here we take moments about P. The cart's force on the pole acts at P, so its moment about P is zero. The caption of
-        <a href="#poleForces">figure 3</a> takes moments about G. The force's line of action passes below G in the figure,
-        so the force has a moment about G.
-        Section 3.7.2 considers the separate moment due to pivot friction.
+        In equation (12), we considered the cart and pole together, so the two hinge forces cancelled. Here we consider
+        the pole alone. The cart's force on the pole acts through P, so its moment about P is zero. Taking moments about P
+        therefore gives us a second equation for $\ddot x$ and $\ddot\theta$ without having to calculate the hinge force.
+        <a href="#pivotFrictionModels">Section 3.7.2</a> considers the separate moment due to pivot friction.
     </p>
     <p>
-        Figure 3 shows the three contributions that remain in the moment balance about P.
+        The caption of <a href="#poleForces">figure 3</a> describes the moments about G. The same diagram shows the three
+        contributions to the moment balance about P.
     </p>
     <ul>
         <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
@@ -574,9 +585,13 @@
     </p>
     <p>
         Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
-        position vector. The extra moments therefore add up to $[\overrightarrow{PG}\times\sum\mathbf{F}]_z$.
-        The force sum includes the pole's inertial force and is zero in dynamic equilibrium, so the extra moments cancel.
+        position vector. In the dynamic-equilibrium force balance from <a href="#mechanics">section 2.1</a>, the net external
+        force and the inertial force sum to zero. The changes in the force moments therefore cancel.
+    </p>
+    $$ [\overrightarrow{PG}\times(\mathbf{F}_{\mathrm{net},\mathrm{pole}}+\mathbf{F}_G^i)]_z=0 $$
+    <p>
         The separate body inertial moment $M_{\mathrm{body}}$ has no associated net force, so its value is the same about either point.
+        The moment balance therefore holds about P even when P accelerates.
     </p>
     <p>
         The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
@@ -898,7 +913,8 @@
         <p>
             Equation (22) below gives the vertical force required to keep the cart at a fixed height. For a cart supported
             from below, $N_c=0$ means the track carries no load. A negative result calls for a downward force, so a cart
-            supported only from below would lift off.
+            supported only from below would lift off. The pole's swing clearance depends on the geometry of the apparatus
+            (see <a href="#physicalModel">section 2</a>).
         </p>
     </blockquote>    
     <br/>
@@ -1138,12 +1154,21 @@
 
     <h4 id="frictionEquations">3.7.3 Equations of Motion with Friction</h4>
     <p>
-        The horizontal-force balance (12) and moment balance (18) can be extended to include the horizontal cart-track resistance
+        The horizontal-force balance (12) and moment balance (17) can be extended to include the horizontal cart-track resistance
         force $F_f$ and the pivot friction moment $M_f$ on the pole. Both oppose the corresponding motion. These algebraic relations
         can be combined with the models in sections 3.7.1 and 3.7.2, but they form a direct
         evaluation sequence only when $F_f$ and $M_f$ can be calculated from the current state and parameters without already knowing
         $\ddot x$ or $\ddot\theta$. Section 5 uses the acceleration-independent linear damping models from equations (26) and (32).
-        With friction included, the two balances used in section 3.6 become:
+    </p>
+    <p>
+        When $\dot\theta&gt;0$, the pole rotates clockwise. Any nonzero pivot friction moment then acts anticlockwise, so it is
+        positive under the moment convention. Add the signed moment $M_f$ to the left-hand side of (17).
+    </p>
+    <br/>
+    $$ M_G + M_g + M_{\mathrm{body}} + M_f = 0 $$
+    <br/>
+    <p>
+        Expanding the moments as in (18) and moving $M_f$ to the right-hand side gives the minus sign in the second balance below.
     </p>
     <br/>
 
@@ -1217,7 +1242,7 @@
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
             <b>Single-pole route.</b> Continue to <a href="#uniformPole">section 4</a> to specialize these equations for a uniform
-            pole. Section 3.8 extends the derivation to several poles sharing one cart.
+            pole hinged at one end. Section 3.8 extends the derivation to several poles sharing one cart.
         </p>
     </blockquote>
     <br/>
@@ -1234,9 +1259,9 @@
 
     <figure>
         <br/>
-        <img src="cart-multiple-pole-model.svg" alt="Topology schematic of two separate poles of unequal illustrated lengths attached directly to the same cart by pivots P1 and P2. Each pole extends beyond its centre of mass G1 or G2; dimension lines mark the distances r1 and r2 from pivot to centre of mass. The poles have separate angles theta1 and theta2 and are not joined to each other." />
+        <img src="cart-multiple-pole-model.svg" alt="Two uniform rods of different lengths hinged at one end to the same cart at separate pivots P1 and P2. Each centre of mass G1 or G2 is at its rod's midpoint. Dimension lines mark the distances r1 and r2 from each pivot to its rod's centre of mass. The pole angles are theta1 and theta2." />
         <br/>
-        <figcaption><b>Figure 4.</b><br/>Two-pole instance of the general $N$-pole model. Both pivots move with the same cart, but the poles are not joined to one another. The poles are drawn with different illustrative lengths, and each centre of mass $G_i$ lies partway along its pole. The distance $r_i=P_iG_i$ need not be half the pole's full physical length.</figcaption>
+        <figcaption><b>Figure 4.</b><br/>Two uniform rods of different lengths, each hinged at one end to the same cart. Each centre of mass $G_i$ is at its rod's midpoint, so the marked distance $r_i=P_iG_i$ is half that rod's full length.</figcaption>
     </figure>
     <br/>
 
@@ -1562,13 +1587,14 @@
 
     <h2 id="uniformPole">4. Specializing the Equations for a Uniform Pole</h2>
     <p>
-        The equations in section 3 leave the pole's centre-of-mass position and body inertia general. We now specialize them by substituting
-        the geometry and inertia of a uniform pole; no separate set of equations is required.
+        The equations in section 3 leave the pole's centre-of-mass position and body inertia general. We now specialize them
+        for a slender uniform rod hinged at one end. The centre of mass G is at the midpoint, so $r=PG=L/2$, where $L$ is
+        the full length of the rod.
     </p>
     <p>
-        The general equations use $r$ for the distance from the pivot to the pole's centre of mass, wherever that point lies. For a uniform
-        pole the centre of mass lies halfway along the pole, and therefore $r=L/2$. For a pole with a non-uniform mass distribution, $r$ need
-        not equal half the full physical length.
+        For a slender uniform rod hinged partway along its length, substitute the actual distance $r=PG$ and the body inertia
+        $J=mL^2/12$ from <a href="#poleInertia">section 4.1</a> into the general equations in
+        <a href="#frictionEquations">section 3.7.3</a> for one pole or <a href="#multiplePoles">section 3.8</a> for multiple poles.
     </p>
     <br/>
 
@@ -1605,7 +1631,7 @@
     <br/>
 
     <p>
-        For a uniform pole, $L=2r$. Substituting this relation gives:
+        With the hinge at one end, $L=2r$. Substituting this relation expresses $J$ in terms of $r$.
     </p>
     <br/>
     $$ J = \frac{1}{12}m(2r)^2 = \frac{4}{12}mr^2 = \frac{1}{3}mr^2 $$
@@ -1637,7 +1663,7 @@
     <h3 id="uniformSinglePole">4.2 Single Pole Equations for a Uniform Pole</h3>
     <p>
         We now apply the above substitutions to the friction-extended equations from section 3.7.3, to give the recommended
-        cart-acceleration-first equations for a single uniform pole:
+        cart-acceleration-first equations for a single uniform pole hinged at one end.
     </p>
     <br/>
     <p>
@@ -1726,8 +1752,8 @@
 
     <h3 id="uniformMultiplePoles">4.3 Multiple Pole Equations for Uniform Poles</h3>
     <p>
-        For multiple uniform poles, apply the indexed inertia identity from <a href="#poleInertia">section 4.1</a> to every pole. The
-        three fractional occurrences in
+        For multiple slender uniform rods, each hinged at one end, apply the indexed inertia identity from
+        <a href="#poleInertia">section 4.1</a> to every pole. The three fractional occurrences in
         equation (42) reduce to two distinct simplifications (with $m_i>0$ and $r_i>0$):
     </p>
     <br/>
@@ -1776,7 +1802,7 @@
     <h2 id="recommended">5. Recommended Equations</h2>
     <p>
         The general equations in section 3 support different pole-inertia and friction models, and section 4 specializes the inertia terms
-        for a pole with uniformly distributed mass. To obtain one complete set of equations for simulation, this section states the model
+        for a slender uniform rod hinged at one end. To obtain one complete set of equations for simulation, this section states the model
         assumptions adopted here and substitutes them into the uniform-pole equations.
     </p>
     <br/>
@@ -1787,19 +1813,23 @@
         The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
         horizontal cart motion at a fixed height. For a cart supported from below, use the track-contact check in
         <a href="#trackContact">section 3.7.1 for one pole</a> or <a href="#multiplePoleTrackContact">section 3.8 for multiple poles</a>.
-        The following choices specify the pole inertia and friction.
+        The following choices specify how the model treats inertia and friction.
     </p>
 
     <b>Rotational Inertia</b>
 
     <p>
-        We adopt the slender uniform-pole model from section 4, in which the pole's mass is distributed uniformly along its length. This is consistent
-        with equations used elsewhere in the literature, with the body and total pivot inertia terms made explicit. An ideal point-mass
+        We model each pole as a slender uniform rod hinged at one end, as in section 4. This is consistent with equations used
+        elsewhere in the literature, with the body and total pivot inertia terms made explicit. An ideal point-mass
         pendulum is a different model choice and is obtained from the general equations by setting $J=0$.
     </p>
     <p>
         As such we will use equations (44) and (45) for the single pole task, and equations (46) and (47) for the multiple pole
         equations.
+    </p>
+    <p>
+        The cart mass $m_c$ includes the mass of any wheels. The recommended equations neglect the wheels' rotational inertia
+        about their axles.
     </p>
     <br/>
 
@@ -1882,7 +1912,7 @@
 
             <tr><td>$m_{\mathrm{tot}}$ &nbsp;</td><td>Total mass of the cart-pole system; here $m_{\mathrm{tot}}=m_c+m$.</td></tr>
 
-            <tr><td>$r$&nbsp;</td><td>Distance from the pivot to the pole's centre of mass (in metres). For a uniform pole, $r=L/2$.</td></tr>
+            <tr><td>$r$&nbsp;</td><td>Distance from the pivot to the pole's centre of mass (in metres). For a uniform pole hinged at one end, $r=L/2$.</td></tr>
 
             <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is the positive magnitude of the acceleration
                 caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth); its downward direction is encoded by the signs in the equations.</td></tr>
@@ -1957,7 +1987,7 @@
 
             <tr><td>$m_i$&nbsp;</td><td>Mass of pole $i$ (in kilograms).</td></tr>
 
-            <tr><td>$r_i$&nbsp;</td><td>Distance from the pivot to the centre of mass of pole $i$ (in metres). For a uniform pole, $r_i=L_i/2$.</td></tr>
+            <tr><td>$r_i$&nbsp;</td><td>Distance from the pivot to the centre of mass of pole $i$ (in metres). For a uniform pole hinged at one end, $r_i=L_i/2$.</td></tr>
 
             <tr><td>$\theta_i$ &nbsp;</td><td>Angle of pole $i$. The pole is at 0° when oriented vertically straight up,
                 +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
@@ -2028,13 +2058,13 @@
         physical parameters and nonzero initial state value are as follows:
     </p>
     <br/>
-    <blockquote style="background-color:eeeeee; padding:20px">
+    <blockquote id="experimentParameters" style="background-color:eeeeee; padding:20px">
         <span><b>Table 4: Physical parameters and nonzero initial state value for the numerical integration experiments</b></span>
         <br/>
         <table class="notationTable">
             <tr><td>Cart mass ($m_c$)&nbsp;</td><td>1 kg</td></tr>
             <tr><td>Pole mass ($m$)&nbsp;</td><td>0.1 kg</td></tr>
-            <tr><td>Full physical pole length ($L$)&nbsp;</td><td>1 m; the pole is uniform, hence $r=L/2=0.5$ m</td></tr>
+            <tr><td>Full physical pole length ($L$)&nbsp;</td><td>1 m. The pole is uniform and hinged at one end, so $r=L/2=0.5$ m.</td></tr>
             <tr><td>Gravitational acceleration magnitude ($g$)&nbsp;</td><td>9.8 m/s<sup>2</sup></td></tr>
             <tr><td>Initial pole angle ($\theta$)&nbsp;</td><td>$\pi/2$ radians (90°, pointing horizontally to the right)</td></tr>
             <tr><td>Cart-track damping coefficient ($b_c$)&nbsp;</td><td>0.1 N s/m (newton-seconds per metre)</td></tr>
@@ -2172,7 +2202,7 @@
     </ol>
     <h5 id="eulerExample">Worked Euler Step</h5>
     <p>
-        Use the physical parameters from table 4. Start with the cart and upright pole at rest,
+        Use the physical parameters from <a href="#experimentParameters">table 4</a>. Start with the cart and upright pole at rest,
         $(x_0,\dot x_0,\theta_0,\dot\theta_0)=(0,0,0,0)$. Apply a rightward force $f_0=1\,\mathrm{N}$ for one step of
         duration $\tau=0.01\,\mathrm{s}$. With $\sin\theta_0=0$, $\cos\theta_0=1$, and both velocities zero, evaluating
         (48) and then (49) gives:
@@ -2187,6 +2217,17 @@
     \begin{align*}
         \dot x_1 &= \tau\ddot x_0 \approx +0.00975610\,\mathrm{m/s}, \\[1ex]
         \dot\theta_1 &= \tau\ddot\theta_0 \approx -0.01463415\,\mathrm{rad/s}.
+    \end{align*}
+
+    <h5>Acceleration Check for a Moving Pole</h5>
+    <p>
+        Use the same physical parameters with $f=1\,\mathrm{N}$, $\dot x=0.2\,\mathrm{m/s}$, $\theta=\pi/6$,
+        and $\dot\theta=0.5\,\mathrm{rad/s}$. In this state, gravity and both damping terms contribute to the accelerations.
+        Calculate $\ddot x$ from (48) and substitute it into (49).
+    </p>
+    \begin{align*}
+        \ddot x &\approx +0.640609\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta &\approx +6.502825\,\mathrm{rad/s^2}.
     \end{align*}
 
     <h4>Runge-Kutta Updates</h4>
@@ -2251,8 +2292,9 @@
         accounts for rotation of an extended body about its centre of mass. The total moment of inertia about the pivot is therefore $mr^2+J$.
     </p>
     <p>
-        For a uniform pole, $r=L/2$ and $J=\frac{1}{3}mr^2$, giving the familiar total pivot-inertia factor $\frac{4}{3}mr^2$. We carried this
-        specialization through the recommended single- and multiple-pole equations, together with explicit linear cart and pivot damping models.
+        For a slender uniform rod hinged at one end, $r=L/2$ and $J=\frac{1}{3}mr^2$, giving the familiar total pivot inertia
+        $\frac{4}{3}mr^2$. We carried this specialization through the recommended single- and multiple-pole equations, together with
+        explicit linear cart and pivot damping models.
         The numerical experiments also demonstrate that integration method and timestep can materially affect a simulated trajectory, even when
         the underlying equations and model parameters are unchanged.
     </p>
@@ -2594,8 +2636,8 @@
     <br/>
 
     <p>
-        Equations (C3) and (C4) are the same as equations (19) and (20) specialized for a uniform pole, with Cannon's $l$
-        corresponding to this paper's $r$. Substituting $l=r$ into (C3) gives the angular-acceleration equation:
+        Equations (C3) and (C4) are the same as equations (19) and (20) specialized for a uniform pole hinged at one end, with
+        Cannon's $l$ corresponding to this paper's $r$. Substituting $l=r$ into (C3) gives the angular-acceleration equation.
     </p>
 
     $$ \ddot\theta = \frac{3}{4r}(g\sin\theta-\ddot x\cos\theta) $$
@@ -2664,8 +2706,8 @@
     </p>
     <p>
         The main derivation evaluates cart acceleration first. Barto's pole equation instead gives angular acceleration explicitly, so this
-        appendix performs the opposite elimination order once for direct comparison. Starting from the friction balances in section 3.7.3
-        and substituting the uniform-pole inertia $J=\frac{1}{3}mr^2$, the horizontal balance gives:
+        appendix performs the opposite elimination order once for direct comparison. In the friction balances from section 3.7.3,
+        substitute $J=\frac{1}{3}mr^2$ for a uniform rod hinged at one end and solve the horizontal balance for $\ddot x$.
     </p>
     <br/>
     \begin{align}
@@ -2736,8 +2778,8 @@
     <b>Agreement on Rotational Inertia</b>
     <p>
         With $l$ mapped to the centre-of-mass distance $r$, the $\frac{4}{3}$ factor in (Barto pole) implies a total pivot inertia of
-        $\frac{4}{3}mr^2$. This matches the uniform rod in section 4 and Appendix C, where $J=\frac{1}{3}mr^2$ and the total pivot
-        inertia is $mr^2+J$.
+        $\frac{4}{3}mr^2$. This matches the uniform rod hinged at one end in section 4 and Appendix C, where $J=\frac{1}{3}mr^2$
+        and the total pivot inertia is $mr^2+J$.
     </p>
     <br/>
 
@@ -2941,7 +2983,7 @@
     <p>
         Equation (Wieland 10) retains the full angle dependence and includes pivot damping. Both versions use the same pole inertia.
         In (E2), the denominator $\frac{4}{3}r$ is the pivot inertia divided by $mr$. This gives a pivot inertia of
-        $\frac{4}{3}mr^2$, the uniform-rod value $mr^2+J$ from section 4.
+        $\frac{4}{3}mr^2$, the value of $mr^2+J$ for a uniform rod hinged at one end in section 4.
     </p>
 
     <br/>
