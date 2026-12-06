@@ -2075,14 +2075,16 @@
         In figure 6, the peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's.
     </p>
     <p>
-        We use the RK4 trajectory from figure 6 as a fixed reference. For Euler's method, Heun's second-order Runge-Kutta
-        method (RK2), and RK4, we search for a timestep that meets the pole-angle tolerance. Table 5 reports the timestep
-        found for each method.
+        We use the RK4 trajectory from figure 6 as a fixed reference. For each method, we aim to cover 15 seconds in as few
+        steps as possible while keeping the absolute pole-angle difference from the reference below 0.01 rad at the end of
+        every step. Table 5 reports the passing step count and corresponding timestep for Euler's method, Heun's method
+        (RK2), and RK4.
     </p>
     <br/>
 
     <blockquote style="padding:20px">
-        <span><b>Table 5. Timesteps found by the search that kept the pole-angle error below 0.01 radians (approx. 0.57°) at the end of every step</b></span>
+        <span><b>Table 5. Timesteps found by the search. At the end of every step, the pole angle differed by less than 0.01 rad
+            (about 0.57°) from the RK4 reference run with a 1 ms timestep.</b></span>
         <br/>
         <br/>
         <table class="tg" align="center">

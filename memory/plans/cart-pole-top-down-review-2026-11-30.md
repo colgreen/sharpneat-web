@@ -9,11 +9,11 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Finding 1 is complete. Findings 2–7 are open. Agree on each focused article edit and verify it before moving on.
+- Findings 1 and 2 are complete. Findings 3–7 are open. Agree on each focused article edit and verify it before moving on.
 
 ## Findings in suggested work order
 
-Continue with the local wording changes in findings 2–3. Then address the shared track-contact guidance and add the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
+Continue with the wording change in finding 3. Then address the shared track-contact guidance and add the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -32,6 +32,8 @@ Continue with the local wording changes in findings 2–3. Then address the shar
 **Proposed correction.** Name the 1 ms RK4 reference and describe the error as the maximum absolute pole-angle difference from it. Keep the caption and column headings short. The prose in §6.2 already explains how the reference angle is interpolated at a candidate step end.
 
 **Verification.** Read the table on its own and identify the reference, measured quantity, comparison times, run duration, and pass criterion. Compare the displayed values against the baseline table.
+
+**Completed on 2026-12-06.** The caption names the RK4 reference and its 1 ms timestep. The caption and headings together give the maximum absolute pole-angle error, step-end sampling, 15-second duration, and strict 0.01 rad tolerance. The lead-in states the aim of using as few steps as possible over 15 seconds. All three data rows match the baseline.
 
 ### Finding 3. Clarify the inertial-force moment about P
 
@@ -84,4 +86,4 @@ Continue with the local wording changes in findings 2–3. Then address the shar
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 2 on Table 5. [Project summary](../summary.md) · [Memory map](../map.md)
+Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 3 on the inertial-force moment about P. [Project summary](../summary.md) · [Memory map](../map.md)
