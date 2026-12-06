@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1 and 2 are complete. Findings 3–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
+- Findings 1–3 are complete. Findings 4–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
 
 ## Findings in work order
 
@@ -38,7 +38,9 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 **Proposed correction.** State in §2 that the model assumes clearance throughout the simulated motion and omits impacts with the cart, track, and stops. A side-mounted pole gives the reader a physical example.
 
-**Verification.** Trace the pole through $\theta=\pi$. Check that the reader can explain how the pole clears the cart and why the vertical reaction in (22) addresses support while clearance depends on the geometry.
+**Resolution (2026-12-06).** Section 2 states the clearance assumption and gives a side-mounted hinge as an example. The track-contact callout beside (22) points back to that geometric condition.
+
+**Verification.** At $\theta=\pi$, the pole extends straight down from P. An outboard swing plane lets it pass beside the cart and track even when the pole appears to overlap them in the side view. A 0.1 ms RK4 run with the Table 4 inputs reaches the first downward crossing at about 0.479 s. At that instant (22) reduces to $N_c=(m_c+m)g+mr\dot\theta^2$, giving an upward support force of about 12.33 N in the model.
 
 ### Finding 4. Explain the pivot-friction sign at its first use on the main route
 
@@ -80,4 +82,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Findings 1 and 2 are complete. Discuss Finding 3 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
+Findings 1–3 are complete. Discuss Finding 4 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
