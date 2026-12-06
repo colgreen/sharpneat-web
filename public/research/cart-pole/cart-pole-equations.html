@@ -1149,12 +1149,21 @@
 
     <h4 id="frictionEquations">3.7.3 Equations of Motion with Friction</h4>
     <p>
-        The horizontal-force balance (12) and moment balance (18) can be extended to include the horizontal cart-track resistance
+        The horizontal-force balance (12) and moment balance (17) can be extended to include the horizontal cart-track resistance
         force $F_f$ and the pivot friction moment $M_f$ on the pole. Both oppose the corresponding motion. These algebraic relations
         can be combined with the models in sections 3.7.1 and 3.7.2, but they form a direct
         evaluation sequence only when $F_f$ and $M_f$ can be calculated from the current state and parameters without already knowing
         $\ddot x$ or $\ddot\theta$. Section 5 uses the acceleration-independent linear damping models from equations (26) and (32).
-        With friction included, the two balances used in section 3.6 become:
+    </p>
+    <p>
+        When $\dot\theta&gt;0$, the pole rotates clockwise. Any nonzero pivot friction moment then acts anticlockwise, so it is
+        positive under the moment convention. Add the signed moment $M_f$ to the left-hand side of (17).
+    </p>
+    <br/>
+    $$ M_G + M_g + M_{\mathrm{body}} + M_f = 0 $$
+    <br/>
+    <p>
+        Expanding the moments as in (18) and moving $M_f$ to the right-hand side gives the minus sign in the second balance below.
     </p>
     <br/>
 

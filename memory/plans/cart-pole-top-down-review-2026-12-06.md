@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–3 are complete. Findings 4–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
+- Findings 1–4 are complete. Findings 5–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
 
 ## Findings in work order
 
@@ -48,7 +48,9 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 **Proposed correction.** Show $M_f$ added to the left-hand side of (17) before rearranging the balance. Remind the reader that a clockwise rotation gives an anticlockwise resisting moment, which is positive in the paper's moment convention.
 
-**Verification.** Follow the route that skips §3.7.2. For $\dot\theta>0$ and $b_p>0$, check that the damping moment is positive and its contribution to the clockwise-positive angular acceleration in (34) is negative.
+**Resolution (2026-12-06).** Section 3.7.3 explains why a clockwise rotation gives a positive resisting moment. It shows $+M_f$ in the moment sum before moving the term to the right-hand side.
+
+**Verification.** The route from §1 goes directly to §3.7.3, where the sign explanation precedes (34). Substituting $M_f=b_p\dot\theta$ into (34) gives the direct damping contribution $-b_p\dot\theta/(mr^2+J)$. For $b_p>0$ this contribution is negative for clockwise rotation and positive for anticlockwise rotation.
 
 ### Finding 5. State the end-hinge assumption behind the uniform-pole equations
 
@@ -82,4 +84,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Findings 1–3 are complete. Discuss Finding 4 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
+Findings 1–4 are complete. Discuss Finding 5 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
