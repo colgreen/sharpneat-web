@@ -29,7 +29,7 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 ## How To Resume
 
-In the [five-finding review plan](plans/cart-pole-top-down-review-2026-12-06.md), Finding 1 is resolved. Figures 2–3 show the balanced force arrows, and §3.5 compares moments about G and P. Finding 2 is in discussion.
+In the [five-finding review plan](plans/cart-pole-top-down-review-2026-12-06.md), Findings 1 and 2 are resolved. Figures 2–3 show the balanced force arrows, and §3.5 compares moments about G and P. Both reading routes now explain the friction signs, damping choice and integration procedure at the sections where readers need them.
 
 1. Read `AGENTS.md`.
 2. Read this file and `memory/map.md`.

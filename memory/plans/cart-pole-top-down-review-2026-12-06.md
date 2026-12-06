@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 Target: [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) and Figures 1–4
 
-**Finding 1 is resolved.** Finding 2 is in discussion.
+**Findings 1 and 2 are resolved.** Finding 3 is next for discussion.
 
 ## Goal & Audience
 
@@ -33,7 +33,7 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 | # | Area | Status |
 | --- | --- | --- |
 | 1 | Mechanics onboarding, diagram-to-prose alignment, and force imbalance in Figures 2–3 | Resolved (2026-12-06) |
-| 2 | Reading-route bypass gaps when jumping to §3.7.3 and §6.3 | In discussion |
+| 2 | Reading-route bypass gaps when jumping to §3.7.3 and §6.3 | Resolved (2026-12-06) |
 | 3 | Cross-product machinery and Table 1 symbol hygiene | Pending discussion |
 | 4 | Angular units in Table 3, radian benchmarks, and Figure 1 / §3.2 coordinate bridge | Pending discussion |
 | 5 | Minor edge-case and implementation polish (§4 interior hinge, §5.1 contact timing, §6.2 reference angle) | Pending discussion |
@@ -63,7 +63,7 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ### Finding 2: Reading-Route Bypass Gaps When Jumping to §3.7.3 and §6.3
 
-- **Status:** In discussion
+- **Status:** Resolved (2026-12-06). Section 3.7.3 now shows the signed horizontal balance and §5.1 explains the fixed-step damping choice. Section 6.3 recommends RK4 or Heun, links to the timestep comparison in Table 5, and gives the single- and multiple-pole state and derivative vectors. Both reading routes and the §5.2 and §5.3 exits reach the intended destinations. All 54 internal links resolve and all 30 IDs are unique.
 - **Where:**
   - [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) Reading routes (lines 102–112), §3.7.3 (lines 1155–1182), §5.1 (lines 1836–1859), §5.2 (line 1941), §5.3 (line 2007), and §6.3 (lines 2177–2267)
 - **Observations & Reader Consequence:**
@@ -126,6 +126,6 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ## Next Actions
 
-1. Resume discussion of **Finding 2**, covering the reading routes into §3.7.3 and §6.3.
-2. Work through Findings 2–5 one at a time with small, reviewable edits and verification after each change.
+1. Discuss Finding 3 on cross products and the symbols in Table 1.
+2. Work through Findings 3–5 one at a time with small, reviewable edits and verification after each change.
 3. Update [cart-pole-equations.md](../cart-pole-equations.md) and [summary.md](../summary.md) once agreed changes are completed.

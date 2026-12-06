@@ -1196,6 +1196,14 @@
         $\ddot x$ or $\ddot\theta$. Section 5 uses the acceleration-independent linear damping models from equations (26) and (32).
     </p>
     <p>
+        Like the applied force $f$, the cart-track force $F_f$ is positive to the right. When the cart moves right, any
+        nonzero resistance acts left, so $F_f&lt;0$. Including this force in the horizontal balance from section 3.4 gives
+    </p>
+    $$ f + F_f - m_c\ddot x + (\mathbf{F}^i_G)_x = 0. $$
+    <p>
+        Substituting (10) and collecting the acceleration terms on the left leaves $f+F_f$ on the right, as in the first balance below.
+    </p>
+    <p>
         When $\dot\theta&gt;0$, the pole rotates clockwise. Any nonzero pivot friction moment then acts anticlockwise, so it is
         positive under the moment convention. Add the signed moment $M_f$ to the left-hand side of (17).
     </p>
@@ -1888,6 +1896,9 @@
     <p>
         When $\dot\theta$ is positive, the pole rotates clockwise, so the opposing damping moment is anticlockwise and therefore also positive.
         Use nonnegative damping coefficients for the cart and for the pivot of each pole.
+        Both damping terms vary smoothly through zero as the motion reverses and can be calculated from the velocities alone.
+        A fixed-step integrator can therefore evaluate friction at each trial state without handling a sudden change in force
+        or solving for a contact load that depends on acceleration.
     </p>
     <p>
         For multiple poles, continue to the <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> in section 5.3.
@@ -2171,7 +2182,7 @@
     <br/>
 
     <blockquote style="padding:20px">
-        <span><b>Table 5. Timesteps found by the search. At the end of every step, the pole angle differed by less than 0.01 rad
+        <span id="timestepComparison"><b>Table 5. Timesteps found by the search. At the end of every step, the pole angle differed by less than 0.01 rad
             (about 0.57°) from the RK4 reference run with a 1 ms timestep.</b></span>
         <br/>
         <br/>
@@ -2211,13 +2222,15 @@
 
     <h3 id="integrationProcedure">6.3 General Procedure for Numerical Integration</h3>
     <p>
-        The general simulation procedure is to begin with the current model state, evaluate the equations of motion as required by the
-        chosen integration method, calculate the state at the next timestep, and repeat until the desired simulation duration has been
-        reached. Euler, RK2, and RK4 differ in the number and placement of their derivative evaluations within each step.
+        For routine simulation, use classical Runge-Kutta (RK4) or Heun's method (RK2). In the unforced, damped single-pole
+        experiment in section 6.2, Euler's method added energy at a timestep of 0.01 seconds. RK4 and RK2 both met the
+        pole-angle tolerance in far fewer steps than Euler. See <a href="#timestepComparison">table 5</a> for the comparison.
+        For a different simulation, check the timestep by reducing it and comparing the results for the quantities you need.
     </p>
     <p>
-        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step. The companion
-        implementation [6] takes one force value per timestep.
+        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step.
+        Use the chosen method to advance the state, then repeat from the new state with the next step's force.
+        The companion implementation [6] takes one force value per timestep.
     </p>
 
     <h4>Euler Update</h4>
@@ -2267,11 +2280,14 @@
 
     <h4>Runge-Kutta Updates</h4>
     <p>
-        Write the cart and pole positions and velocities together as a state vector
-        $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$. For a trial state $\mathbf{s}$ and the
-        step's force $f_n$, let $\mathbf{D}(\mathbf{s},f_n)$ return the time derivatives
-        $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$ in that order. Calculate the cart
-        acceleration first, then use it to calculate the pole accelerations from the same trial state.
+        For one pole the state is $\mathbf{s}=(x,\dot x,\theta,\dot\theta)$. Given a trial state and the step's force $f_n$,
+        the derivative function returns $\mathbf{D}(\mathbf{s},f_n)=(\dot x,\ddot x,\dot\theta,\ddot\theta)$.
+        Calculate $\ddot x$ from (48), then use it in (49) to calculate $\ddot\theta$ at that same trial state.
+    </p>
+    <p>
+        For $N$ poles the state is $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$ and its
+        derivative is $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$.
+        Calculate $\ddot x$ once from (50), then use it in (51) for each pole at the same trial state.
     </p>
     <p>
         Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
