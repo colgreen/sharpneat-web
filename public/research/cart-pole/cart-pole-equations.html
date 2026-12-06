@@ -1534,6 +1534,22 @@
         remain valid algebraic relations but not an explicit evaluation sequence; the acceleration and friction equations must instead be
         solved together.
     </p>
+    <h4 id="multiplePoleTrackContact">Track Contact</h4>
+    <p>
+        The vertical balance in (22) extends to multiple poles by summing their vertical inertial-force contributions.
+        With $m_{\mathrm{tot}}=m_c+\sum_i m_i$ and each centre of mass's vertical acceleration from (8), the track reaction
+        required to keep the cart at a fixed height is:
+    </p>
+    <br/>
+    \begin{align*}
+        N_c &= m_{\mathrm{tot}}g + \sum_i m_i \ddot y_{G_i}, \\
+        \ddot y_{G_i} &= -r_i\left(\ddot\theta_i\sin\theta_i + \dot\theta_i^2\cos\theta_i\right).
+    \end{align*}
+    <br/>
+    <p>
+        For support from below, $N_c=0$ means the track carries no load. A negative result means the cart would lift off,
+        since maintaining its height would require a downward force.
+    </p>
     <br/>
     <br/>
 
@@ -1763,8 +1779,9 @@
 
     <p>
         The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
-        horizontal cart motion at a fixed height. For a cart supported from below, <a href="#trackContact">section 3.7.1</a>
-        explains how to check that the cart stays in contact. The following choices specify the pole inertia and friction.
+        horizontal cart motion at a fixed height. For a cart supported from below, use the track-contact check in
+        <a href="#trackContact">section 3.7.1 for one pole</a> or <a href="#multiplePoleTrackContact">section 3.8 for multiple poles</a>.
+        The following choices specify the pole inertia and friction.
     </p>
 
     <b>Rotational Inertia</b>

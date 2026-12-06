@@ -9,11 +9,11 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–3 are complete. Findings 4–7 are open. Agree on each focused article edit and verify it before moving on.
+- Findings 1–4 are complete. Findings 5–7 are open. Agree on each focused article edit and verify it before moving on.
 
 ## Findings in suggested work order
 
-Continue with the shared track-contact guidance and the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
+Continue with the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -49,9 +49,11 @@ Continue with the shared track-contact guidance and the Euler example. Finish wi
 
 **Location and consequence.** Section 5.1 sends both implementation routes to the contact check in §3.7.1. Equation (22) gives the required support reaction for one pole. Each pole can pass a separate check even when the combined vertical load requires a downward reaction.
 
-**Proposed correction.** Add $N_c=m_{\mathrm{tot}}g+\sum_i m_i a_{G_i,y}$ alongside (22), with $m_{\mathrm{tot}}=m_c+\sum_i m_i$ and $a_{G_i,y}=-r_i(\ddot\theta_i\sin\theta_i+\dot\theta_i^2\cos\theta_i)$ from the pole kinematics. The formula gives the reaction required to maintain the cart’s fixed height. For support from below, $N_c=0$ is the unloaded boundary and $N_c<0$ means the fixed-height model requires a downward reaction the support cannot supply.
+**Proposed correction.** Introduce the multiple-pole contact check in §3.8, after the multiple-pole equations. Use $N_c=m_{\mathrm{tot}}g+\sum_i m_i\ddot y_{G_i}$, with $m_{\mathrm{tot}}=m_c+\sum_i m_i$ and $\ddot y_{G_i}=-r_i(\ddot\theta_i\sin\theta_i+\dot\theta_i^2\cos\theta_i)$ from (8). For support from below, $N_c=0$ is the unloaded boundary and $N_c<0$ means the fixed-height model requires a downward reaction the support cannot supply. Link §5.1 to the check for each model.
 
-**Verification.** Reduce the indexed balance to (22) for one pole and trace the existing §5.1 link to the expanded check. With a 1 kg cart, two 1 kg upright poles, $r_i=0.5$ m, $g=9.8$ m/s², and $\dot\theta_i^2=30$ s⁻², the test gives $+4.6$ N for the cart with either pole alone and $-0.6$ N with both poles attached.
+**Verification.** Reduce the indexed balance to (22) for one pole and follow both links from §5.1. With a 1 kg cart, two 1 kg upright poles, $r_i=0.5$ m, $g=9.8$ m/s², and $\dot\theta_i^2=30$ s⁻², the test gives $+4.6$ N for the cart with either pole alone and $-0.6$ N with both poles attached.
+
+**Completed.** Added the indexed balance after (43) in §3.8, as requested. Verified the single-pole reduction, unloaded boundary, and two-pole example. The links in §5.1 lead to §3.7.1 for one pole and §3.8 for multiple poles. [Multiple-pole check](../../public/research/cart-pole/cart-pole-equations.html#multiplePoleTrackContact)
 
 ### Finding 5. Give the implementation route a worked checkpoint
 
@@ -88,4 +90,4 @@ Continue with the shared track-contact guidance and the Euler example. Finish wi
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 4 on the multiple-pole track-contact check. [Project summary](../summary.md) · [Memory map](../map.md)
+Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 5 on the worked Euler step. [Project summary](../summary.md) · [Memory map](../map.md)
