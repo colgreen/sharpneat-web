@@ -298,14 +298,18 @@
     <h3>3.1 Acceleration of Point G Relative to Point P</h3>
 
     <p>
-        The position of the pole's centre of mass G relative to P is determined by the constant distance $r$ and the angle $\theta$,
-        measured from the vertical as shown in figure 1. Thus its horizontal component uses $\sin\theta$, and its vertical component
-        uses $\cos\theta$:
+        Let $(x_G,y_G)$ and $(x_P,y_P)$ be the coordinates of G and P in the fixed XY frame. To measure G relative to P,
+        use the moving pivot as the origin and keep the same horizontal and vertical directions. We write the resulting offsets
+        as $x_{G/P}=x_G-x_P$ and $y_{G/P}=y_G-y_P$, where $G/P$ means G relative to P.
+    </p>
+    <p>
+        These offsets follow from the constant distance $r$ and the angle $\theta$, measured from the vertical as shown in figure 1.
+        The horizontal component uses $\sin\theta$, and the vertical component uses $\cos\theta$.
     </p>
     <br/>
     \begin{align}
-        x_{G|P} &= r\sin\theta \tag{1} \\[3ex]
-        y_{G|P} &= r\cos\theta \tag{2}
+        x_{G/P} &= r\sin\theta \tag{1} \\[3ex]
+        y_{G/P} &= r\cos\theta \tag{2}
     \end{align}
     <br/>
 
@@ -316,13 +320,13 @@
     <p>Velocity (x-axis):</p>
     \begin{align}
 
-        \frac{d(x_{G|P})}{dt} &= \frac{d(r\sin\theta)}{dt} \\[3ex]
+        \frac{d(x_{G/P})}{dt} &= \frac{d(r\sin\theta)}{dt} \\[3ex]
 
                &= \frac{d(r\sin\theta)}{d\theta} \cdot \frac{d\theta}{dt} \tag*{Chain rule} \\[3ex]
 
-        \dot x_{G|P} &= r (\cos\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
+        \dot x_{G/P} &= r (\cos\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
 
-        \dot x_{G|P} &= r\dot\theta \cos\theta \tag{3}
+        \dot x_{G/P} &= r\dot\theta \cos\theta \tag{3}
 
     \end{align}
     <br/>
@@ -330,13 +334,13 @@
     <p>Velocity (y-axis):</p>
     \begin{align}
 
-        \frac{d(y_{G|P})}{dt} &= \frac{d(r\cos\theta)}{dt} \\[3ex]
+        \frac{d(y_{G/P})}{dt} &= \frac{d(r\cos\theta)}{dt} \\[3ex]
 
                &= \frac{d(r\cos\theta)}{d\theta} \cdot \frac{d\theta}{dt} \tag*{Chain rule} \\[3ex]
 
-        \dot y_{G|P} &= r (-\sin\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
+        \dot y_{G/P} &= r (-\sin\theta) (\dot\theta) \tag*{Newton's notation} \\[3ex]
 
-        \dot y_{G|P} &= -r\dot\theta \sin\theta \tag{4}
+        \dot y_{G/P} &= -r\dot\theta \sin\theta \tag{4}
 
     \end{align}
     <br/>
@@ -349,7 +353,7 @@
 
     \begin{align}
 
-        \frac{d(\dot x_{G|P})}{dt} = \frac{d^2(x_{G|P})}{dt^2} &= \frac{d(r \dot\theta \cos\theta)}{dt} \\[3ex]
+        \frac{d(\dot x_{G/P})}{dt} = \frac{d^2(x_{G/P})}{dt^2} &= \frac{d(r \dot\theta \cos\theta)}{dt} \\[3ex]
 
             &= r \left[ \frac{d(\dot\theta \cos\theta)}{dt} \right] \\[3ex]
 
@@ -357,14 +361,14 @@
 
             &= r \left[ \frac{d\dot\theta}{dt} \cos\theta + \dot\theta \frac{d(\cos\theta)}{d\theta} \cdot \frac{d\theta}{dt} \right] \tag*{Chain rule} \\[3ex]
 
-        \ddot x_{G|P} &= r \left[ \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right] \tag{5}
+        \ddot x_{G/P} &= r \left[ \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right] \tag{5}
 
     \end{align}
     <br/>
     <p>Acceleration (y-axis):</p>
     \begin{align}
 
-        \frac{d(\dot y_{G|P})}{dt} = \frac{d^2(y_{G|P})}{dt^2} &= \frac{d(-r \dot\theta \sin\theta)}{dt} \\[3ex]
+        \frac{d(\dot y_{G/P})}{dt} = \frac{d^2(y_{G/P})}{dt^2} &= \frac{d(-r \dot\theta \sin\theta)}{dt} \\[3ex]
 
             &= -r \left[ \frac{d(\dot\theta \sin\theta)}{dt} \right] \\[3ex]
 
@@ -372,7 +376,7 @@
 
             &= -r \left[ \frac{d\dot\theta}{dt} \sin\theta + \dot\theta \frac{d(\sin\theta)}{d\theta} \cdot \frac{d\theta}{dt} \right] \tag*{Chain rule} \\[3ex]
 
-        \ddot y_{G|P} &= -r \left[ \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right] \tag{6}
+        \ddot y_{G/P} &= -r \left[ \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right] \tag{6}
 
     \end{align}
     <br/>
@@ -418,15 +422,16 @@
     <br/>
 
     <p>
-        Thus any fixed offset between the cart and P has no effect on their acceleration relationship. To obtain G's
-        acceleration relative to the track (its <i>absolute acceleration</i>), we add the acceleration of P to the
-        acceleration of G relative to P.
+        Thus any fixed offset between the cart and P has no effect on their acceleration relationship. The coordinate definitions
+        in section 3.1 give $x_G=x_P+x_{G/P}$ and $y_G=y_P+y_{G/P}$. Differentiating twice with respect to time gives G's
+        acceleration relative to the track (its <i>absolute acceleration</i>) as the sum of P's acceleration and G's
+        acceleration relative to P.
     </p>
 
     <p>Absolute acceleration (x-axis):</p>
     \begin{align}
 
-        \ddot x_G &= \ddot x_{G|P} + \ddot x_P \\[3ex]
+        \ddot x_G &= \ddot x_{G/P} + \ddot x_P \\[3ex]
 
         \ddot x_G &= r \left( \ddot\theta \cos\theta - \dot\theta^2 \sin\theta \right) + \ddot x \tag{7}
 
@@ -437,7 +442,7 @@
     
     \begin{align}
 
-        \ddot y_G &= \ddot y_{G|P} + \ddot y_P \\[3ex]
+        \ddot y_G &= \ddot y_{G/P} + \ddot y_P \\[3ex]
 
         \ddot y_G &= -r \left( \ddot\theta \sin\theta + \dot\theta^2 \cos\theta \right) \tag{8}
 

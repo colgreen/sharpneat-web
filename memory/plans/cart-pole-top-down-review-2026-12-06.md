@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Finding 1 is complete. Findings 2–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
+- Findings 1 and 2 are complete. Findings 3–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
 
 ## Findings in work order
 
@@ -28,7 +28,9 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 **Proposed correction.** Define $x_{G|P}=x_G-x_P$ and $y_{G|P}=y_G-y_P$ before (1) and (2). Explain that the origin follows P and the measurement directions stay horizontal and vertical.
 
-**Verification.** Translate the cart while holding the pole angle fixed. The two offsets stay constant while $x_G$ changes. Differentiating the coordinate identities twice gives the addition used in (7) and (8).
+**Resolution (2026-12-06).** Section 3.1 defines $x_{G/P}$ and $y_{G/P}$ before (1) and (2), with the origin at P and the measurement directions parallel to the fixed XY axes. Section 3.2 shows how these definitions give the acceleration sums. The subscripts follow the $A/B$ convention for relative position vectors, as used in the university dynamics notes checked on 2026-12-06. [MIT OpenCourseWare, Lecture 7, p. 2](https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/2d73fa40b6226120aa190632c1c18a1d_MIT16_07F09_Lec07.pdf#page=2)
+
+**Verification.** Translating the cart at a fixed pole angle changes $x_G$ and $x_P$ by the same amount, leaving both offsets constant. Differentiating $x_G=x_P+x_{G/P}$ and $y_G=y_P+y_{G/P}$ twice gives the sums used in (7) and (8), with $\ddot x_P=\ddot x$ and $\ddot y_P=0$.
 
 ### Finding 3. State the clearance assumed in the downward swing
 
@@ -78,4 +80,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Finding 1 is complete. Discuss Finding 2 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
+Findings 1 and 2 are complete. Discuss Finding 3 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)

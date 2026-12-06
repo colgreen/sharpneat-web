@@ -66,7 +66,7 @@ Last updated: 2026-11-30
 - Defined `r`/`r_i` as pivot-to-centre-of-mass distance wherever the centre of mass lies. Only a uniform pole imposes `r=L/2`.
 - Removed local `l`, `hat l`, and indexed variants. Source `l` remains only in source-faithful Appendix C-E displays and maps to local `r`.
 - Retained `L` for full physical pole length and `J` for body inertia about `G`.
-- Adopted uppercase geometric-point subscripts: `x_G`, `y_G`, `x_{G|P}`, `y_{G|P}`, `F^i_G`, `N_P`, and `M_G`.
+- Use uppercase geometric-point subscripts such as `x_G`, `y_G`, `F^i_G`, `N_P`, and `M_G`. The relative offsets use `x_{G/P}` and `y_{G/P}`, with `G/P` read as G relative to P. [December top-down review, Finding 2](plans/cart-pole-top-down-review-2026-12-06.md#finding-2-explain-the-coordinates-relative-to-p-before-equations-1-and-2)
 - Reserved bold typography for genuine vectors; signed planar forces and moments such as `F_f`, `M_f`, `M_g`, and `M_{\mathrm{body}}` are scalars. The upright body subscript identifies the body inertial moment in the paper and Figure 3. Section 3.8 uses $i$ as the pole index.
 - Clarified Table 1's coordinate-frame labels, origin `O`, cart coordinate `x`, point labels, and sign conventions.
 - Used `m_{\mathrm{tot}}` for total system mass: `m_c+m` for a single pole and `m_c+sum_i(m_i)` for multiple poles.
