@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- All seven findings are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each finding before editing the article.
+- Finding 1 is complete. Findings 2–7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
 
 ## Findings in work order
 
@@ -18,7 +18,9 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 **Proposed correction.** Say in §5.1 that the recommended model includes the wheels' translating mass and neglects their spin inertia.
 
-**Verification.** Take an accelerating cart with zero bearing damping. A passive rolling wheel with finite inertia $I_w$ still contributes $-I_w\ddot x/r_w^2$. Its contribution vanishes at constant speed. Check that the §5.1 assumption explains why (48) and (50) omit it.
+**Resolution (2026-12-06).** Section 5.1 now states that the cart mass includes the wheels and that the recommended equations neglect their rotational inertia about the axles.
+
+**Verification.** With zero bearing damping, a passive rolling wheel with finite spin inertia still needs a rim force of $-I_w\ddot x/r_w^2$. The force vanishes at constant speed. Including this term in the horizontal balance would add $I_w/r_w^2$ per wheel to the denominator of (48) or (50). The stated assumption accounts for its absence from both equations.
 
 ### Finding 2. Explain the coordinates relative to P before equations (1) and (2)
 
@@ -76,4 +78,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Start with Finding 1. Discuss the proposed change, then verify it against the article before moving to the next finding. [Project summary](../summary.md) · [Memory map](../map.md)
+Finding 1 is complete. Discuss Finding 2 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)

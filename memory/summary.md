@@ -23,7 +23,7 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - A further top-down review at `f0d3d5d` found no error in the recommended equations and independently reproduced Table 5. All seven findings are complete. Section 5.1 explains the sign of the pivot-damping moment beside (32) on both implementation routes. The Table 5 caption identifies the 1 ms RK4 reference used for the step-end pole-angle comparisons. Section 3.5 identifies G in $M_G$ as the point where the inertial force is represented and checks the sign of its moment about P. Section 3.8 gives the multiple-pole track-contact check after the multiple-pole equations, with separate links from §5.1 for each model. Section 6.3 has a worked Euler step to check acceleration signs and the saved-state update. Section 3.7.1 explains the per-wheel bearing damping in (26-R) and the additional rim force from spin inertia. Appendix E maps Wieland's indexed equations to (46)–(47) and relates his effective force and mass to the inertial force in (36). [Review record](cart-pole-equations.md#fresh-top-down-review-at-f0d3d5d-2026-11-30)
 
-- The 6 December top-down review at `9b15aa8` verified the recommended equations and opened seven findings for discussion. The active plan starts with the smaller clarifications. [Review plan](plans/cart-pole-top-down-review-2026-12-06.md)
+- The 6 December top-down review at `9b15aa8` verified the recommended equations and opened seven findings for discussion. Finding 1 is complete. Section 5.1 states that the cart mass includes the wheels and that the recommended equations neglect their rotational inertia. Findings 2–7 are open. [Review plan](plans/cart-pole-top-down-review-2026-12-06.md)
 
 ## How To Resume
 
