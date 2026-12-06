@@ -9,11 +9,11 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–5 are complete. Findings 6–7 are open. Agree on each focused article edit and verify it before moving on.
+- Findings 1–6 are complete. Finding 7 is open. Agree on each focused article edit and verify it before moving on.
 
 ## Findings in suggested work order
 
-Continue with the optional wheel-bearing explanation, then finish with the historical comparison.
+Finish with the indexed Wieland comparison in Appendix E.
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -73,6 +73,8 @@ Continue with the optional wheel-bearing explanation, then finish with the histo
 
 **Verification.** At constant speed the inertia contribution vanishes. With $b_w=0$ and $\ddot x>0$, a backward rim force supplies the moment needed to increase the wheel’s clockwise angular speed.
 
+**Completed.** Section 3.7.1 defines the damping contribution in (26-R) for one undriven wheel and gives the additional rim force from spin inertia. Checked the moment balance about the axle at constant speed and for acceleration in both directions with zero bearing damping.
+
 ### Finding 7. Distinguish Wieland’s effective force from the local inertial term
 
 **Location and consequence.** Appendix E compares Wieland’s single-pole equations (9)–(10). Wieland’s indexed $\tilde F_i$ in (11) is the pole’s contribution to the cart equation’s numerator after elimination. The same symbol in §3.8 equation (36) denotes the horizontal inertial force before its cart-acceleration term is collected on the left.
@@ -92,4 +94,4 @@ Continue with the optional wheel-bearing explanation, then finish with the histo
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 6 on the wheel-bearing interpretation. [Project summary](../summary.md) · [Memory map](../map.md)
+Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 7 on Wieland’s effective force. [Project summary](../summary.md) · [Memory map](../map.md)

@@ -995,15 +995,21 @@
 
     <h5>Wheel-Bearing Interpretation (Optional)</h5>
     <p>
-        A related velocity-proportional model treats cart-track resistance as rotational damping in the cart's wheel bearings:
+        Consider one undriven wheel of radius $r_w$ rolling without slipping. Its angular speed is $|\dot x|/r_w$, and
+        $b_w$ is its bearing damping coefficient, with units of moment per angular velocity. Dividing the magnitude of
+        the damping moment by $r_w$ gives the magnitude of the damping contribution to the horizontal force at the rim.
+        This contribution opposes the cart velocity:
     </p>
     <br/>
     $$ F_f = -b_w \frac{\dot x}{r_w^2} \tag{26-R}$$
     <br/>
     <p>
-        Here $b_w$ is a rotational damping coefficient for the wheel bearings, with units of moment per angular velocity. For a wheel
-        rolling without slipping, its angular speed is the cart speed divided by $r_w$. Dividing the magnitude of the damping moment
-        by $r_w$ gives the magnitude of the opposing horizontal force at the wheel rim.
+        For several wheels, the per-wheel coefficients $b_w/r_w^2$ add to give the bearing contribution to $b_c$ in (26).
+    </p>
+    <p>
+        A wheel with moment of inertia $I_w$ about its axle also needs a moment to change its spin. Its clockwise-positive
+        angular acceleration is $\ddot x/r_w$, and a leftward force at the track contact gives a clockwise moment.
+        This gives an additional horizontal rim force of $-I_w\ddot x/r_w^2$, which vanishes at constant speed.
     </p>
     <br/>
     <br/>
