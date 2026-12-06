@@ -9,11 +9,11 @@ The article gives a motivated sixth-form maths student a workable route from the
 - Reviewed on 2026-11-30 at `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba` on `task/cart-pole-derivation-review`. The worktree was clean at the start, with no relevant uncommitted changes. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - On 2026-12-06, checked all seven findings against the article at `c3b5719`. The article and its assets match the 30 November baseline. The plan now focuses on the gaps that remain and puts the smaller changes first.
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the article’s clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1 and 2 are complete. Findings 3–7 are open. Agree on each focused article edit and verify it before moving on.
+- Findings 1–3 are complete. Findings 4–7 are open. Agree on each focused article edit and verify it before moving on.
 
 ## Findings in suggested work order
 
-Continue with the wording change in finding 3. Then address the shared track-contact guidance and add the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
+Continue with the shared track-contact guidance and the Euler example. Finish with the optional wheel-bearing explanation and the historical comparison.
 
 ### Finding 1. Explain the pivot-damping sign on the main route
 
@@ -42,6 +42,8 @@ Continue with the wording change in finding 3. Then address the shared track-con
 **Proposed correction.** Revise the sign check after (14) to describe what the cross product gives. For an upright pole, a rightward inertial-force component at G contributes a negative, clockwise moment about P. Explicitly identify G in $M_G$ as the point where the inertial force is represented.
 
 **Verification.** Trace the weight, translational inertial force, and body inertial moment from Figure 3 into (17). Use the opening of §3.5 to explain why the real hinge force enters the balance about G and drops out about P.
+
+**Completed on 2026-12-06.** Section 3.5 identifies G in $M_G$ as the point where the inertial force is represented. The upright-pole check gives $M_G=-r(\mathbf{F}^i_G)_x$, a clockwise moment for a rightward component. Traced Figure 3's three moment terms into (17) and checked that its hinge force has a positive moment about G and zero moment about P.
 
 ### Finding 4. Extend the track-contact check to multiple poles
 
@@ -86,4 +88,4 @@ Continue with the wording change in finding 3. Then address the shared track-con
 
 ## Resume
 
-Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 3 on the inertial-force moment about P. [Project summary](../summary.md) · [Memory map](../map.md)
+Read the project summary and memory map and confirm the current Git revision and working-copy changes. Resume with finding 4 on the multiple-pole track-contact check. [Project summary](../summary.md) · [Memory map](../map.md)
