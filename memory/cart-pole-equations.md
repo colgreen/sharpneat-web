@@ -182,10 +182,10 @@ Last updated: 2026-11-30
 
 ## Fresh Top-Down Review at `f0d3d5d` (2026-11-30)
 
-- Baseline `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba`, branch `task/cart-pole-derivation-review`. Git status showed a clean worktree before review. Read the article and inspected its figure geometry before opening the detailed review records. The findings below are for discussion before article edits.
+- Baseline `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba`, branch `task/cart-pole-derivation-review`. Git status showed a clean worktree before review. Read the article and inspected its figure geometry before opening the detailed review records.
 - Overall, the route from geometry through the two balances to cart-first evaluation and integration works for the intended reader. No error was found in equations (48)–(51) for the stated ideal model. The main instructional difficulty is following the moment balance from G to the moving pivot P.
 
-The findings below record the original review order. See the [review plan](plans/cart-pole-top-down-review-2026-11-30.md) for the current numbering and work order.
+All seven findings were completed in the series ending at `9aa2526`. The findings below are in their original review order.
 
 1. **Interpret the moment balance about P.** In §2.1, Figure 3 and §3.5, explain the purpose of using two balances and spell out which moments vanish about G and which change about P. The sign check after (14) attributes rotation to an inertial term, and the subscript G on `M_G` could be mistaken for the point about which that moment is taken. Check that a reader can reproduce the three signed terms of (17) from the figure and identify the actual force that gives the moment about G.
 2. **Extend the track-contact check to multiple poles.** The §5.1 link leads to the single-pole (22). Give the indexed form `N_c = m_tot g + Σ m_i a_Gi,y` and keep the upward-only support criterion. It reduces to (22) for one pole. With a 1 kg cart and two 1 kg upright poles at `r_i=0.5 m`, `g=9.8 m/s²`, and `ω_i²=30 s⁻²`, each one-pole case calls for `+4.6 N`, while the two-pole case calls for `−0.6 N`.
@@ -202,6 +202,7 @@ Checks performed:
 - Independently reproduced the Table 5 passing counts `168`, `1053`, and `1203384` and their adjacent coarser failures. A 5 microsecond RK4 reference differed by about `7.34e-11 rad` at the shared grid points. Repeating all six comparisons using the finer grid and interpolation preserved their pass/fail outcomes. Figure 5 energy gains were `0.133487 J` and `0.439176 J`. Verified §6.4 with the existing companion analysis binary. No claim was checked for unsampled times, other state variables, or other control experiments.
 - Checked Barto's equations and values against the 1983 IEEE scan and the gravity correction against the authors' retrospective. Checked Wieland's notation, parameters and both equation pairs against pp. 91 and 100 of the primary chapter and checked the historical timestep and control metric against pp. 95 and 101. Cannon's reproduced equations reduce to the article's frictionless pair. The page-705 photograph was unavailable during this pass, so the literal source transcription relies on the previous check.
 - The local companion checkout was at `33e1f7d7de5d687b2e76be3f9c40690b53bf2575` and its README contains the target `Reproduce Table 5` section. The web fetch of the pinned page did not resolve in this pass. Sources checked on 2026-11-30 are linked in [sources.md](sources.md).
+- After adding the indexed Wieland comparison, an independent solve of the coupled force and moment balances over 1,000 states with one to five poles reproduced the mapped accelerations within $3\times10^{-14}$ in SI units.
 
 ## Resume
 
