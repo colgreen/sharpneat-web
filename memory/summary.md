@@ -25,7 +25,11 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - The 6 December top-down review at `9b15aa8` verified the recommended equations. All seven findings were resolved by `18f1a94`, covering wheel inertia, coordinates relative to P, swing clearance, pivot friction, the end-hinge assumption, the Euler example, and moments about P. [Review record](cart-pole-equations.md#top-down-review-2026-12-06)
 
+- The fresh review at `a4436ae` verified the recommended equations and reproduced the Table 5 results. Six proposed improvements await discussion, starting with the introduction to the two balances and the use of Figure 3 about both G and P. [Review record](cart-pole-equations.md#fresh-top-down-review-at-a4436ae-2026-12-06)
+
 ## How To Resume
+
+In the [five-finding review plan](plans/cart-pole-top-down-review-2026-12-06.md), Finding 1 is resolved. Figures 2–3 show the balanced force arrows, and §3.5 compares moments about G and P. Finding 2 is in discussion.
 
 1. Read `AGENTS.md`.
 2. Read this file and `memory/map.md`.

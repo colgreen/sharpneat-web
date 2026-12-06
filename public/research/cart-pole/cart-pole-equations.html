@@ -222,18 +222,19 @@
 
     <h3 id="mechanics">2.1 Mechanics Used in the Derivation</h3>
 
-    <h4>Forces on the pole and on the whole system</h4>
+    <h4>Forces on the whole system and on the pole</h4>
     <p>
-        <a href="#poleForces">Figure 3</a> shows the pole's weight acting downwards at G and the cart's force on the pole
-        acting at P. Their vector sum is the net external force $\mathbf{F}_{\mathrm{net},\mathrm{pole}}$. Newton's second
-        law gives $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$, where $m$ is the pole's mass and
-        $\mathbf{a}_G$ is the acceleration of its centre of mass G relative to the track.
+        In <a href="#combinedForces">figure 2</a>, the dashed boundary encloses the combined cart and pole. The external
+        forces on this combined system are the applied horizontal push $f$, the cart's weight $m_c g$, the pole's
+        weight $mg$, and the total upward support force $N_c$ from the track.
     </p>
     <p>
-        Newton's third law says that the cart and pole exert equal and opposite forces on each other at P. We write
-        the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. The force
-        balance for the pole alone includes $-\mathbf{N}_P$. When we consider the cart and pole together, as in
-        <a href="#combinedForces">figure 2</a>, both forces at P appear and cancel.
+        Newton's third law says that the cart and pole exert equal and opposite forces on each other at pivot P. We write
+        the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. Both forces
+        at P are internal to the combined system and cancel in figure 2. When we isolate the pole on its own, as in
+        <a href="#poleForces">figure 3</a>, the external forces on the pole are its weight $mg$ at G and the cart's
+        force $-\mathbf{N}_P$ at P. Their vector sum is $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$, where
+        $m$ is the pole's mass and $\mathbf{a}_G$ is the acceleration of its centre of mass G relative to the track.
     </p>
 
     <h4>Moments and angular acceleration</h4>
@@ -264,6 +265,8 @@
     $$ \mathbf{F}_{\mathrm{net},\mathrm{pole}}-m\mathbf{a}_G=0 $$
     <p>
         In d'Alembert's method, $\mathbf{F}^i_G=-m\mathbf{a}_G$ is called the <i>inertial force</i> and is drawn at G.
+        Because the cart moves only horizontally with acceleration $\ddot x$, its inertial force is $-m_c\ddot x$
+        (pointing opposite to a positive rightward acceleration, as shown at C in figure 2).
     </p>
     <p>
         To write the moment balance as a sum equal to zero, we add the <i>body inertial moment</i> $M_{\mathrm{body}}=J\ddot\theta$.
@@ -272,17 +275,21 @@
         Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
-        The cart's force on the pole acts through P, so it has zero moment about P. The inertial force acts at G and
-        can have a moment about P. Section 3.5 uses these facts to write the moment balance about P and explains why
-        it works even when the pivot accelerates.
+        Figures 2 and 3 show a snapshot in which the applied push accelerates the cart to the right ($\ddot x&gt;0$) while
+        the tilted, swinging pole accelerates anticlockwise ($\ddot\theta&lt;0$), so $\mathbf{F}^i_G$ points up and to the left.
+        Figure 3 illustrates the rotational balance about G: $-\mathbf{N}_P$ acts below G to produce the anticlockwise
+        angular acceleration, balanced by the clockwise body inertial moment $M_{\mathrm{body}}$. In
+        <a href="#momentsAboutP">section 3.5</a>, we reuse the same diagram to take moments about P instead, so that
+        $-\mathbf{N}_P$ has zero moment arm and drops out of the equation.
     </p>
 
     <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
         <img src="cart-pole-combined-forces.svg" alt="The dashed system boundary encloses the cart and pole. Solid arrows show the applied force, upward track reaction and both downward weights. Dashed arrows show the cart and pole inertial forces. The pole's weight and inertial force act at its midpoint G. An inset at P shows equal and opposite internal reactions that cancel." />
-        <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ shows the track reaction.
-            The pole's weight and inertial force act at its midpoint G. The inset at P shows the two hinge forces that
-            cancel in the combined balance.</figcaption>
+        <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ represents the total track reaction
+            supporting the cart (drawn schematically under one wheel), and $-m_c\ddot x$ is the cart's inertial force
+            opposing a rightward acceleration $\ddot x&gt;0$. The pole's weight and inertial force act at its midpoint G.
+            The inset at P shows the two hinge forces that cancel in the combined balance.</figcaption>
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
@@ -549,7 +556,7 @@
     </blockquote>
     <br/>
 
-    <h3>3.5 Moments About Pivot P</h3>
+    <h3 id="momentsAboutP">3.5 Moments About Pivot P</h3>
     <p>
         In equation (12), we considered the cart and pole together, so the two hinge forces cancelled. Here we consider
         the pole alone. The cart's force on the pole acts through P, so its moment about P is zero. Taking moments about P
@@ -558,14 +565,42 @@
     </p>
     <p>
         The caption of <a href="#poleForces">figure 3</a> describes the moments about G. The same diagram shows the three
-        contributions to the moment balance about P.
+        contributions to the moment balance about P (in this snapshot of a rightward-accelerating cart and a swinging pole):
     </p>
     <ul>
         <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
-        <li>The inertial force at G points up and to the left, giving an anticlockwise (positive) moment.</li>
+        <li>The inertial force at G points up and to the left (because rightward cart acceleration and inward centripetal
+            acceleration oppose G's motion), giving an anticlockwise (positive) moment.</li>
         <li>The dashed curved arrow shows the body inertial moment. It accounts for the pole's angular acceleration about G and
             points in the opposite direction, clockwise (negative) in this example.</li>
     </ul>
+    <table class="tg" align="center" style="margin: 14px auto; break-inside: avoid; page-break-inside: avoid;">
+        <tr>
+            <th style="text-align:left; padding:8px 12px;">Term in figure 3</th>
+            <th style="text-align:left; padding:8px 12px;">Moment about G (figure 3 caption)</th>
+            <th style="text-align:left; padding:8px 12px;">Moment about P (section 3.5)</th>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Cart-on-pole force $-\mathbf{N}_P$</td>
+            <td style="text-align:left; padding:8px 12px;">Nonzero ($&gt;0$, anticlockwise)</td>
+            <td style="text-align:left; padding:8px 12px;">$0$ (acts through P)</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Pole weight $mg$</td>
+            <td style="text-align:left; padding:8px 12px;">$0$ (acts through G)</td>
+            <td style="text-align:left; padding:8px 12px;">$M_g &lt; 0$ (clockwise)</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Inertial force $\mathbf{F}^i_G$</td>
+            <td style="text-align:left; padding:8px 12px;">$0$ (acts through G)</td>
+            <td style="text-align:left; padding:8px 12px;">$M_G &gt; 0$ (anticlockwise in figure 3)</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Body inertial moment $M_{\mathrm{body}}$</td>
+            <td style="text-align:left; padding:8px 12px;">$J\ddot\theta &lt; 0$ (clockwise in figure 3)</td>
+            <td style="text-align:left; padding:8px 12px;">$J\ddot\theta &lt; 0$ (same couple about any point)</td>
+        </tr>
+    </table>
     <p>
         We write $M_G$ for the moment of the inertial force about P. The subscript G marks where the inertial force is represented.
         The part of this force along PG passes through P and has zero moment. The calculation below shows how the cart's

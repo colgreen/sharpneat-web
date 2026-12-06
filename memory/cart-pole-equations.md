@@ -219,6 +219,19 @@ The review at `9b15aa8` verified (48)–(51) against the combined horizontal bal
 
 The review reproduced the Table 5 passing counts of 168 for RK4, 1,053 for Heun's method, and 1,203,384 for Euler. The adjacent coarser failures and the passing counts held with a 5 µs RK4 reference. The SVG geometry and captions were inspected. Chrome stopped the fresh browser preview at file URL verification.
 
+## Fresh Top-Down Review at `a4436ae` (2026-12-06)
+
+The findings below are proposals for discussion. The intended reader knows basic maths and has little mechanics. The article and figures were assessed before opening the detailed records of earlier reviews.
+
+The model-to-implementation sequence is sound. Equations (48)–(51) satisfied the force and moment balances and the energy-rate identity in 1,500 numerical cases with one, two, and four poles. Both §6.3 acceleration examples matched. A fresh implementation also reproduced the three Table 5 counts and their adjacent coarser failures. Figures 1–3 were inspected in the rendered article, Figure 4 through its SVG and caption, and Figures 5–6 as plots.
+
+1. **Explain the purpose of the derivation early.** In §§1–2.1, preview how the current motion and a chosen push give two accelerations. Explain before (1) why the combined horizontal balance and the pole-only moment balance give two equations without the unknown hinge force. Ask a reader to predict what the derivation will produce and why it uses both systems before starting the algebra.
+2. **Show how the moments change from G to P.** In Figure 3 and §3.5, use a short visual comparison or a table beside (17) to identify which force lines pass through each moment centre. The caption teaches moments about G, while the derivation asks for moments about P. Check that the reader can get the three terms and signs in (17) from the picture and identify which moments vanish about G and P.
+3. **Clarify the track reaction.** In §2, Figure 2, §3.7.1 (22), and §3.8, identify $N_c$ as the total vertical support force. Figure 2 places its arrow at one wheel. The vertical balance detects when support from below cannot supply the total force. It cannot determine individual wheel loads on an unguided cart. Check a two-support example at the tipping threshold with one unloaded wheel and positive total support.
+4. **Link the experiment to its first computed step.** Give linear readers a link to §6.3 before §6.2 and use Table 4's exact initial state as a short numerical check if needed. From the horizontal, stationary start at zero applied force, (48)–(49) give zero cart acceleration and $+14.7$ rad/s² angular acceleration. With a 0.01 s trial step, Euler leaves the angle at $\pi/2$ and Heun advances it by $0.000735$ rad. Use $\pi$ as the downward reference when reading Figures 5–6.
+5. **Put angular notation and units where readers use them.** Define the dots as time derivatives near Table 1 or before (1)–(4), and give radians and rad/s with the indexed implementation state in §5.3. Figure 4 can show the left pole has a negative angle. Check (1)–(2) and (50)–(51) at $-\pi/2$, $0$, and $+\pi/2$.
+6. **Specify the range of the interior-hinge advice.** Section 4's recommendation to use the general equations for a rod hinged partway along its length should say off-centre. At the midpoint $P=G$, so the direction of $PG$ in (13) is undefined. If the midpoint case is discussed, verify from the underlying balances that it gives $\ddot x=(f+F_f)/m_{\mathrm{tot}}$ for one pole and $J\ddot\theta=-M_f$.
+
 ## Resume
 
 Read this file, `decisions.md`, and any relevant entries in `sources.md`, then inspect the canonical article. Read the article itself rather than historical revision logs when reviewing equations or prose.

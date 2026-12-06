@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 370" width="540" height="370"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 392" width="540" height="392"
      role="img" aria-labelledby="title description">
   <title id="title">Forces on the combined cart and pole</title>
   <desc id="description">The system boundary encloses the cart and pole. Solid arrows show their weights, the applied force and the
@@ -28,42 +28,42 @@
     </marker>
   </defs>
 
-  <path class="boundary" d="M107,305 V186 Q107,176 117,176 H247 L297,35 Q300,26 312,26 H418
-                            Q430,26 430,39 V164 L398,199 V305 Q398,314 389,314 H116 Q107,314 107,305 Z"/>
-  <text x="438" y="39" class="note">System</text>
-  <text x="438" y="58" class="note">boundary</text>
+  <path class="boundary" d="M68,328 V177 Q68,167 78,167 H251 L277,36 Q279,26 290,26 H418
+                            Q430,26 430,39 V164 L410,199 V328 Q410,338 400,338 H78 Q68,338 68,328 Z"/>
+  <text x="444" y="39" class="note">System</text>
+  <text x="444" y="58" class="note">boundary</text>
   <path d="M221,150 285,206" fill="none" stroke="#687580" stroke-width="1.25"/>
 
-  <rect x="135" y="206" width="227" height="58" rx="4" class="body"/>
+  <rect x="89" y="206" width="273" height="58" rx="4" class="body"/>
   <circle cx="174" cy="276" r="12" class="body"/>
   <circle cx="319" cy="276" r="12" class="body"/>
   <path d="M285,206 393,51" class="rod"/>
 
-  <path d="M362,235 H466" class="force"/>
-  <path d="M319,337 V289" class="force"/>
-  <path d="M227,236 V322" class="force"/>
-  <path d="M339,128.5 V182.5" class="force"/>
-  <path d="M227,236 H151" class="inertial"/>
-  <path d="M339,128.5 277,70.5" class="inertial"/>
+  <path d="M362,235 H468" class="force"/>
+  <path d="M319,383 V289" class="force"/>
+  <path d="M227,236 V312" class="force"/>
+  <path d="M339,128.5 V192.5" class="force"/>
+  <path d="M227,236 H167" class="inertial"/>
+  <path d="M339,128.5 293,82.5" class="inertial"/>
 
   <circle cx="227" cy="236" r="3.5" class="point"/>
   <circle cx="285" cy="206" r="4" class="point"/>
   <circle cx="339" cy="128.5" r="4" class="point"/>
-  <text x="235" y="229" class="symbol">C</text>
+  <text x="238" y="231" class="symbol">C</text>
   <text x="302" y="202" class="symbol">P</text>
   <text x="351" y="133.5" class="symbol">G</text>
-  <text x="477" y="241" class="symbol">f</text>
-  <text x="330" y="343" class="symbol">N<tspan class="sub">c</tspan></text>
-  <text x="236" y="331" class="symbol">m<tspan class="sub">c</tspan><tspan>g</tspan></text>
-  <text x="347" y="185.5" class="symbol">mg</text>
-  <text x="147" y="228" class="symbol inertial-label" style="font-size:18px">−m<tspan class="sub">c</tspan><tspan>ẍ</tspan></text>
-  <text x="249" y="65.5" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
+  <text x="479" y="241" class="symbol">f</text>
+  <text x="332" y="376" class="symbol">N<tspan class="sub">c</tspan></text>
+  <text x="239" y="311" class="symbol">m<tspan class="sub">c</tspan><tspan>g</tspan></text>
+  <text x="351" y="185" class="symbol">mg</text>
+  <text x="155" y="242" text-anchor="end" class="symbol inertial-label">−m<tspan class="sub">c</tspan><tspan>ẍ</tspan></text>
+  <text x="295" y="69" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
 
   <rect x="16" y="29" width="222" height="122" rx="4" fill="#f4f7f9" stroke="#687580"/>
   <text x="28" y="52" class="note">Internal reactions at P</text>
-  <path d="M123,99 181,73" class="force"/>
-  <path d="M123,99 65,125" class="force"/>
+  <path d="M123,99 169,81" class="force"/>
+  <path d="M123,99 77,117" class="force"/>
   <circle cx="123" cy="99" r="3.5" class="point"/>
-  <text x="184" y="77" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
-  <text x="37" y="134" class="symbol"><tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
+  <text x="174" y="83" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
+  <text x="45" y="126" class="symbol"><tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
 </svg>

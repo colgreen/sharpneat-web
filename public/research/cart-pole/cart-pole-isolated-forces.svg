@@ -36,18 +36,18 @@
   <path d="M190,226 254,134.5 M186,232 194,220 M250,140.5 258,128.5" class="dimension"/>
   <text x="208" y="181" class="symbol">r</text>
 
-  <path d="M227,252 299,220" class="force"/>
-  <path d="M291,160.5 V214.5" class="force"/>
-  <path d="M291,160.5 229,102.5" class="inertial"/>
+  <path d="M227,252 273,234" class="force"/>
+  <path d="M291,160.5 V224.5" class="force"/>
+  <path d="M291,160.5 245,114.5" class="inertial"/>
   <path d="M457,124 A34,34 0 1 1 423,90" class="inertial"/>
   <circle cx="227" cy="252" r="4" class="point"/>
   <circle cx="291" cy="160.5" r="4" class="point"/>
 
   <text x="216" y="275" class="symbol">P</text>
   <text x="301" y="166.5" class="symbol">G</text>
-  <text x="303" y="231" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
-  <text x="298" y="202" class="symbol">mg</text>
-  <text x="196" y="97.5" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
+  <text x="278" y="244" class="symbol">−<tspan font-weight="bold">N</tspan><tspan class="sub">P</tspan></text>
+  <text x="298" y="206" class="symbol">mg</text>
+  <text x="213" y="109" class="symbol inertial-label"><tspan font-weight="bold">F</tspan><tspan class="sup">i</tspan><tspan class="sub" dx="-0.28em">G</tspan></text>
   <text x="423" y="130" class="symbol inertial-label" text-anchor="middle">M<tspan class="sub" font-style="normal">body</tspan></text>
   <text x="423" y="182" class="note inertial-label" text-anchor="middle">Body inertial</text>
   <text x="423" y="201" class="note inertial-label" text-anchor="middle">moment</text>
