@@ -1,0 +1,79 @@
+# Cart-Pole Top-Down Review Plan
+
+## Overall assessment
+
+The single-pole route gives a motivated sixth-form maths student a workable sequence from the physical model through the two balances to the cart-first equations and integration. Figure 2 shows why the hinge forces cancel in the combined balance. Figure 4 shows why separate poles share one cart acceleration and each have their own angular acceleration. The hardest transition is using Figure 3 first for moments about the centre of mass G and then for moments about the moving pivot P. The recommended equations (48)–(51) passed independent checks for the ideal model.
+
+## Review baseline and status
+
+- Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
+- Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
+- All seven findings are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each finding before editing the article.
+
+## Findings in work order
+
+### Finding 1. State the wheel-inertia assumption in the recommended model
+
+**Location and consequence.** Table 1 includes wheel mass in $m_c$. The discussion of (26-R) in §3.7.1 explains that changing a wheel's spin requires an additional horizontal rim force. A reader implementing (48) or (50) has to infer whether those equations account for that contribution. [Table 1](../../public/research/cart-pole/cart-pole-equations.html#physicalModel) · [§3.7.1](../../public/research/cart-pole/cart-pole-equations.html#cartFrictionModels) · [§5.1](../../public/research/cart-pole/cart-pole-equations.html#assumptions)
+
+**Proposed correction.** Say in §5.1 that the recommended model includes the wheels' translating mass and neglects their spin inertia.
+
+**Verification.** Take an accelerating cart with zero bearing damping. A passive rolling wheel with finite inertia $I_w$ still contributes $-I_w\ddot x/r_w^2$. Its contribution vanishes at constant speed. Check that the §5.1 assumption explains why (48) and (50) omit it.
+
+### Finding 2. Explain the coordinates relative to P before equations (1) and (2)
+
+**Location and consequence.** Figure 1 shows both the fixed XY directions and the rotating RT frame. The subscript in $x_{G|P}$ and $y_{G|P}$ can leave a reader unsure which axes follow P. This distinction also matters when the derivation adds the pivot acceleration in (7) and (8). [Figure 1](../../public/research/cart-pole/cart-pole-equations.html#physicalModel) · [§§3.1–3.2](../../public/research/cart-pole/cart-pole-equations.html#derivation)
+
+**Proposed correction.** Define $x_{G|P}=x_G-x_P$ and $y_{G|P}=y_G-y_P$ before (1) and (2). Explain that the origin follows P and the measurement directions stay horizontal and vertical.
+
+**Verification.** Translate the cart while holding the pole angle fixed. The two offsets stay constant while $x_G$ changes. Differentiating the coordinate identities twice gives the addition used in (7) and (8).
+
+### Finding 3. State the clearance assumed in the downward swing
+
+**Location and consequence.** Figure 1 shows a hinge above a solid cart and track. In §6.2 the pole swings through the downward vertical, which can look obstructed in the side view. A reader may also take the vertical reaction check in (22) as evidence that the depicted apparatus can make the swing. [§2 and Figure 1](../../public/research/cart-pole/cart-pole-equations.html#physicalModel) · [Track reaction in §3.7.1](../../public/research/cart-pole/cart-pole-equations.html#trackContact) · [Numerical experiment](../../public/research/cart-pole/cart-pole-equations.html#integration)
+
+**Proposed correction.** State in §2 that the model assumes clearance throughout the simulated motion and omits impacts with the cart, track, and stops. A side-mounted pole gives the reader a physical example.
+
+**Verification.** Trace the pole through $\theta=\pi$. Check that the reader can explain how the pole clears the cart and why the vertical reaction in (22) addresses support while clearance depends on the geometry.
+
+### Finding 4. Explain the pivot-friction sign at its first use on the main route
+
+**Location and consequence.** The routes in §1 can skip §3.7.2 and go straight to §3.7.3. There the rearranged angular balance subtracts $M_f$, before the explanation of the damping sign beside (32) in §5.1. A reader who assumes the moment shares the angular coordinate's sign convention could enter a damping term that reinforces rotation. [§3.7.3 and equation (34)](../../public/research/cart-pole/cart-pole-equations.html#frictionEquations) · [§5.1 and equation (32)](../../public/research/cart-pole/cart-pole-equations.html#assumptions)
+
+**Proposed correction.** Show $M_f$ added to the left-hand side of (17) before rearranging the balance. Remind the reader that a clockwise rotation gives an anticlockwise resisting moment, which is positive in the paper's moment convention.
+
+**Verification.** Follow the route that skips §3.7.2. For $\dot\theta>0$ and $b_p>0$, check that the damping moment is positive and its contribution to the clockwise-positive angular acceleration in (34) is negative.
+
+### Finding 5. State the end-hinge assumption behind the uniform-pole equations
+
+**Location and consequence.** Section 2 and the notation tables use $r=L/2$ for a uniform pole. Section 4 uses that relation to obtain $J=mr^2/3$ and specialize the equations. Uniform mass puts G at the midpoint. The distance from P to that midpoint also depends on where the pole is hinged. A reader with a hinge partway along the pole could use (48)–(51) with the wrong inertia. [§2 and Table 1](../../public/research/cart-pole/cart-pole-equations.html#physicalModel) · [§4](../../public/research/cart-pole/cart-pole-equations.html#uniformPole) · [§5 and Tables 2–3](../../public/research/cart-pole/cart-pole-equations.html#recommended)
+
+**Proposed correction.** Specify a slender uniform rod hinged at one end at the start of §4 and in the recommended assumptions. Qualify the matching statements in §2, Figure 1's caption, and the notation tables. Keep $r=PG$ for the general model.
+
+**Verification.** A 1 m uniform rod hinged 0.25 m from one end has $r=0.25$ m and $J=mL^2/12$. Check that the text directs this case to the general equations, and that moving the hinge to the end recovers $r=L/2$ and $J=mr^2/3$.
+
+### Finding 6. Make the Euler checkpoint usable from the advertised route
+
+**Location and consequence.** The worked step in §6.3 refers to Table 4, which the reading route in §1 skips. The upright, stationary example checks acceleration signs and the use of saved velocities, but gravity and both damping terms vanish at that state. [§6.2 and Table 4](../../public/research/cart-pole/cart-pole-equations.html#integration) · [Worked Euler step](../../public/research/cart-pole/cart-pole-equations.html#eulerExample)
+
+**Proposed correction.** Give the worked example a direct link to Table 4 and add a compact checkpoint for a tilted, moving pole. Keep the upright example for the Euler update.
+
+**Verification.** Use the Table 4 parameters with $f=1$ N, $\dot x=0.2$ m/s, $\theta=\pi/6$, and $\dot\theta=0.5$ rad/s. Equations (48) and (49) give $\ddot x\approx0.640609$ m/s² and $\ddot\theta\approx6.502825$ rad/s². Check that a reader arriving directly from §5.2 can find all the inputs.
+
+### Finding 7. Explain why the moment balance moves from G to P
+
+**Location and consequence.** Figure 3 first teaches moments about G. Section 3.5 changes the moment centre to the accelerating pivot P. The reader has to piece together why this is useful and which terms change. The unqualified $\sum\mathbf F$ in the pivot-shift argument also puts the burden on the reader to remember that the sum includes the inertial force. [Figure 3](../../public/research/cart-pole/cart-pole-equations.html#poleForces) · [§3.5 and equations (13)–(18)](../../public/research/cart-pole/cart-pole-equations.html#derivation)
+
+**Proposed correction.** At the start of §3.5, connect the two balances. The hinge forces cancel in the combined horizontal balance, and the hinge force on the pole has zero moment about P. In the pivot-shift argument, use the already-defined $\mathbf F_{\mathrm{net},\mathrm{pole}}+\mathbf F_G^i=0$ to show explicitly why the added moments cancel.
+
+**Verification.** Use Figure 3 to identify the moments that vanish about G and about P. Before reading (13)–(16), a reader should be able to predict the clockwise weight moment, the anticlockwise moment of the inertial force, and the clockwise body inertial moment in (17) for the illustrated case.
+
+## Checks completed during review
+
+- Checked (48)–(51) against the combined horizontal force balance, each pole's rotational balance about G, the one-pole reduction, and the expected damping power.
+- Reproduced Table 5's passing step counts of 168 for RK4, 1,053 for Heun's method, and 1,203,384 for Euler, along with the adjacent coarser failures. Repeating the six comparisons with a 5 µs RK4 reference preserved the pass and fail outcomes.
+- Inspected the SVG geometry and captions. Chrome stopped the local preview because it could not verify the file URL, so the review did not complete a fresh browser-rendering check.
+
+## Resume
+
+Start with Finding 1. Discuss the proposed change, then verify it against the article before moving to the next finding. [Project summary](../summary.md) · [Memory map](../map.md)
