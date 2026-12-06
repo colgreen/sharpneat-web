@@ -66,7 +66,7 @@ Last updated: 2026-11-30
 - Defined `r`/`r_i` as pivot-to-centre-of-mass distance. The recommended specialization uses `r=L/2` for a slender uniform rod hinged at one end.
 - Removed local `l`, `hat l`, and indexed variants. Source `l` remains only in source-faithful Appendix C-E displays and maps to local `r`.
 - Retained `L` for full physical pole length and `J` for body inertia about `G`.
-- Use uppercase geometric-point subscripts such as `x_G`, `y_G`, `F^i_G`, `N_P`, and `M_G`. The relative offsets use `x_{G/P}` and `y_{G/P}`, with `G/P` read as G relative to P. [December top-down review, Finding 2](plans/cart-pole-top-down-review-2026-12-06.md#finding-2-explain-the-coordinates-relative-to-p-before-equations-1-and-2)
+- Use uppercase geometric-point subscripts such as `x_G`, `y_G`, `F^i_G`, `N_P`, and `M_G`. The relative offsets use `x_{G/P}` and `y_{G/P}`, with `G/P` read as G relative to P. [December top-down review](#top-down-review-2026-12-06)
 - Reserved bold typography for genuine vectors; signed planar forces and moments such as `F_f`, `M_f`, `M_g`, and `M_{\mathrm{body}}` are scalars. The upright body subscript identifies the body inertial moment in the paper and Figure 3. Section 3.8 uses $i$ as the pole index.
 - Clarified Table 1's coordinate-frame labels, origin `O`, cart coordinate `x`, point labels, and sign conventions.
 - Used `m_{\mathrm{tot}}` for total system mass: `m_c+m` for a single pole and `m_c+sum_i(m_i)` for multiple poles.
@@ -204,6 +204,20 @@ Checks performed:
 - Checked Barto's equations and values against the 1983 IEEE scan and the gravity correction against the authors' retrospective. Checked Wieland's notation, parameters and both equation pairs against pp. 91 and 100 of the primary chapter and checked the historical timestep and control metric against pp. 95 and 101. Cannon's reproduced equations reduce to the article's frictionless pair. The page-705 photograph was unavailable during this pass, so the literal source transcription relies on the previous check.
 - The local companion checkout was at `33e1f7d7de5d687b2e76be3f9c40690b53bf2575` and its README contains the target `Reproduce Table 5` section. The web fetch of the pinned page did not resolve in this pass. Sources checked on 2026-11-30 are linked in [sources.md](sources.md).
 - After adding the indexed Wieland comparison, an independent solve of the coupled force and moment balances over 1,000 states with one to five poles reproduced the mapped accelerations within $3\times10^{-14}$ in SI units.
+
+## Top-Down Review (2026-12-06)
+
+The review at `9b15aa8` verified (48)–(51) against the combined horizontal balance and each pole's rotational balance about G, including the one-pole reduction and damping power. The seven findings were closed by `18f1a94`, which also contains the original plan in Git history.
+
+1. **Wheel inertia.** Section 5.1 includes wheel mass in $m_c$ and states that the recommended model neglects wheel spin inertia. Each passive wheel's spin inertia would otherwise add $I_w/r_w^2$ to the cart-acceleration denominator.
+2. **Coordinates relative to P.** Section 3.1 defines $x_{G/P}$ and $y_{G/P}$ before (1) and (2), with P as origin and the measurement directions parallel to the fixed XY axes. Section 3.2 uses those definitions to derive (7) and (8). The relative-position notation follows the convention in the dynamics notes checked on 2026-12-06. [MIT OpenCourseWare, Dynamics Lecture 7, p. 2](https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/2d73fa40b6226120aa190632c1c18a1d_MIT16_07F09_Lec07.pdf#page=2)
+3. **Swing clearance.** Section 2 assumes clearance throughout the swing and illustrates it with a side-mounted hinge. The track-contact check links back to that assumption. A 0.1 ms RK4 run with the Table 4 inputs reached the first downward crossing at about 0.479 s, with about 12.33 N of upward support required by (22).
+4. **Pivot-friction sign.** Section 3.7.3 shows the positive resisting moment for clockwise rotation and adds the signed $M_f$ to the moment sum before rearranging (34). For linear damping, the direct angular-acceleration contribution is $-b_p\dot\theta/(mr^2+J)$.
+5. **End hinge.** Sections 4 and 5 specify slender uniform rods hinged at one end, and Figures 1–4 show the centres of mass at the midpoints. Section 4 directs readers with an interior hinge to the general equations with the actual $r=PG$ and $J=mL^2/12$. The parallel-axis result and the one- and two-pole specializations were checked.
+6. **Euler and acceleration checkpoints.** Section 6.3 links the worked example to Table 4 and adds a tilted, moving pole. With $f=1$ N, $\dot x=0.2$ m/s, $\theta=\pi/6$, and $\dot\theta=0.5$ rad/s, the accelerations from (48) and (49) round to $0.640609$ m/s² and $6.502825$ rad/s². The unrounded results satisfy both balances to within $10^{-12}$ in SI units.
+7. **Moment centre.** Section 3.5 connects the hinge-force cancellation in (12) to the choice of P, where the hinge force on the pole has zero moment. The pivot-shift proof explicitly uses $\mathbf F_{\mathrm{net},\mathrm{pole}}+\mathbf F_G^i=0$. Figure 3's signs were checked against the SVG, and (18) was recovered from the balance about G for a nonzero cart acceleration. [Moment and force resultants in Engineering Statics](https://engineeringstatics.org/statically-equivalent-systems.html)
+
+The review reproduced the Table 5 passing counts of 168 for RK4, 1,053 for Heun's method, and 1,203,384 for Euler. The adjacent coarser failures and the passing counts held with a 5 µs RK4 reference. The SVG geometry and captions were inspected. Chrome stopped the fresh browser preview at file URL verification.
 
 ## Resume
 
