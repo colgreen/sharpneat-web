@@ -556,9 +556,9 @@
             points in the opposite direction, clockwise (negative) in this example.</li>
     </ul>
     <p>
-        We write $M_G$ for the moment of the inertial force about P. The part of this force along PG passes through P and has zero
-        moment. The calculation below shows how the cart's acceleration and G's tangential acceleration relative to P contribute
-        to $M_G$.
+        We write $M_G$ for the moment of the inertial force about P. The subscript G marks where the inertial force is represented.
+        The part of this force along PG passes through P and has zero moment. The calculation below shows how the cart's
+        acceleration and G's tangential acceleration relative to P contribute to $M_G$.
     </p>
     <p>
         To calculate the remaining moments, consider a planar position vector $\mathbf{r}=(r_x,r_y)$ from the pivot to the point where a
@@ -618,9 +618,9 @@
         </p>
         <p>
             The cross product is not <a href="https://en.wikipedia.org/wiki/Commutative_property">commutative</a>, so the operand order in
-            equation (13) matters. By the right-hand rule, a result directed into the page represents clockwise rotation and has a negative
-            z component under the conventions in table 1. As a check, a positive x component of $\mathbf{F}^i_G$ pushing an upright
-            pendulum to the right produces clockwise rotation and therefore a negative moment.
+            equation (13) matters. By the right-hand rule, a result directed into the page corresponds to a negative (clockwise) moment.
+            For an upright pole, G lies directly above P, so equation (13) gives $M_G=-r(\mathbf{F}^i_G)_x$, which is negative for a
+            rightward inertial-force component at G.
         </p>
     </blockquote>
     <br/>
@@ -995,15 +995,21 @@
 
     <h5>Wheel-Bearing Interpretation (Optional)</h5>
     <p>
-        A related velocity-proportional model treats cart-track resistance as rotational damping in the cart's wheel bearings:
+        Consider one undriven wheel of radius $r_w$ rolling without slipping. Its angular speed is $|\dot x|/r_w$, and
+        $b_w$ is its bearing damping coefficient, with units of moment per angular velocity. Dividing the magnitude of
+        the damping moment by $r_w$ gives the magnitude of the damping contribution to the horizontal force at the rim.
+        This contribution opposes the cart velocity:
     </p>
     <br/>
     $$ F_f = -b_w \frac{\dot x}{r_w^2} \tag{26-R}$$
     <br/>
     <p>
-        Here $b_w$ is a rotational damping coefficient for the wheel bearings, with units of moment per angular velocity. For a wheel
-        rolling without slipping, its angular speed is the cart speed divided by $r_w$. Dividing the magnitude of the damping moment
-        by $r_w$ gives the magnitude of the opposing horizontal force at the wheel rim.
+        For several wheels, the per-wheel coefficients $b_w/r_w^2$ add to give the bearing contribution to $b_c$ in (26).
+    </p>
+    <p>
+        A wheel with moment of inertia $I_w$ about its axle also needs a moment to change its spin. Its clockwise-positive
+        angular acceleration is $\ddot x/r_w$, and a leftward force at the track contact gives a clockwise moment.
+        This gives an additional horizontal rim force of $-I_w\ddot x/r_w^2$, which vanishes at constant speed.
     </p>
     <br/>
     <br/>
@@ -1534,6 +1540,22 @@
         remain valid algebraic relations but not an explicit evaluation sequence; the acceleration and friction equations must instead be
         solved together.
     </p>
+    <h4 id="multiplePoleTrackContact">Track Contact</h4>
+    <p>
+        The vertical balance in (22) extends to multiple poles by summing their vertical inertial-force contributions.
+        With $m_{\mathrm{tot}}=m_c+\sum_i m_i$ and each centre of mass's vertical acceleration from (8), the track reaction
+        required to keep the cart at a fixed height is:
+    </p>
+    <br/>
+    \begin{align*}
+        N_c &= m_{\mathrm{tot}}g + \sum_i m_i \ddot y_{G_i}, \\
+        \ddot y_{G_i} &= -r_i\left(\ddot\theta_i\sin\theta_i + \dot\theta_i^2\cos\theta_i\right).
+    \end{align*}
+    <br/>
+    <p>
+        For support from below, $N_c=0$ means the track carries no load. A negative result means the cart would lift off,
+        since maintaining its height would require a downward force.
+    </p>
     <br/>
     <br/>
 
@@ -1763,8 +1785,9 @@
 
     <p>
         The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
-        horizontal cart motion at a fixed height. For a cart supported from below, <a href="#trackContact">section 3.7.1</a>
-        explains how to check that the cart stays in contact. The following choices specify the pole inertia and friction.
+        horizontal cart motion at a fixed height. For a cart supported from below, use the track-contact check in
+        <a href="#trackContact">section 3.7.1 for one pole</a> or <a href="#multiplePoleTrackContact">section 3.8 for multiple poles</a>.
+        The following choices specify the pole inertia and friction.
     </p>
 
     <b>Rotational Inertia</b>
@@ -1798,6 +1821,7 @@
     <br/>
 
     <p>
+        When $\dot\theta$ is positive, the pole rotates clockwise, so the opposing damping moment is anticlockwise and therefore also positive.
         Use nonnegative damping coefficients for the cart and for the pivot of each pole.
     </p>
     <p>
@@ -2074,14 +2098,16 @@
         In figure 6, the peaks fall in both runs, and Euler's peaks lag progressively farther behind RK4's.
     </p>
     <p>
-        We use the RK4 trajectory from figure 6 as a fixed reference. For Euler's method, Heun's second-order Runge-Kutta
-        method (RK2), and RK4, we search for a timestep that meets the pole-angle tolerance. Table 5 reports the timestep
-        found for each method.
+        We use the RK4 trajectory from figure 6 as a fixed reference. For each method, we aim to cover 15 seconds in as few
+        steps as possible while keeping the absolute pole-angle difference from the reference below 0.01 rad at the end of
+        every step. Table 5 reports the passing step count and corresponding timestep for Euler's method, Heun's method
+        (RK2), and RK4.
     </p>
     <br/>
 
     <blockquote style="padding:20px">
-        <span><b>Table 5. Timesteps found by the search that kept the pole-angle error below 0.01 radians (approx. 0.57°) at the end of every step</b></span>
+        <span><b>Table 5. Timesteps found by the search. At the end of every step, the pole angle differed by less than 0.01 rad
+            (about 0.57°) from the RK4 reference run with a 1 ms timestep.</b></span>
         <br/>
         <br/>
         <table class="tg" align="center">
@@ -2144,6 +2170,25 @@
             $\dot\theta_{i,n+1}=\dot\theta_{i,n}+\tau\ddot\theta_{i,n}$.</li><br/>
         <li>Replace the current state with all of the newly calculated timestep-$n+1$ values simultaneously, then begin the next timestep.</li><br/>
     </ol>
+    <h5 id="eulerExample">Worked Euler Step</h5>
+    <p>
+        Use the physical parameters from table 4. Start with the cart and upright pole at rest,
+        $(x_0,\dot x_0,\theta_0,\dot\theta_0)=(0,0,0,0)$. Apply a rightward force $f_0=1\,\mathrm{N}$ for one step of
+        duration $\tau=0.01\,\mathrm{s}$. With $\sin\theta_0=0$, $\cos\theta_0=1$, and both velocities zero, evaluating
+        (48) and then (49) gives:
+    </p>
+    \begin{align*}
+        \ddot x_0 &= \frac{f_0}{m_c+m/4} \approx +0.975610\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta_0 &= -\frac{3\ddot x_0}{4r} \approx -1.463415\,\mathrm{rad/s^2}.
+    \end{align*}
+    <p>
+        The saved velocities are both zero, so $x_1=0$ and $\theta_1=0$. The new velocities are:
+    </p>
+    \begin{align*}
+        \dot x_1 &= \tau\ddot x_0 \approx +0.00975610\,\mathrm{m/s}, \\[1ex]
+        \dot\theta_1 &= \tau\ddot\theta_0 \approx -0.01463415\,\mathrm{rad/s}.
+    \end{align*}
+
     <h4>Runge-Kutta Updates</h4>
     <p>
         Write the cart and pole positions and velocities together as a state vector
@@ -2756,11 +2801,11 @@
     <br/>
 
     <blockquote style="background-color:eeeeee; padding:20px">
-        <span><b>Wieland source values and notation mapping</b></span>
+        <span><b>Wieland's single-pole values and notation mapping</b></span>
         <table class="notationTable">
             <tr><th>Wieland source symbol and value</th><th>This paper</th><th>Meaning or mapping</th></tr>
-            <tr><td>$x\in[-2.4,2.4] \,\mathrm{m}$</td><td>$x$</td><td>Cart position.</td></tr>
-            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical. Figure 1 of [5] shows the upright reference.</td></tr>
+            <tr><td>$x\in[-2.4,2.4] \,\mathrm{m}$</td><td>$x$</td><td>Cart position. The range gives the track limits in the control experiments.</td></tr>
+            <tr><td>$\theta\in[-15^\circ,15^\circ]$</td><td>$\theta$</td><td>Pole angle from vertical. The range gives the angle limits in the control experiments. Figure 1 of [5] shows the upright reference.</td></tr>
             <tr><td>$F\in[-10,10] \,\mathrm{N}$</td><td>$f$</td><td>Applied horizontal force.</td></tr>
             <tr><td>$l=0.5 \,\mathrm{m}$</td><td>$r$</td><td>Half the pole length in [5]. In the equations, it is the distance from the pivot to the pole's centre of mass.</td></tr>
             <tr><td>$M=1.0 \,\mathrm{kg}$</td><td>$m_c$</td><td>Cart mass.</td></tr>
@@ -2851,6 +2896,38 @@
 
     <p>
         With the same substitution $g_W=-g$, equation (E2) is the uniform-pole angular-acceleration equation (44).
+    </p>
+    <br/>
+    <b id="wielandMultiplePoles">Multiple Poles</b>
+    <p>
+        Apply the table mappings to Wieland's equations (11) and (12) for separate poles [5, p. 100], using $l_i\mapsto r_i$
+        and $g_W=-g$. The source terms $-\mu_c\sgn(\dot x)$ and $\mu_{p,i}\dot\theta_i$ become $F_f$ and $M_{f,i}$.
+        With the superscript $\mathrm{W}$ identifying Wieland's mapped quantities, the effective force and mass are:
+    </p>
+    \begin{align*}
+        \tilde F_i^{\mathrm{W}} &= m_i r_i\dot\theta_i^2\sin\theta_i
+            -\frac{3}{4}m_i g\sin\theta_i\cos\theta_i + \frac{3M_{f,i}\cos\theta_i}{4r_i}, \\[2ex]
+        \tilde m_i^{\mathrm{W}} &= m_i\left(1-\frac{3}{4}\cos^2\theta_i\right).
+    \end{align*}
+    <p>
+        With these definitions, Wieland's equations become:
+    </p>
+    \begin{align*}
+        \ddot x &= \frac{f+F_f+\sum_i\tilde F_i^{\mathrm{W}}}{m_c+\sum_i\tilde m_i^{\mathrm{W}}}, \\[2ex]
+        \ddot\theta_i &= \frac{g\sin\theta_i-\ddot x\cos\theta_i-\cfrac{M_{f,i}}{m_i r_i}}{\frac{4}{3}r_i}.
+    \end{align*}
+    <p>
+        Expanding the sums in the cart equation gives (46), and the angular equation is (47). For $N=1$, these reduce
+        to (E1) and (E2) with $g_W=-g$.
+    </p>
+    <p>
+        In section 3.8, $\tilde{F_i}$ is the horizontal inertial force of pole $i$. Substituting (47) into (36) gives:
+    </p>
+    $$ \tilde{F_i} = \tilde F_i^{\mathrm{W}}-\tilde m_i^{\mathrm{W}}\ddot x. $$
+    <p>
+        In the cart balance, moving the term in $\ddot x$ to the left adds $\tilde m_i^{\mathrm{W}}$ to the coefficient
+        of $\ddot x$ and leaves $\tilde F_i^{\mathrm{W}}$ in the numerator. For an upright pole with zero angular velocity,
+        $\tilde F_i^{\mathrm{W}}=0$ and $\tilde m_i^{\mathrm{W}}=m_i/4$, giving $\tilde{F_i}=-m_i\ddot x/4$.
     </p>
     <br/>
     <br/>

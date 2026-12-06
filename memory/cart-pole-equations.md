@@ -1,6 +1,6 @@
 # Cart-Pole Equations Article
 
-Last updated: 2026-07-22
+Last updated: 2026-11-30
 
 ## Current Status
 
@@ -179,6 +179,30 @@ Last updated: 2026-07-22
 - Stay close to the article's established section structure and wording.
 - Grammar and readability improvements are welcome; avoid broad redesign or restructuring unless required for correctness or genuine clarity.
 - Preserve the static HTML/CSS approach and avoid unrelated worktree changes.
+
+## Fresh Top-Down Review at `f0d3d5d` (2026-11-30)
+
+- Baseline `f0d3d5ddae26e2dd4f707ca3f3820c2e33aba3ba`, branch `task/cart-pole-derivation-review`. Git status showed a clean worktree before review. Read the article and inspected its figure geometry before opening the detailed review records.
+- Overall, the route from geometry through the two balances to cart-first evaluation and integration works for the intended reader. No error was found in equations (48)–(51) for the stated ideal model. The main instructional difficulty is following the moment balance from G to the moving pivot P.
+
+All seven findings were completed in the series ending at `9aa2526`. The findings below are in their original review order.
+
+1. **Interpret the moment balance about P.** In §2.1, Figure 3 and §3.5, explain the purpose of using two balances and spell out which moments vanish about G and which change about P. The sign check after (14) attributes rotation to an inertial term, and the subscript G on `M_G` could be mistaken for the point about which that moment is taken. Check that a reader can reproduce the three signed terms of (17) from the figure and identify the actual force that gives the moment about G.
+2. **Extend the track-contact check to multiple poles.** The §5.1 link leads to the single-pole (22). Give the indexed form `N_c = m_tot g + Σ m_i a_Gi,y` and keep the upward-only support criterion. It reduces to (22) for one pole. With a 1 kg cart and two 1 kg upright poles at `r_i=0.5 m`, `g=9.8 m/s²`, and `ω_i²=30 s⁻²`, each one-pole case calls for `+4.6 N`, while the two-pole case calls for `−0.6 N`.
+3. **Put the damping sign on the main route.** The §1 jump to §3.7.3 bypasses the sign explanation in §3.7.2, and the positive sign in (32) is easy to misread in §5.1. Explain in place that a clockwise-positive angular velocity gives an anticlockwise-positive resisting moment. Check a nonzero angular velocity of each sign and verify nonpositive damping power.
+4. **Give one implementation checkpoint.** At §6.3, one Euler step using Table 4 parameters with the cart and pole at rest, the pole upright, `f=1 N` and `τ=0.01 s` checks both acceleration signs and the saved-state update. The accelerations are `+0.975610 m/s²` and `−1.463415 rad/s²`. Position and angle stay zero for that Euler step, while their rates become `+0.00975610 m/s` and `−0.01463415 rad/s`.
+5. **Qualify the wheel model.** For §3.7.1 equation (26-R), `b_w/r_w²` is an equivalent translational damping coefficient, or the rim-force relation with negligible wheel spin inertia. A passive wheel with finite spin inertia `I_w` also needs a rim force `−I_w ẍ/r_w²` to change its angular speed. Check the zero-damping accelerating case and the constant-speed case. Define `r_w` as the wheel radius and say whether the coefficient describes one wheel or the aggregate.
+6. **Distinguish Wieland's effective force from the inertial term in §3.8.** Source equations (11)–(12) afford a short indexed check of (46)–(47) and the friction model comparison. Wieland's `F̃_i` and the local inertial-force term in (36) differ by `−m̃_i ẍ` when writing the local term in Wieland's notation. With an upright pole at rest, the source effective force is zero while the local term is `−m_i ẍ/4` for a uniform pole. Mark Wieland's tabulated ranges as control-experiment limits.
+7. **Put the sampled reference comparison in Table 5 itself.** The surrounding text and conclusions already limit the claim to the stated experiment. Identify the measured quantity in the table as maximum sampled angle difference against the RK4 reference, so the table can be read on its own.
+
+Checks performed:
+
+- Reconstructed the pole force and real-moment balances about G and the combined horizontal balance. Checked dimensions, signs, the single-pole reduction, point-mass and uniform-rod inertia, the horizontal-pole case, and upright/downward rest. Numerical checks for 1,000 states with one to four poles gave force, moment, and power residuals below `3.1e-14` in SI units. With zero applied force the damping power is `−b_c ẋ² − Σ b_p,i θ̇_i²`.
+- Followed the advertised reading routes and verified 44 internal fragment links, no duplicate target IDs, and main equation tags (1)–(51). Inspected Figures 1–4 through their SVG coordinates, arrows and captions and viewed the two plotted PNGs.
+- Independently reproduced the Table 5 passing counts `168`, `1053`, and `1203384` and their adjacent coarser failures. A 5 microsecond RK4 reference differed by about `7.34e-11 rad` at the shared grid points. Repeating all six comparisons using the finer grid and interpolation preserved their pass/fail outcomes. Figure 5 energy gains were `0.133487 J` and `0.439176 J`. Verified §6.4 with the existing companion analysis binary. No claim was checked for unsampled times, other state variables, or other control experiments.
+- Checked Barto's equations and values against the 1983 IEEE scan and the gravity correction against the authors' retrospective. Checked Wieland's notation, parameters and both equation pairs against pp. 91 and 100 of the primary chapter and checked the historical timestep and control metric against pp. 95 and 101. Cannon's reproduced equations reduce to the article's frictionless pair. The page-705 photograph was unavailable during this pass, so the literal source transcription relies on the previous check.
+- The local companion checkout was at `33e1f7d7de5d687b2e76be3f9c40690b53bf2575` and its README contains the target `Reproduce Table 5` section. The web fetch of the pinned page did not resolve in this pass. Sources checked on 2026-11-30 are linked in [sources.md](sources.md).
+- After adding the indexed Wieland comparison, an independent solve of the coupled force and moment balances over 1,000 states with one to five poles reproduced the mapped accelerations within $3\times10^{-14}$ in SI units.
 
 ## Resume
 
