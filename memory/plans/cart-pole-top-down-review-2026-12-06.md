@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–6 are complete. Finding 7 is open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
+- All seven findings are complete.
 
 ## Findings in work order
 
@@ -78,7 +78,9 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 **Proposed correction.** At the start of §3.5, connect the two balances. The hinge forces cancel in the combined horizontal balance, and the hinge force on the pole has zero moment about P. In the pivot-shift argument, use the already-defined $\mathbf F_{\mathrm{net},\mathrm{pole}}+\mathbf F_G^i=0$ to show explicitly why the added moments cancel.
 
-**Verification.** Use Figure 3 to identify the moments that vanish about G and about P. Before reading (13)–(16), a reader should be able to predict the clockwise weight moment, the anticlockwise moment of the inertial force, and the clockwise body inertial moment in (17) for the illustrated case.
+**Resolution (2026-12-12).** Section 3.5 connects the cancellation of the hinge forces in (12) to the choice of P for the pole's moment balance. It explains that the two equations can be solved without calculating the hinge force. The shift argument uses $[\overrightarrow{PG}\times(\mathbf F_{\mathrm{net},\mathrm{pole}}+\mathbf F_G^i)]_z=0$ and links to the dynamic-equilibrium force balance in §2.1. Appendix A uses $\sum\mathbf F$ for the ordinary applied forces alone. [Moment and force resultants in Engineering Statics](https://engineeringstatics.org/statically-equivalent-systems.html)
+
+**Verification.** The Figure 3 geometry gives zero weight and inertial-force moments about G and zero hinge-force moment about P. About P, the illustrated weight acts clockwise and the inertial force acts anticlockwise. The clockwise body inertial moment opposes the illustrated anticlockwise angular acceleration. With $\ddot x=9$ m/s² and a tilted, moving pole, solving the Newtonian moment balance about G gives a residual below $10^{-16}$ N·m in (18). Checked the section's fragment links and equation tags (13)–(18).
 
 ## Checks completed during review
 
@@ -88,4 +90,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Findings 1–6 are complete. Discuss Finding 7 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
+The 6 December review is complete. [Project summary](../summary.md) · [Memory map](../map.md)

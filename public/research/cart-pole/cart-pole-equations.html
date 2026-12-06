@@ -551,13 +551,14 @@
 
     <h3>3.5 Moments About Pivot P</h3>
     <p>
-        Here we take moments about P. The cart's force on the pole acts at P, so its moment about P is zero. The caption of
-        <a href="#poleForces">figure 3</a> takes moments about G. The force's line of action passes below G in the figure,
-        so the force has a moment about G.
-        Section 3.7.2 considers the separate moment due to pivot friction.
+        In equation (12), we considered the cart and pole together, so the two hinge forces cancelled. Here we consider
+        the pole alone. The cart's force on the pole acts through P, so its moment about P is zero. Taking moments about P
+        therefore gives us a second equation for $\ddot x$ and $\ddot\theta$ without having to calculate the hinge force.
+        <a href="#pivotFrictionModels">Section 3.7.2</a> considers the separate moment due to pivot friction.
     </p>
     <p>
-        Figure 3 shows the three contributions that remain in the moment balance about P.
+        The caption of <a href="#poleForces">figure 3</a> describes the moments about G. The same diagram shows the three
+        contributions to the moment balance about P.
     </p>
     <ul>
         <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
@@ -584,9 +585,13 @@
     </p>
     <p>
         Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
-        position vector. The extra moments therefore add up to $[\overrightarrow{PG}\times\sum\mathbf{F}]_z$.
-        The force sum includes the pole's inertial force and is zero in dynamic equilibrium, so the extra moments cancel.
+        position vector. In the dynamic-equilibrium force balance from <a href="#mechanics">section 2.1</a>, the net external
+        force and the inertial force sum to zero. The changes in the force moments therefore cancel.
+    </p>
+    $$ [\overrightarrow{PG}\times(\mathbf{F}_{\mathrm{net},\mathrm{pole}}+\mathbf{F}_G^i)]_z=0 $$
+    <p>
         The separate body inertial moment $M_{\mathrm{body}}$ has no associated net force, so its value is the same about either point.
+        The moment balance therefore holds about P even when P accelerates.
     </p>
     <p>
         The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
