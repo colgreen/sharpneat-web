@@ -8,7 +8,7 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 - Reviewed on 2026-12-06 at worktree revision `9b15aa8`, with the article last changed in `9aa2526`. The worktree was clean during the review. The assessment was formed before consulting the detailed records of earlier reviews. [Reviewed article](../../public/research/cart-pole/cart-pole-equations.html)
 - Assume basic algebra, calculus, trigonometry, and summation notation, with little prior mechanics. Preserve the clockwise-positive angular coordinate, anticlockwise-positive moments, and cart-first evaluation sequence.
-- Findings 1–5 are complete. Findings 6 and 7 are open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
+- Findings 1–6 are complete. Finding 7 is open for discussion. The order below starts with local clarifications, then moves to changes that reach several sections or need a worked check. Discuss each open finding before editing the article.
 
 ## Findings in work order
 
@@ -64,11 +64,13 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ### Finding 6. Make the Euler checkpoint usable from the advertised route
 
-**Location and consequence.** The worked step in §6.3 refers to Table 4, which the reading route in §1 skips. The upright, stationary example checks acceleration signs and the use of saved velocities, but gravity and both damping terms vanish at that state. [§6.2 and Table 4](../../public/research/cart-pole/cart-pole-equations.html#integration) · [Worked Euler step](../../public/research/cart-pole/cart-pole-equations.html#eulerExample)
+**Location and consequence.** The worked step in §6.3 refers to Table 4, which the reading route in §1 skips. The upright, stationary example checks acceleration signs and the use of saved velocities, but gravity and both damping terms vanish at that state. [Table 4](../../public/research/cart-pole/cart-pole-equations.html#experimentParameters) · [Worked Euler step](../../public/research/cart-pole/cart-pole-equations.html#eulerExample)
 
 **Proposed correction.** Give the worked example a direct link to Table 4 and add a compact checkpoint for a tilted, moving pole. Keep the upright example for the Euler update.
 
-**Verification.** Use the Table 4 parameters with $f=1$ N, $\dot x=0.2$ m/s, $\theta=\pi/6$, and $\dot\theta=0.5$ rad/s. Equations (48) and (49) give $\ddot x\approx0.640609$ m/s² and $\ddot\theta\approx6.502825$ rad/s². Check that a reader arriving directly from §5.2 can find all the inputs.
+**Resolution (2026-12-06).** The worked Euler step in §6.3 links directly to Table 4 for the model parameters. A second example uses a tilted, moving pole to check the accelerations with gravity and both damping terms active.
+
+**Verification.** The §5.2 link leads to §6.3, where the examples supply the state and force and link to the parameter values. With $f=1$ N, $\dot x=0.2$ m/s, $\theta=\pi/6$, and $\dot\theta=0.5$ rad/s, equations (48) and (49) give $\ddot x\approx0.640609$ m/s² and $\ddot\theta\approx6.502825$ rad/s². Substituting the unrounded values into the horizontal and angular balances gives residuals below $10^{-12}$ in SI units. The upright Euler calculation also reproduces the displayed next state.
 
 ### Finding 7. Explain why the moment balance moves from G to P
 
@@ -86,4 +88,4 @@ The single-pole route gives a motivated sixth-form maths student a workable sequ
 
 ## Resume
 
-Findings 1–5 are complete. Discuss Finding 6 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)
+Findings 1–6 are complete. Discuss Finding 7 when resuming the review. [Project summary](../summary.md) · [Memory map](../map.md)

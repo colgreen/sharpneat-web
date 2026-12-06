@@ -2053,7 +2053,7 @@
         physical parameters and nonzero initial state value are as follows:
     </p>
     <br/>
-    <blockquote style="background-color:eeeeee; padding:20px">
+    <blockquote id="experimentParameters" style="background-color:eeeeee; padding:20px">
         <span><b>Table 4: Physical parameters and nonzero initial state value for the numerical integration experiments</b></span>
         <br/>
         <table class="notationTable">
@@ -2197,7 +2197,7 @@
     </ol>
     <h5 id="eulerExample">Worked Euler Step</h5>
     <p>
-        Use the physical parameters from table 4. Start with the cart and upright pole at rest,
+        Use the physical parameters from <a href="#experimentParameters">table 4</a>. Start with the cart and upright pole at rest,
         $(x_0,\dot x_0,\theta_0,\dot\theta_0)=(0,0,0,0)$. Apply a rightward force $f_0=1\,\mathrm{N}$ for one step of
         duration $\tau=0.01\,\mathrm{s}$. With $\sin\theta_0=0$, $\cos\theta_0=1$, and both velocities zero, evaluating
         (48) and then (49) gives:
@@ -2212,6 +2212,17 @@
     \begin{align*}
         \dot x_1 &= \tau\ddot x_0 \approx +0.00975610\,\mathrm{m/s}, \\[1ex]
         \dot\theta_1 &= \tau\ddot\theta_0 \approx -0.01463415\,\mathrm{rad/s}.
+    \end{align*}
+
+    <h5>Acceleration Check for a Moving Pole</h5>
+    <p>
+        Use the same physical parameters with $f=1\,\mathrm{N}$, $\dot x=0.2\,\mathrm{m/s}$, $\theta=\pi/6$,
+        and $\dot\theta=0.5\,\mathrm{rad/s}$. In this state, gravity and both damping terms contribute to the accelerations.
+        Calculate $\ddot x$ from (48) and substitute it into (49).
+    </p>
+    \begin{align*}
+        \ddot x &\approx +0.640609\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta &\approx +6.502825\,\mathrm{rad/s^2}.
     \end{align*}
 
     <h4>Runge-Kutta Updates</h4>
