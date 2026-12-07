@@ -2242,9 +2242,9 @@
         For a different simulation, repeat the run with a smaller timestep and compare the quantities you need at the same times.
     </p>
     <p>
-        Use the same applied force $f_n$ throughout timestep $n$, including every Runge-Kutta stage.
-        The companion implementation [6] takes one force value per timestep. If a controller chooses the force from the
-        current state, keep its update times fixed when checking the timestep. For example, if the controller updates
+        The companion implementation [6] accepts one force value per timestep. This suits a controller that holds
+        each chosen force until its next update. End a step at each controller update and keep the update times fixed
+        when checking the timestep. For example, if the controller updates
         every 20 ms, reducing the integration step from 20 ms to 10 ms means using each chosen force for two steps.
         A difference in the simulated state can change the controller's next choice. To compare the two timesteps
         with identical input, record the forces from the first run and replay them at the same times in the second.
@@ -2297,8 +2297,8 @@
 
     <h4>Runge-Kutta Updates</h4>
     <p>
-        For one pole the state is $\mathbf{s}=(x,\dot x,\theta,\dot\theta)$. Given a trial state and the step's force $f_n$,
-        the derivative function returns $\mathbf{D}(\mathbf{s},f_n)=(\dot x,\ddot x,\dot\theta,\ddot\theta)$.
+        For one pole the state is $\mathbf{s}=(x,\dot x,\theta,\dot\theta)$. Given a trial state and the applied force $f$
+        at that stage, the derivative function returns $\mathbf{D}(\mathbf{s},f)=(\dot x,\ddot x,\dot\theta,\ddot\theta)$.
         Calculate $\ddot x$ from (48), then use it in (49) to calculate $\ddot\theta$ at that same trial state.
     </p>
     <p>
@@ -2310,6 +2310,13 @@
         Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
         state adds an increment to $\mathbf{s}_n$. Multiplying a derivative vector by a time interval gives that increment.
     </p>
+    <p>
+        For a prescribed force that varies continuously with time, the stage forces are $f_n=f(t_n)$ at the start,
+        $f_{\mathrm{mid}}=f(t_n+\tau/2)$ halfway through, and $f_{\mathrm{end}}=f(t_n+\tau)$ at the end.
+        Holding the starting value would approximate this force by a series
+        of constant values. For a controller that holds its force through the step, use
+        $f_{\mathrm{mid}}=f_{\mathrm{end}}=f_n$. A new command issued at the endpoint first applies in the next step.
+    </p>
 
     <h5>Heun's Method (RK2)</h5>
     <p>
@@ -2317,7 +2324,7 @@
         and at the trial state.
     </p>
     \begin{align*}
-        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_1,f_n) \\[1ex]
+        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_1,f_{\mathrm{end}}) \\[1ex]
         \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{2}(\mathbf{k}_1+\mathbf{k}_2).
     \end{align*}
 
@@ -2327,9 +2334,9 @@
         four derivatives to advance from the saved state.
     </p>
     \begin{align*}
-        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_1,f_n) \\[1ex]
-        \mathbf{k}_3 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_2,f_n) \\[1ex]
-        \mathbf{k}_4 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_3,f_n) \\[1ex]
+        \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_1,f_{\mathrm{mid}}) \\[1ex]
+        \mathbf{k}_3 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_2,f_{\mathrm{mid}}) \\[1ex]
+        \mathbf{k}_4 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_3,f_{\mathrm{end}}) \\[1ex]
         \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{6}(\mathbf{k}_1+2\mathbf{k}_2+2\mathbf{k}_3+\mathbf{k}_4).
     \end{align*}
     <br/>
