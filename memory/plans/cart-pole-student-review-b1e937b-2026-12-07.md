@@ -40,6 +40,8 @@ I found no error in the recommended equations (48)–(51) for the stated model. 
 
 ### 4. Introduce the balance symbols alongside the first force diagrams
 
+**Resolved 7 December 2026.** Section 2.1 introduces the track and hinge reactions beside Figure 2, with a key for the straight solid and dashed arrows. The definition of $J$, including its axis and units, accompanies the moment law. The discussion immediately above Figure 3 uses the solid arrows to find G's acceleration, and the caption explains the moment signs. Checked the reading order and the SVG arrows using right and up as positive. The Figure 2 hinge pair has components proportional to $(46,18)$ and $(-46,-18)$. In Figure 3 the hinge force and weight sum to $(46,-46)$ on the drawing scale, opposite to the dashed arrow $(-46,46)$. All 59 internal links resolve and all 121 displayed expressions match the previous revision.
+
 **Medium · §2 Table 1 and §2.1 Figures 2–3.** Table 1 works well for reading Figure 1, particularly $r=L/2$, the angle landmarks and the dot notation. It also asks the reader to interpret $\mathbf N_P$, $\mathbf F_G^i$ and $M_{\mathrm{body}}$ before seeing an isolated pole or learning why an inertial term is drawn. Section 2.1 then refers to the figures across several paragraphs before displaying them. On the first pass the student has to look ahead to match the arrows, then back to follow the argument.
 
 **Correction.** Keep the geometry, motion and sign conventions with Figure 1. Introduce the reaction and inertial quantities at their existing explanations in §2.1. Bring Figure 2 next to the combined-force discussion, with a short solid/dashed arrow key there. Keep Figure 3 beside the explanation of the pole’s force and moment signs.

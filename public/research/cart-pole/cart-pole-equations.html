@@ -199,12 +199,6 @@
             <tr><td>$\ddot x_G, \ddot y_G$ &nbsp;</td><td>Horizontal and vertical components of G's acceleration relative to the track.</td></tr>
             <tr><td>$m_c$ &nbsp;</td><td>Total mass of the cart, including any wheels.</td></tr>
             <tr><td>$m_{\mathrm{tot}}$ &nbsp;</td><td>Total mass of the cart-pole system. For one pole, $m_{\mathrm{tot}}=m_c+m$; for multiple poles, $m_{\mathrm{tot}}=m_c+\sum_i m_i$.</td></tr>
-            <tr><td>$J$ &nbsp;</td><td>The pole's mass moment of inertia about the axis through G perpendicular to the $xy$ plane,
-                in kg m<sup>2</sup>. For an ideal point-mass pendulum, $J=0$.</td></tr>
-            <tr><td>$N_c$</td><td>Total upward support force exerted by the track on the cart.</td></tr>
-            <tr><td>$\mathbf{N}_P$</td><td>Force exerted by the pole on the cart at P. The cart exerts $-\mathbf{N}_P$ on the pole.</td></tr>
-            <tr><td>$\mathbf{F}^i_G$</td><td>Pole's inertial force at G, equal to $-m\mathbf{a}_G$, where $\mathbf{a}_G$ is G's acceleration relative to the track.</td></tr>
-            <tr><td>$M_{\mathrm{body}}$</td><td>Body inertial moment of the pole, $J\ddot\theta$, shown by the dashed curved arrow in figure 3.</td></tr>
         </table>       
         <br/>
         <br/>
@@ -215,7 +209,7 @@
             <tr><td>A positive vertical force represents a push upwards.</td></tr>
             <tr><td>Clockwise is positive for the pole's angle $\theta$, angular velocity $\dot\theta$, and angular acceleration $\ddot\theta$.</td></tr>
             <tr><td>A moment (torque) is the turning effect of a force about a point or axis. Anticlockwise moments are positive.
-                <a href="#momentsAboutP">Section 3.5</a> uses these signs to derive the body inertial moment.
+                <a href="#momentsAboutP">Section 3.5</a> uses these signs in the moment balance about P.
                 <a href="#appendixB">Appendix B</a> relates angular velocity and acceleration to their right-hand-rule vectors.</td></tr>
         </table>
     </blockquote>
@@ -231,10 +225,24 @@
     <p>
         Newton's third law says that the cart and pole exert equal and opposite forces on each other at pivot P. We write
         the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. Both forces
-        at P are internal to the combined system and cancel in figure 2. When we isolate the pole on its own, as in
-        <a href="#poleForces">figure 3</a>, the external forces on the pole are its weight $mg$ at G and the cart's
-        force $-\mathbf{N}_P$ at P. Their vector sum is $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$, where
-        $m$ is the pole's mass and $\mathbf{a}_G$ is the acceleration of its centre of mass G relative to the track.
+        at P are internal to the combined system and cancel when we add the forces. The inset in figure 2 shows this pair.
+        The straight solid arrows show the forces exerted on the cart and pole. Each dashed arrow shows an <i>inertial force</i>,
+        equal to minus the body's mass times the acceleration of its centre of mass.
+    </p>
+
+    <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
+        <br/>
+        <img src="cart-pole-combined-forces.svg" alt="The dashed system boundary encloses the cart and pole. Solid arrows show the applied force, upward track reaction and both downward weights. Dashed arrows show the cart and pole inertial forces. The pole's weight and inertial force act at its midpoint G. An inset at P shows equal and opposite internal reactions that cancel." />
+        <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ represents the total track reaction
+            supporting the cart (drawn schematically under one wheel), and $-m_c\ddot x$ is the cart's inertial force
+            opposing a rightward acceleration $\ddot x&gt;0$. At G the solid arrow shows the pole's weight and the dashed
+            arrow its inertial force $\mathbf{F}^i_G$.</figcaption>
+    </figure>
+
+    <p>
+        When we consider the pole alone, the external forces on it are its weight $mg$ at G and the cart's force
+        $-\mathbf{N}_P$ at P. By Newton's second law their vector sum is $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$,
+        where $\mathbf{a}_G$ is the acceleration of G relative to the track.
     </p>
 
     <h4>Moments and angular acceleration</h4>
@@ -247,7 +255,8 @@
     </p>
     <p>
         The pole's <i>moment of inertia</i> $J$ measures how much moment is needed for a given angular acceleration
-        about G. For a given mass, spreading it farther from G increases $J$. Moments are positive anticlockwise, while
+        about the axis through G perpendicular to the $xy$ plane. Its units are kg m<sup>2</sup>. For a point mass at G, $J=0$.
+        For a given mass, spreading it farther from G increases $J$. Moments are positive anticlockwise, while
         $\ddot\theta$ is positive clockwise. Newton's second law for rotation therefore gives the net external moment
         about G as
     </p>
@@ -264,48 +273,35 @@
     </p>
     $$ \mathbf{F}_{\mathrm{net},\mathrm{pole}}-m\mathbf{a}_G=0 $$
     <p>
-        In d'Alembert's method, $\mathbf{F}^i_G=-m\mathbf{a}_G$ is called the <i>inertial force</i> and is drawn at G.
-        Because the cart moves only horizontally with acceleration $\ddot x$, its inertial force is $-m_c\ddot x$
-        (pointing opposite to a positive rightward acceleration, as shown at C in figure 2).
+        In d'Alembert's method, the dashed arrow at G represents the term we have subtracted, the inertial force
+        $\mathbf{F}^i_G=-m\mathbf{a}_G$.
     </p>
     <p>
         To write the moment balance as a sum equal to zero, we add the <i>body inertial moment</i> $M_{\mathrm{body}}=J\ddot\theta$.
         It cancels the net external moment about G. Equation (16) derives the same expression from the vector form.
-        In figures 2 and 3, straight solid arrows show the applied push, the weights, and the track and pivot reactions.
-        Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
-        Figures 2 and 3 show one instant when the pole is tilted about 35° clockwise from upright and the cart is
-        accelerating to the right. In figure 3, the hinge-force arrow at P points up and to the right. Its vertical rise
+        <a href="#poleForces">Figure 3</a> shows the pole alone at the same instant as figure 2. The pole is tilted about
+        35° clockwise from upright and the cart is accelerating to the right. The hinge-force arrow at P points up and to the right. Its vertical rise
         is shorter than the downward weight arrow, so the net force on the pole points down and to the right.
         G therefore accelerates down and to the right relative to the track, and its inertial force
         $\mathbf{F}^i_G=-m\mathbf{a}_G$ points up and to the left. Even at this same angle, the vertical hinge force
         can be different because G's vertical acceleration also depends on the pole's angular speed and angular acceleration.
     </p>
-    <p>
-        Figure 3 shows the moments about G. In <a href="#momentsAboutP">section 3.5</a>, we use the same diagram
-        to take moments about P, where the cart's force on the pole has zero moment arm.
-    </p>
-
-    <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
-        <br/>
-        <img src="cart-pole-combined-forces.svg" alt="The dashed system boundary encloses the cart and pole. Solid arrows show the applied force, upward track reaction and both downward weights. Dashed arrows show the cart and pole inertial forces. The pole's weight and inertial force act at its midpoint G. An inset at P shows equal and opposite internal reactions that cancel." />
-        <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ represents the total track reaction
-            supporting the cart (drawn schematically under one wheel), and $-m_c\ddot x$ is the cart's inertial force
-            opposing a rightward acceleration $\ddot x&gt;0$. The pole's weight and inertial force act at its midpoint G.
-            The inset at P shows the two hinge forces that cancel in the combined balance.</figcaption>
-    </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
         <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with PG marked r. The cart pushes up and right at P. At the midpoint G, weight points down and the dashed inertial force points up and left. The solid curved arrow marks anticlockwise moments as positive. The dashed curved arrow shows the clockwise body inertial moment." />
-        <figcaption><b>Figure 3.</b><br/>Pole on its own. At the instant shown, the hinge force and weight together accelerate the centre of mass G
-            down and to the right. The dashed inertial force $\mathbf F^i_G$ points up and to the left. Both $\mathbf F^i_G$
-            and the weight $mg$ act through G, so their moments about G are zero. The cart's force
+        <figcaption><b>Figure 3.</b><br/>Moments about G for the isolated pole. The inertial force $\mathbf F^i_G$ and the weight $mg$
+            both act through G, so their moments about G are zero. The cart's force
             $-\mathbf N_P$ acts along a line that passes below G and gives an anticlockwise moment. The curved arrow marked
             $+$ shows that this moment is positive. The resulting angular acceleration is anticlockwise, so $\ddot\theta&lt;0$
             because $\theta$ increases clockwise. The dashed curved arrow shows the opposing clockwise body inertial moment,
             $M_{\mathrm{body}}=J\ddot\theta&lt;0$.</figcaption>
     </figure>
+    <p>
+        In <a href="#momentsAboutP">section 3.5</a>, we use the same diagram to take moments about P, where the cart's force
+        on the pole has zero moment arm.
+    </p>
 
     <br/>
     <br/>
@@ -2548,7 +2544,7 @@
     </p>
     <p>
         In this paper the z-axis points out of the page. Therefore a positive torque, i.e. a positive z-axis moment, is anticlockwise.
-        This is the convention used for the moment terms in table 1 and section 3.5. However, the pole angle $\theta$, angular velocity
+        This is the moment sign convention stated in table 1 and used in section 3.5. However, the pole angle $\theta$, angular velocity
         $\dot\theta$, and angular acceleration $\ddot\theta$ are defined as positive in the clockwise direction. This deliberate difference
         means that their corresponding vectors point along the negative z-axis when the scalar values are positive:
     </p>
