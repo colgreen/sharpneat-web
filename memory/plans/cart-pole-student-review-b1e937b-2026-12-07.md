@@ -30,6 +30,8 @@ I found no error in the recommended equations (48)–(51) for the stated model. 
 
 ### 3. State what the total track reaction establishes
 
+**Resolved 7 December 2026.** The note beside (22) uses two wheels to show how one wheel can unload while the total track reaction stays positive. The multiple-pole note links to the example, and §5.1 identifies the additional cart moment balance needed for individual wheel loads. With the contacts 0.40 m apart, the example gives $R_L+R_R=10$ N and $0.20\,\mathrm{m}\,(R_R-R_L)=M$, where $M$ is the required anticlockwise support moment. At $M=2$ N m the left and right loads are 0 and 10 N. At $M=2.4$ N m the required loads would be −1 and 11 N, which support from below cannot supply.
+
 **Medium · §2, Figure 2, §3.7.1 (22), §3.8 “Track Contact” and §5.1.** Figure 2 correctly labels the arrow under one wheel as the *total* support force. The contact checks correctly explain what a negative total means. A student applying §5.1 to an unguided two-wheel cart could still take a positive total as proof that both wheels remain loaded. The model prescribes a fixed cart orientation and computes only the sum of the support reactions.
 
 **Correction.** Put the limit of the check next to (22) and carry it into the multiple-pole contact note. A nonnegative total is necessary for support from below. Establishing that each wheel stays loaded would also require the distribution of reactions from a cart moment balance and the support geometry.

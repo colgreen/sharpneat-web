@@ -966,10 +966,19 @@
     <br/>
     <blockquote id="trackContact" style="background-color:eeeeee; padding: 14px">
         <p>
-            Equation (22) below gives the vertical force required to keep the cart at a fixed height. For a cart supported
-            from below, $N_c=0$ means the track carries no load. A negative result calls for a downward force, so a cart
-            supported only from below would lift off. The pole's swing clearance depends on the geometry of the apparatus
-            (see <a href="#physicalModel">section 2</a>).
+            Equation (22) gives the total vertical force $N_c$ required from the track to keep the cart at a fixed height.
+            For support from below, $N_c$ must be nonnegative. At $N_c=0$ the track carries no load. A negative result would
+            require a downward pull, so support from below cannot maintain the assumed motion.
+        </p>
+        <p>
+            To find how two wheels share a positive total, we also need their contact positions and a moment balance for
+            the cart. For example, suppose the contacts are 0.40 m apart and must supply 10 N in total. If the required
+            support moment about their midpoint is 2 N m anticlockwise, the right wheel must carry all 10 N
+            ($0.20\,\mathrm{m}\times 10\,\mathrm{N}=2\,\mathrm{N\,m}$). Shifting any of that load to the left wheel would
+            reduce the moment. The left wheel is therefore unloaded even though $N_c&gt;0$.
+        </p>
+        <p>
+            The pole's swing clearance depends on the geometry of the apparatus (see <a href="#physicalModel">section 2</a>).
         </p>
     </blockquote>    
     <br/>
@@ -1641,8 +1650,9 @@
     \end{align*}
     <br/>
     <p>
-        For support from below, $N_c=0$ means the track carries no load. A negative result means the cart would lift off,
-        since maintaining its height would require a downward force.
+        For support from below, this total must be nonnegative. At zero the track carries no load, and a negative result
+        would require a downward force. Even with a positive total, one wheel may be unloaded. The
+        <a href="#trackContact">two-wheel example in section 3.7.1</a> shows how the cart's moment balance determines the load on each wheel.
     </p>
     <br/>
     <br/>
@@ -1870,8 +1880,9 @@
     <p>
         The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
         horizontal cart motion at a fixed height. For a cart supported from below, first calculate the cart and pole accelerations
-        using (48)–(49) for one pole or (50)–(51) for multiple poles. Then evaluate the track reaction $N_c$ at the same state
+        using (48)–(49) for one pole or (50)–(51) for multiple poles. Then evaluate the total track reaction $N_c$ at the same state
         using the <a href="#trackContact">single-pole</a> or <a href="#multiplePoleTrackContact">multiple-pole</a> contact check.
+        Checking whether both wheels of an unguided cart remain loaded also requires a moment balance for the cart.
         The following choices specify how the model treats inertia and friction.
     </p>
 
