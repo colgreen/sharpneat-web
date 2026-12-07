@@ -219,15 +219,30 @@
     <h4>Forces on the whole system and on the pole</h4>
     <p>
         In <a href="#combinedForces">figure 2</a>, the dashed boundary encloses the combined cart and pole. The external
-        forces on this combined system are the applied horizontal push $f$, the cart's weight $m_c g$, the pole's
+        forces on this combined system are shown by solid arrows. They are the applied horizontal push $f$, the cart's weight $m_c g$, the pole's
         weight $mg$, and the total upward support force $N_c$ from the track.
     </p>
     <p>
         Newton's third law says that the cart and pole exert equal and opposite forces on each other at pivot P. We write
         the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. Both forces
         at P are internal to the combined system and cancel when we add the forces. The inset in figure 2 shows this pair.
-        The straight solid arrows show the forces exerted on the cart and pole. Each dashed arrow shows an <i>inertial force</i>,
-        equal to minus the body's mass times the acceleration of its centre of mass.
+    </p>
+    <p>
+        Now consider the pole alone. Its weight acts downwards at G, and the cart pushes on it at P. By Newton's second law,
+        the vector sum of these two forces is $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$, where $\mathbf{a}_G$
+        is G's acceleration relative to the track. In the inset, the hinge-force arrow $-\mathbf{N}_P$ points up and to the
+        right. Its vertical rise is shorter than the downward weight arrow at G. The net force therefore points down and
+        to the right, and G accelerates in that direction.
+    </p>
+    <p>
+        Subtracting $m\mathbf{a}_G$ from both sides of Newton's second law gives
+    </p>
+    $$ \mathbf{F}_{\mathrm{net},\mathrm{pole}}-m\mathbf{a}_G=0. $$
+    <p>
+        In d'Alembert's method we call the term $-m\mathbf{a}_G$ the <i>inertial force</i> and write it as
+        $\mathbf{F}^i_G$. Its dashed arrow at G points up and to the left, opposite to G's acceleration.
+        Adding this arrow to the two solid force arrows on the pole gives zero. This way of writing the equation
+        of motion is called <i>dynamic equilibrium</i>.
     </p>
 
     <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
@@ -240,9 +255,8 @@
     </figure>
 
     <p>
-        When we consider the pole alone, the external forces on it are its weight $mg$ at G and the cart's force
-        $-\mathbf{N}_P$ at P. By Newton's second law their vector sum is $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$,
-        where $\mathbf{a}_G$ is the acceleration of G relative to the track.
+        The directions shown are for one instant. Even at the same pole angle, the vertical hinge force can differ
+        because G's vertical acceleration also depends on the pole's angular speed and angular acceleration.
     </p>
 
     <h4>Moments and angular acceleration</h4>
@@ -267,26 +281,14 @@
         <a href="#poleInertia">Section 4.1</a> calculates $J$ for a uniform pole.
     </p>
 
-    <h4>Dynamic equilibrium</h4>
-    <p>
-        We can write the force equation as a sum equal to zero by subtracting $m\mathbf{a}_G$ from both sides.
-    </p>
-    $$ \mathbf{F}_{\mathrm{net},\mathrm{pole}}-m\mathbf{a}_G=0 $$
-    <p>
-        In d'Alembert's method, the dashed arrow at G represents the term we have subtracted, the inertial force
-        $\mathbf{F}^i_G=-m\mathbf{a}_G$.
-    </p>
+    <h4>Dynamic equilibrium for moments</h4>
     <p>
         To write the moment balance as a sum equal to zero, we add the <i>body inertial moment</i> $M_{\mathrm{body}}=J\ddot\theta$.
         It cancels the net external moment about G. Equation (16) derives the same expression from the vector form.
     </p>
     <p>
         <a href="#poleForces">Figure 3</a> shows the pole alone at the same instant as figure 2. The pole is tilted about
-        35° clockwise from upright and the cart is accelerating to the right. The hinge-force arrow at P points up and to the right. Its vertical rise
-        is shorter than the downward weight arrow, so the net force on the pole points down and to the right.
-        G therefore accelerates down and to the right relative to the track, and its inertial force
-        $\mathbf{F}^i_G=-m\mathbf{a}_G$ points up and to the left. Even at this same angle, the vertical hinge force
-        can be different because G's vertical acceleration also depends on the pole's angular speed and angular acceleration.
+        35° clockwise from upright and the cart is accelerating to the right. We now take moments about G.
     </p>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>

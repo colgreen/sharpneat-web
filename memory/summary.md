@@ -33,6 +33,8 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - The [sixth-form reader review](cart-pole-equations.md#sixth-form-reader-review-7-december-2026) closed on 7 December 2026 with all six findings resolved. The article now explains the force diagrams, moment notation, wheel loads and hinge forces where they enter the derivation. Section 6.3 gives the force at each integration stage and works through a full Heun step from Table 4.
 
+- Finding 1 from the [sixth-form reader review at `dcf0d30`](plans/cart-pole-reader-review-2026-12-07-dcf0d30.md) is complete. Section 2.1 uses Newton's second law and the solid arrows to establish G's acceleration before introducing the dashed inertial-force arrow. The directions were verified against Figures 2–3. Findings 2–6 remain open.
+
 ## How To Resume
 
 1. Read `AGENTS.md`.
