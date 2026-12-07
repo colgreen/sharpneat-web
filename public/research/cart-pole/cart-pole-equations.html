@@ -2236,12 +2236,15 @@
         For routine simulation, use classical Runge-Kutta (RK4) or Heun's method (RK2). In the unforced, damped single-pole
         experiment in section 6.2, Euler's method added energy at a timestep of 0.01 seconds. RK4 and RK2 both met the
         pole-angle tolerance in far fewer steps than Euler. See <a href="#timestepComparison">table 5</a> for the comparison.
-        For a different simulation, check the timestep by reducing it and comparing the results for the quantities you need.
+        For a different simulation, repeat the run with a smaller timestep and compare the quantities you need at the same times.
     </p>
     <p>
-        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step.
-        Use the chosen method to advance the state, then repeat from the new state with the next step's force.
-        The companion implementation [6] takes one force value per timestep.
+        Use the same applied force $f_n$ throughout timestep $n$, including every Runge-Kutta stage.
+        The companion implementation [6] takes one force value per timestep. If a controller chooses the force from the
+        current state, keep its update times fixed when checking the timestep. For example, if the controller updates
+        every 20 ms, reducing the integration step from 20 ms to 10 ms means using each chosen force for two steps.
+        A difference in the simulated state can change the controller's next choice. To compare the two timesteps
+        with identical input, record the forces from the first run and replay them at the same times in the second.
     </p>
 
     <h4>Euler Update</h4>
@@ -2251,7 +2254,7 @@
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
-        <li>Obtain the step's force $f_n$ from the prescribed input at $t_n$ or from a controller using the saved state.
+        <li>Use the prescribed force at $t_n$ or the most recent force chosen by the controller as $f_n$.
             Calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
         <li>Evaluate each $\ddot\theta_{i,n}$, substituting the calculated value of $\ddot x_n$ and otherwise using the same saved state.</li><br/>
         <li>Calculate the next cart state: $x_{n+1}=x_n+\tau\dot x_n$ and $\dot x_{n+1}=\dot x_n+\tau\ddot x_n$.</li><br/>

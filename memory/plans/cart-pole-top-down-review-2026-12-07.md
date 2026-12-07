@@ -36,6 +36,17 @@ I reviewed the [article](../../public/research/cart-pole/cart-pole-equations.htm
 
 ### 3. Keep the applied input comparable when checking the timestep
 
+**Resolved 7 December 2026.** Section 6.3 distinguishes the controller's update interval from the integration timestep. The Euler instructions use the latest controller force. The timestep check explains how to replay the same forces and compare states at matching times.
+
+**Verification of the edit.** I ran classical RK4 using (48)–(49), the Table 4 physical parameters, and the upright state at rest from §6.3. Both runs applied $+1$ N for the first 20 ms and $-1$ N for the next 20 ms. I checked every derivative evaluation, including the two at 20 ms. The final stage of the preceding step used $+1$ N and the first stage of the new step used $-1$ N.
+
+| Step (ms) | Time (ms) | $x$ (m) | $\dot x$ (m/s) | $\theta$ (rad) | $\dot\theta$ (rad/s) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 20 | 0.000194999248 | 0.019494140812 | −0.000292583787 | −0.029261097709 |
+| 10 | 20 | 0.000194999242 | 0.019494141234 | −0.000292583715 | −0.029261106892 |
+| 20 | 40 | 0.000389564027 | −0.000030468106 | −0.000586001902 | −0.000108829737 |
+| 10 | 40 | 0.000389564043 | −0.000030468108 | −0.000586002266 | −0.000108829733 |
+
 **Medium priority.** Section 5 takes $f(t)$ as an input. Section 6.3 tells the reader to reduce the timestep to check accuracy and to choose a fresh force at the start of every step, possibly from a controller. Following both instructions literally can double the controller's decision rate. A difference between trajectories can then reflect the changed pushes as well as integration error. The zero-force experiment in §6.2 cannot expose this ambiguity.
 
 **Correction.** Add one sentence to the timestep advice. When testing integration accuracy with a sampled controller, keep its update times fixed and divide each interval of constant force into smaller integration steps. For a repeatable comparison that isolates integration error, a saved sequence of forces can be replayed at the original times.
