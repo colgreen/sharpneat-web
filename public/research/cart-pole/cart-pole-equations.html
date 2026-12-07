@@ -1345,11 +1345,9 @@
         Throughout this section, $i=1,\ldots,N$ identifies a pole, and $\sum_i$ is shorthand for $\sum_{i=1}^{N}$.
     </p>
     <p>
-        We first return to the frictionless balances used in sections 3.4-3.6; friction terms are added again after the frictionless
-        multiple-pole equations have been derived. Equation (10) gives the horizontal inertial force at the centre of mass of one pole.
-        It is not itself the physical contact force applied by the pole to the cart. In the combined-system balance, however, it is the
-        pole's horizontal inertial-force contribution after the internal pivot interaction has cancelled. We denote the corresponding
-        contribution from pole $i$ by $\tilde{F_i}$:
+        We first return to the frictionless balances of sections 3.4–3.6. We add friction later in this section.
+        For pole $i$, we write $\tilde{F_i}$ for the horizontal component of the inertial force at its centre of mass,
+        obtained from (10).
     </p>
     <br/>
     
@@ -1357,8 +1355,14 @@
     <br/>
 
     <p>
-        Equation (12) is the horizontal dynamic-equilibrium equation for the combined cart-pole system. It can now be extended by summing
-        the inertial-force contributions from $N$ poles:
+        The hinge supplies the only horizontal force on pole $i$, so its horizontal component is $m_i\ddot x_{G_i}$.
+        The pole exerts the opposite force on the cart at the hinge. Its horizontal component is therefore
+        $-m_i\ddot x_{G_i}=\tilde{F_i}$, as in (28) for one pole.
+    </p>
+    <p>
+        When we take the cart and poles together, the two forces at each hinge cancel, as in
+        <a href="#combinedForces">figure 2</a>. The horizontal balance (12) then includes one inertial term
+        $\tilde{F_i}$ for each pole, giving
     </p>
     <br/>
     \begin{align}

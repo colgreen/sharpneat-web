@@ -50,6 +50,8 @@ I found no error in the recommended equations (48)–(51) for the stated model. 
 
 ### 5. Reconcile the two descriptions of the horizontal hinge load
 
+**Resolved 7 December 2026.** Section 3.8 now connects (36) to (28) through Newton's third law, then explains the cancellation of the hinge pair before (37). With one pole and no friction, substituting $(\mathbf N_P)_x=\tilde F_1$ in the cart-only balance $m_c\ddot x=f+(\mathbf N_P)_x$ gives (37) directly. On the common arrow scale of Figures 2–3, the cart-only calculation gives $106-46=60$ and the combined balance gives $106-60-46=0$. Vertically, (29) gives $46-64=-18$ for the pole-on-cart force, consistent with the downward component of the hinge arrow.
+
 **Medium · §3.7.2 (28)–(29), §3.8 (36)–(37) and Figures 2–3.** Equation (28) equates the horizontal pole-on-cart reaction to the horizontal inertial-force component. The introduction to (36) distinguishes that inertial term from the physical contact force. Both statements are correct. A reader taking the optional friction route can reasonably wonder how both can hold, or put both quantities into (37).
 
 **Correction.** After (36), explain the equality in one sentence. The hinge supplies the pole’s only real horizontal force in this model, so the opposite force on the cart has horizontal component $-m_i\ddot x_{G_i}=\tilde F_i$. In the combined balance the hinge pair has already cancelled, so (37) includes each pole’s inertial term once.
