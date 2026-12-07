@@ -2307,7 +2307,23 @@
         Calculate $\ddot x$ once from (50), then use it in (51) for each pole at the same trial state.
     </p>
     <p>
-        Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
+        <b>Two-pole acceleration check.</b> Start with the cart and both poles at rest. Use $m_c=1\,\mathrm{kg}$,
+        $g=9.8\,\mathrm{m/s^2}$, and a rightward force $f=1\,\mathrm{N}$. Pole 1 is upright
+        ($\theta_1=0$, $m_1=0.1\,\mathrm{kg}$, $r_1=0.5\,\mathrm{m}$). Pole 2 points horizontally to the right
+        ($\theta_2=\pi/2$, $m_2=0.2\,\mathrm{kg}$, $r_2=0.25\,\mathrm{m}$). At this instant all velocity terms vanish,
+        and $\sin\theta_i\cos\theta_i=0$ for both poles. Use (50) for the cart and then (51) for each pole.
+    </p>
+    \begin{align*}
+        \ddot x &= \frac{f}{m_c+m_1/4+m_2} \approx +0.816327\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta_1 &= -\frac{3\ddot x}{4r_1} \approx -1.224490\,\mathrm{rad/s^2}, \\[1ex]
+        \ddot\theta_2 &= \frac{3g}{4r_2} = +29.4\,\mathrm{rad/s^2}.
+    \end{align*}
+    <p>
+        Swapping the order of the poles in the input should swap their angular accelerations and give the same cart
+        acceleration. Removing the horizontal pole should recover the accelerations in the <a href="#eulerExample">worked Euler step</a>.
+    </p>
+    <p>
+        Heun's method and RK4 both start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
         state adds an increment to $\mathbf{s}_n$. Multiplying a derivative vector by a time interval gives that increment.
     </p>
     <p>
