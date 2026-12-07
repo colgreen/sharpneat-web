@@ -253,6 +253,17 @@ All six findings from the review of the working tree at `b1e937b` are complete. 
 5. Section 3.8 identifies $\ddot x_{G_i}$ as the horizontal acceleration of pole $i$'s centre of mass relative to the track. The pole-on-cart hinge force has horizontal component $-m_i\ddot x_{G_i}=\tilde F_i$. Substitution of (28) into the frictionless cart-only balance recovers (37) for one pole.
 6. Section 6.3 works through a 0.01 s Heun step from the horizontal release in Table 4. The trial angular velocity is 0.147 rad/s, the angle advances by 0.000735 rad, and the final angular velocity is 0.14697795 rad/s. An independent solution of the coupled balances reproduced all four final state values. All 62 internal article links resolved at closure.
 
+## Reader review at dcf0d30
+
+All six findings closed on 7 December 2026. Equations (48)–(51) satisfied the horizontal force and individual pole moment balances in 108 test states with one, two and four poles.
+
+1. Section 2.1 uses the solid arrows to infer G's acceleration before introducing the inertial force. In Figure 3 the hinge force and weight add to a force down and right. The dashed arrow points up and left.
+2. Section 3.6 explains how rightward cart acceleration can slow a pole falling clockwise. At a 10° rightward tilt, (19) gives zero angular acceleration at a cart acceleration of about 1.728 m/s².
+3. Section 3.5 explains why the pole's total weight at G gives the correct moment about P. For two equal masses at the ends of a horizontal rod, the weight moments cancel about G and add to −mgr about P.
+4. Section 6.3 defines the saved state and derivative before the integration recipes. Each recipe gives its stage forces. The worked Heun step and Table 5's maximum RK4 angle difference of 0.00969373 rad at 168 steps were reproduced.
+5. Section 6.2 gives the energy calculation beside Figure 5. Forward Euler reproduced gains of 0.13349 J and 0.43918 J over 15 seconds at steps of 0.005 s and 0.01 s.
+6. Companion commit `1fb8a18` adds regression tests with unequal hinge damping and one moving pole. All four cases passed across both pole orders and precisions. Substituting the wrong damping coefficient into either the cart or pole equation in a temporary copy produced the expected failures.
+
 ## Resume
 
 Read this file, `decisions.md`, and any relevant entries in `sources.md`, then inspect the canonical article. Read the article itself rather than historical revision logs when reviewing equations or prose.
