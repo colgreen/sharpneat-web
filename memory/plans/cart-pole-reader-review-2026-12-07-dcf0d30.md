@@ -6,7 +6,7 @@ A motivated sixth-form maths student can get from the physical model to a workin
 
 The single-pole route lets a reader skip the friction comparisons and multiple-pole algebra. A reader following both models can see where the assumptions of a slender uniform rod and linear damping enter. Sections 5.2–5.3 specify the state, parameter units and order of evaluation, and §6.3 carries the calculation through a timestep. I found no error in (48)–(51). The greatest opportunity is near the beginning, where a student encounters the rearranged laws of motion before getting much practice with their ordinary physical meaning.
 
-The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–2 are complete. Findings 3–6 remain open, in priority order.
+The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–3 are complete. Findings 4–6 remain open, in priority order.
 
 ## Prioritized findings
 
@@ -37,6 +37,8 @@ Figures 1–3 place one weight arrow at G. Section 2 identifies G as the midpoin
 **Focused correction.** Beside Figure 3 or (15), connect the arrow to the uniform-gravity assumption in §2. Every part of the rod is pulled down. Adding the moments of those pulls multiplies the total weight by G's horizontal offset from P, with a clockwise moment when G is to the right. The reader can locate that offset, $r\sin\theta$, as the horizontal distance from P to the vertical weight line in Figure 3.
 
 **Verify.** Picture a horizontal, massless rod pointing right with equal masses $m/2$ at P and at distance $2r$. Adding their weight moments about P gives $0-(m/2)g(2r)=-mgr$, the same value as one downward arrow at G. About G the two weight moments cancel.
+
+**Completed 7 December 2026.** Section 3.5 now derives the single weight arrow in Figure 3 by summing the moments of the pieces before (15). With 1 kg at each end of a horizontal, massless 1 m rod pointing right, the end weights give moments of 0 and −9.8 N m about P. The combined 19.6 N weight at G, 0.5 m from P, gives the same −9.8 N m. About G the two moments are +4.9 and −4.9 N m and cancel.
 
 ### 4. Put the shared timestep notation where readers of either recommended method encounter it
 
