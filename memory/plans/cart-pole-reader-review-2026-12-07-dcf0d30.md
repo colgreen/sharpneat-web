@@ -6,7 +6,7 @@ A motivated sixth-form maths student can get from the physical model to a workin
 
 The single-pole route lets a reader skip the friction comparisons and multiple-pole algebra. A reader following both models can see where the assumptions of a slender uniform rod and linear damping enter. Sections 5.2–5.3 specify the state, parameter units and order of evaluation, and §6.3 carries the calculation through a timestep. I found no error in (48)–(51). The greatest opportunity is near the beginning, where a student encounters the rearranged laws of motion before getting much practice with their ordinary physical meaning.
 
-The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–4 are complete. Findings 5–6 remain open, in priority order.
+The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–5 are complete. Finding 6 remains open.
 
 ## Prioritized findings
 
@@ -63,6 +63,8 @@ $$
 Identify the two centre-of-mass velocities as $\dot x_G=\dot x+r\dot\theta\cos\theta$ and $\dot y_G=-r\dot\theta\sin\theta$ from §§3.1–3.2. The pole and cart can exchange energy through the hinge. With zero applied force, damping removes energy from their combined motion.
 
 **Verify.** From Table 4, save $E$ at release and subtract it from $E$ after 15 seconds. Forward Euler with steps of 0.005 s and 0.01 s gives gains of 0.13349 J and 0.43918 J, respectively.
+
+**Completed 7 December 2026.** Section 6.2 now gives the energy calculation beside Figure 5, with G's track-relative velocity, the rod's inertia about G and the pivot height as the potential-energy reference. An independent forward Euler calculation using the coupled force and moment balances and Table 4 inputs gave a 15-second energy gain of 0.13348693 J in 3,000 steps of 0.005 s and 0.43917630 J in 1,500 steps of 0.01 s.
 
 ### 6. Give the multiple-pole implementation one check with a moving, damped hinge
 

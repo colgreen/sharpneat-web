@@ -2180,9 +2180,23 @@
         grow over the course of the simulation.
     </p>
     <p>
-        Calculating the total kinetic and gravitational potential energy from the simulated states gives gains of about 0.13 J and
-        0.44 J over 15 seconds at those two timesteps, respectively. These gains come from numerical error. Friction removes energy
-        from the system, and there is no applied force to supply it.
+        To check the growing swings, calculate the total mechanical energy $E$ of the cart and pole.
+        The first two terms give the kinetic energy from the motion of the cart and the pole's centre of mass G
+        relative to the track. The third gives the kinetic energy of the pole's rotation about G. The last term is the
+        pole's gravitational potential energy, its weight $mg$ times G's height $r\cos\theta$ measured from the pivot.
+    </p>
+    $$ E = \tfrac12 m_c\dot x^2 + \tfrac12 m(\dot x_G^2+\dot y_G^2)
+           + \tfrac12 J\dot\theta^2 + mgr\cos\theta. $$
+    <p>
+        Use G's velocity relative to the track. Adding the pivot velocity to (3)–(4) gives
+        $\dot x_G=\dot x+r\dot\theta\cos\theta$ and $\dot y_G=-r\dot\theta\sin\theta$.
+        For the uniform rod in table 4, $J=mr^2/3$ about G.
+    </p>
+    <p>
+        At release the cart and pole are at rest and G is level with the pivot, so $E(0)=0$.
+        Evaluating $E(15\,\mathrm{s})-E(0)$ gives a gain of 0.13349 J with a 0.005 s Euler step and
+        0.43918 J with a 0.01 s step. The cart and pole can exchange energy through the hinge, but damping removes
+        energy from their combined motion. With no applied force to supply energy, these gains are numerical error.
     </p>
 
     <p>
