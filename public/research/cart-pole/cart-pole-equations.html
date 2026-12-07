@@ -2260,10 +2260,25 @@
 
     <h3 id="integrationProcedure">6.3 General Procedure for Numerical Integration</h3>
     <p>
-        For routine simulation, use classical Runge-Kutta (RK4) or Heun's method (RK2). In the unforced, damped single-pole
-        experiment in section 6.2, Euler's method added energy at a timestep of 0.01 seconds. RK4 and RK2 both met the
+        In the unforced, damped single-pole experiment in section 6.2, Euler's method added energy at a timestep
+        of 0.01 seconds. RK4 and RK2 both met the
         pole-angle tolerance in far fewer steps than Euler. See <a href="#timestepComparison">table 5</a> for the comparison.
         For a different simulation, repeat the run with a smaller timestep and compare the quantities you need at the same times.
+    </p>
+    <p>
+        At the start of step $n$, save the state $\mathbf{s}_n$ at time $t_n$. The step has duration $\tau$ and ends
+        at $t_{n+1}=t_n+\tau$. Write $f_n$ for the applied force at the start of the step.
+        The function $\mathbf{D}(\mathbf{s},f)$ returns the time derivative of the state $\mathbf{s}$ under the force $f$.
+    </p>
+    <p>
+        For one pole the state is $\mathbf{s}=(x,\dot x,\theta,\dot\theta)$ and its derivative is
+        $(\dot x,\ddot x,\dot\theta,\ddot\theta)$. Calculate $\ddot x$ from (48), then use it in (49) to calculate
+        $\ddot\theta$ from the same state.
+    </p>
+    <p>
+        For $N$ poles the state is $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$ and its
+        derivative is $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$.
+        Calculate $\ddot x$ once from (50), then use it in (51) for every pole at that state.
     </p>
     <p>
         The companion implementation [6] accepts one force value per timestep. This suits a controller that holds
@@ -2273,11 +2288,16 @@
         A difference in the simulated state can change the controller's next choice. To compare the two timesteps
         with identical input, record the forces from the first run and replay them at the same times in the second.
     </p>
+    <p>
+        For routine simulation, use <a href="#rk4Update">classical Runge-Kutta (RK4)</a> or
+        <a href="#heunUpdate">Heun's method (RK2)</a>. In both methods the derivatives at successive stages are
+        written $\mathbf{k}_1,\mathbf{k}_2,\ldots$. Multiplying a stage derivative by a time interval gives an
+        increment to the saved state $\mathbf{s}_n$.
+    </p>
 
     <h4>Euler Update</h4>
     <p>
-        The current timestep has index $n$, starts at time $t_n$, and has duration $\tau$. The index $i$ identifies a pole.
-        For a single pole, omit $i$. In Euler's method, calculate all state updates from the same saved state:
+        In Euler's method, calculate all state updates from the same saved state. For a single pole, omit the index $i$.
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
@@ -2319,19 +2339,9 @@
         \ddot\theta &\approx +6.502825\,\mathrm{rad/s^2}.
     \end{align*}
 
-    <h4>Runge-Kutta Updates</h4>
+    <h4>Two-Pole Acceleration Check</h4>
     <p>
-        For one pole the state is $\mathbf{s}=(x,\dot x,\theta,\dot\theta)$. Given a trial state and the applied force $f$
-        at that stage, the derivative function returns $\mathbf{D}(\mathbf{s},f)=(\dot x,\ddot x,\dot\theta,\ddot\theta)$.
-        Calculate $\ddot x$ from (48), then use it in (49) to calculate $\ddot\theta$ at that same trial state.
-    </p>
-    <p>
-        For $N$ poles the state is $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$ and its
-        derivative is $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$.
-        Calculate $\ddot x$ once from (50), then use it in (51) for each pole at the same trial state.
-    </p>
-    <p>
-        <b>Two-pole acceleration check.</b> Start with the cart and both poles at rest. Use $m_c=1\,\mathrm{kg}$,
+        Start with the cart and both poles at rest. Use $m_c=1\,\mathrm{kg}$,
         $g=9.8\,\mathrm{m/s^2}$, and a rightward force $f=1\,\mathrm{N}$. Pole 1 is upright
         ($\theta_1=0$, $m_1=0.1\,\mathrm{kg}$, $r_1=0.5\,\mathrm{m}$). Pole 2 points horizontally to the right
         ($\theta_2=\pi/2$, $m_2=0.2\,\mathrm{kg}$, $r_2=0.25\,\mathrm{m}$). At this instant all velocity terms vanish,
@@ -2346,24 +2356,17 @@
         Swapping the order of the poles in the input should swap their angular accelerations and give the same cart
         acceleration. Removing the horizontal pole should recover the accelerations in the <a href="#eulerExample">worked Euler step</a>.
     </p>
-    <p>
-        Heun's method and RK4 both start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
-        state adds an increment to $\mathbf{s}_n$. Multiplying a derivative vector by a time interval gives that increment.
-    </p>
-    <p>
-        For a prescribed force that varies continuously with time, the stage forces are $f_n=f(t_n)$ at the start,
-        $f_{\mathrm{mid}}=f(t_n+\tau/2)$ halfway through, and $f_{\mathrm{end}}=f(t_n+\tau)$ at the end.
-        Holding the starting value would approximate this force by a series
-        of constant values. For a controller that holds its force through the step, use
-        $f_{\mathrm{mid}}=f_{\mathrm{end}}=f_n$. A new command issued at the endpoint first applies in the next step.
-    </p>
+    <h4>Runge-Kutta Updates</h4>
 
-    <h5>Heun's Method (RK2)</h5>
+    <h5 id="heunUpdate">Heun's Method (RK2)</h5>
     <p>
         Take a full Euler trial step, then advance from the saved state using the average of the derivatives at the start
-        and at the trial state.
+        and at the trial state. For a prescribed continuous force, use $f_n=f(t_n)$ and $f_{\mathrm{end}}=f(t_n+\tau)$.
+        For a controller command held through the step, use $f_{\mathrm{end}}=f_n$. A new command at the endpoint
+        first applies in the next step.
     </p>
     \begin{align*}
+        \mathbf{k}_1 &= \mathbf{D}(\mathbf{s}_n,f_n) \\[1ex]
         \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_1,f_{\mathrm{end}}) \\[1ex]
         \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{2}(\mathbf{k}_1+\mathbf{k}_2).
     \end{align*}
@@ -2400,12 +2403,16 @@
             = 0.14697795\,\mathrm{rad/s}.
     \end{align*}
 
-    <h5>Classical Runge-Kutta (RK4)</h5>
+    <h5 id="rk4Update">Classical Runge-Kutta (RK4)</h5>
     <p>
-        Evaluate two derivatives at trial states halfway through the step and one at a trial state at the end. Use all
-        four derivatives to advance from the saved state.
+        Evaluate the derivative at the start, twice at trial states halfway through the step, and once at a trial state
+        at the end. For a prescribed continuous force, use $f_n=f(t_n)$, $f_{\mathrm{mid}}=f(t_n+\tau/2)$ and
+        $f_{\mathrm{end}}=f(t_n+\tau)$. For a controller command held through the step, use
+        $f_{\mathrm{mid}}=f_{\mathrm{end}}=f_n$. A new command at the endpoint first applies in the next step.
+        Use the weighted average of the four derivatives to advance from the saved state.
     </p>
     \begin{align*}
+        \mathbf{k}_1 &= \mathbf{D}(\mathbf{s}_n,f_n) \\[1ex]
         \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_1,f_{\mathrm{mid}}) \\[1ex]
         \mathbf{k}_3 &= \mathbf{D}(\mathbf{s}_n+\tfrac{\tau}{2}\mathbf{k}_2,f_{\mathrm{mid}}) \\[1ex]
         \mathbf{k}_4 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_3,f_{\mathrm{end}}) \\[1ex]

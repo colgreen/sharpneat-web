@@ -6,7 +6,7 @@ A motivated sixth-form maths student can get from the physical model to a workin
 
 The single-pole route lets a reader skip the friction comparisons and multiple-pole algebra. A reader following both models can see where the assumptions of a slender uniform rod and linear damping enter. Sections 5.2–5.3 specify the state, parameter units and order of evaluation, and §6.3 carries the calculation through a timestep. I found no error in (48)–(51). The greatest opportunity is near the beginning, where a student encounters the rearranged laws of motion before getting much practice with their ordinary physical meaning.
 
-The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–3 are complete. Findings 4–6 remain open, in priority order.
+The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–4 are complete. Findings 5–6 remain open, in priority order.
 
 ## Prioritized findings
 
@@ -47,6 +47,8 @@ Both §5 routes send the reader to §6.3, which recommends Heun or RK4. The defi
 **Focused correction.** Put the saved state, timestep duration and derivative function in a short shared introduction to §6.3. Include $\mathbf k_1=\mathbf D(\mathbf s_n,f_n)$ as the first line of each Runge–Kutta recipe. Keep the force timing alongside the stage definitions.
 
 **Verify.** Starting from §5.2, follow the integration link and implement RK4 using the common introduction and the RK4 recipe. Check that all four stages have a defined state, time and force. Run Table 4 with 168 equal steps and compare against the 1 ms RK4 reference as specified in §6.2. The maximum step-end angle difference should round to 0.00969373 rad.
+
+**Completed 7 December 2026.** Section 6.3 introduces the saved state, step times and derivative function before linking directly to the two recommended methods. Each recipe starts with $\mathbf{k}_1$ and specifies the stage forces for continuous inputs and held commands. A fresh implementation of (48)–(49) with the RK4 recipe gave a maximum step-end angle difference of 0.009693729664 rad over 168 steps against the interpolated 1 ms reference. Heun's 0.01 s step from Table 4 reproduced the worked angle increment of 0.000735 rad and angular velocity of 0.14697795 rad/s.
 
 ### 5. Make the energy check in Figure 5 reproducible from the simulated state
 
