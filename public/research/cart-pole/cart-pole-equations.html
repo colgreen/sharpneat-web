@@ -140,7 +140,7 @@
         it against the track.
     </p>
     <p>
-        A rigid pole is attached to the cart at a hinge whose pivot P is fixed relative to the cart. The hinge allows the pole
+        A rigid pole is hinged at its base to the cart. The pivot P is fixed relative to the cart and allows the pole
         to turn in the $xy$ plane. Thus $x$ locates the cart and $\theta$ gives the orientation of the pole. In the balancing task
         the pole starts near upright, and a variable horizontal force $f$ is applied to the cart to keep it balanced.
     </p>
@@ -1295,7 +1295,7 @@
     <h3 id="multiplePoles">3.8 Multiple Poles</h3>
     <p>
         The task of balancing an inverted pole can be made more difficult by attaching additional poles to the cart. Here the multiple-pole
-        model consists of $N$ separate, unjointed poles. Each pole is attached directly to the same cart by its own pivot; the poles are not
+        model consists of $N$ separate, unjointed poles. Each pole has its own hinge connecting its base to the cart. The poles are not
         connected to one another as they would be in a serial double pendulum. The model ignores collisions between poles. Each pivot's
         horizontal coordinate is the cart coordinate $x$ plus a fixed offset, so all pivots have the cart acceleration $\ddot x$.
         Pole $i$ has its own angle, angular motion, mass, centre-of-mass distance, body inertia, and pivot friction moment.
@@ -1636,11 +1636,6 @@
         for a slender uniform rod hinged at one end. The centre of mass G is at the midpoint, so $r=PG=L/2$, where $L$ is
         the full length of the rod.
     </p>
-    <p>
-        For a slender uniform rod hinged partway along its length, substitute the actual distance $r=PG$ and the body inertia
-        $J=mL^2/12$ from <a href="#poleInertia">section 4.1</a> into the general equations in
-        <a href="#frictionEquations">section 3.7.3</a> for one pole or <a href="#multiplePoles">section 3.8</a> for multiple poles.
-    </p>
     <br/>
 
     <h3 id="poleInertia">4.1 Rotational Inertia</h3>
@@ -1856,8 +1851,9 @@
 
     <p>
         The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
-        horizontal cart motion at a fixed height. For a cart supported from below, use the track-contact check in
-        <a href="#trackContact">section 3.7.1 for one pole</a> or <a href="#multiplePoleTrackContact">section 3.8 for multiple poles</a>.
+        horizontal cart motion at a fixed height. For a cart supported from below, first calculate the cart and pole accelerations
+        using (48)–(49) for one pole or (50)–(51) for multiple poles. Then evaluate the track reaction $N_c$ at the same state
+        using the <a href="#trackContact">single-pole</a> or <a href="#multiplePoleTrackContact">multiple-pole</a> contact check.
         The following choices specify how the model treats inertia and friction.
     </p>
 
@@ -2124,7 +2120,7 @@
     </p>
     <p>
         Each run simulates 15 seconds with $f=0$ throughout and records the pole angle at each timestep. The pole falls and swings
-        back and forth, while the cart is free to move horizontally in response.
+        about the downward vertical, shown at $\theta=\pi$ (about 3.14 radians) in figures 5 and 6. The cart moves horizontally in response.
         Together with the cart-track and pivot damping, this coupled motion causes the amplitude of the pole's oscillation to decrease over time.
     </p>
     <br/>

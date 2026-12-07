@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 Target: [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) and Figures 1–4
 
-**Findings 1–4 are resolved.** Finding 5 is next.
+**All five findings are resolved as of 2026-12-07.**
 
 ## Goal & Audience
 
@@ -36,7 +36,7 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 | 2 | Reading-route bypass gaps when jumping to §3.7.3 and §6.3 | Resolved (2026-12-06) |
 | 3 | Cross-product machinery and Table 1 symbol hygiene | Resolved (2026-12-07) |
 | 4 | Angular units in Table 3, radian benchmarks, and Figure 1 / §3.2 coordinate bridge | Resolved (2026-12-07) |
-| 5 | Minor edge-case and implementation polish (§4 interior hinge, §5.1 contact timing, §6.2 reference angle) | Pending discussion |
+| 5 | Minor edge-case and implementation polish (§4 interior hinge, §5.1 contact timing, §6.2 reference angle) | Resolved (2026-12-07) |
 
 ---
 
@@ -112,7 +112,8 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ### Finding 5: Minor Edge-Case and Implementation Polish (§4 Interior Hinge, §5.1 Contact Timing, §6.2 Reference Angle)
 
-- **Status:** Pending discussion
+- **Status:** Resolved (2026-12-07). The author confirmed that each pole is hinged at its base. Sections 2 and 3.8 state that assumption, and the interior-hinge paragraph was removed from §4. Section 5.1 places the track-contact check after the acceleration calculations at the same state. Section 6.2 identifies the downward vertical in Figures 5–6.
+- **Checks performed:** At $r=0$, the $J>0$ factors in (35) cancel to give $m_{\mathrm{tot}}\ddot x=f+F_f$, and (34) gives $J\ddot\theta=-M_f$. Checked the contact sequence against (22) and its multiple-pole extension. Equations (1)–(2) place G directly below P at $\theta=\pi$, consistent with the fall from the $\pi/2$ starting angle in Table 4. All internal links resolve.
 - **Where:**
   - [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) §4 (lines 1595–1597), §5.1 (lines 1813–1815), and §6.2 (lines 2080–2129)
 - **Observations & Reader Consequence:**
@@ -123,10 +124,3 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
   - Clarify "hinged **off-centre** partway along its length ($r = PG > 0$)" in §4 (optionally noting the decoupled midpoint limit $\ddot x = (f+F_f)/m_{\mathrm{tot}}$, $J\ddot\theta = -M_f$).
   - Add one clause in §5.1 noting $N_c$ is evaluated after (48)–(49) / (50)–(51), and note $\theta = \pi \approx 3.14\,\mathrm{rad}$ as the downward vertical in §6.2.
 - **Verification:** Check the $r \to 0$ limit in (34)–(35) and verify the evaluation sequence $\ddot x \to \ddot\theta_i \to N_c$ against (22) and §3.8.
-
----
-
-## Next Actions
-
-1. Review Finding 5 on interior hinges, track contact and the angle shown in the numerical plots.
-2. Update [cart-pole-equations.md](../cart-pole-equations.md) and [summary.md](../summary.md) once agreed changes are completed.

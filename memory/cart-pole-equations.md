@@ -129,7 +129,7 @@ Last updated: 2026-11-30
 - Keep local `g` as a positive gravitational-acceleration magnitude; signs in the equations encode direction.
 - Preserve literal source notation in source-labelled Appendix C-E displays and map it explicitly before using local equations.
 - Keep source dimensional `mu` parameters distinct from local dimensionless Coulomb coefficients.
-- Keep `r` general. The recommended specialization assumes a slender uniform rod hinged at one end. For an interior hinge, supply the actual `r` and body inertia to the general equations.
+- Each pole is hinged at its base in both models. Keep the pivot-to-centre-of-mass distance `r` general until specializing to a slender uniform rod, where `r=L/2`. The author confirmed this scope on 2026-12-07.
 - Keep vector/scalar typography and uppercase point subscripts consistent.
 - Keep multiple-pole pivot damping indexed as `b_{p,i}`.
 - Keep the nonsingular cart-acceleration-first route as the main instructional path. Derive the opposite elimination only where a source comparison requires it, currently Appendix D.
