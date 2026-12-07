@@ -31,6 +31,8 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - All five findings from the 7 December review of `c849220` are resolved. The article now explains the force arrows and the two balances before the derivation, defines the moment about P at first use, and gives checks for controller timing and two-pole accelerations. [Review record](cart-pole-equations.md#7-december-2026-review)
 
+- The [sixth-form reader review](cart-pole-equations.md#sixth-form-reader-review-7-december-2026) closed on 7 December 2026 with all six findings resolved. The article now explains the force diagrams, moment notation, wheel loads and hinge forces where they enter the derivation. Section 6.3 gives the force at each integration stage and works through a full Heun step from Table 4.
+
 ## How To Resume
 
 1. Read `AGENTS.md`.
