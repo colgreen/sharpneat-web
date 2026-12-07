@@ -24,6 +24,10 @@ I reviewed the [article](../../public/research/cart-pole/cart-pole-equations.htm
 
 ### 2. Give the reader the question that the two balances answer
 
+**Resolved 7 December 2026.** The opening paragraph of §3 now names the known state and applied force, asks for the two accelerations, and connects each balance to its figure. It explains why the calculation starts with G's acceleration relative to P.
+
+**Verification of the edit.** Before (1), the paragraph identifies both unknowns and gives each reason for eliminating the hinge force. Tracing its two balances through the derivation leads to (12) for the combined system and (18) for the pole alone. Section 3.6 solves for cart acceleration in (20) and uses that value in (19) for angular acceleration.
+
 **Medium priority.** Section 1's reading routes say where to go. Section 2.1 introduces force balance, moment balance about G, and dynamic equilibrium. Its closing paragraph explains the advantage of taking moments about P, but the two unknowns and the reason for choosing *both* systems only come together in §3.5, after (12). At (1) a student can reasonably think the goal is to find G's position, or that they must also solve for the hinge force.
 
 **Correction.** Open §3 with the problem at one instant. Given the current position and motion and the applied push, what are $\ddot x$ and $\ddot\theta$? Explain that Figure 2 gives one horizontal equation because the hinge forces cancel. Figure 3 gives a second equation because the hinge force passes through P. Finding G's acceleration first supplies terms needed in both. This takes one short paragraph and gives the detailed differentiation a purpose.

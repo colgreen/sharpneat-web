@@ -29,7 +29,7 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - The five-finding review closed on 2026-12-07. Commit `c58a31e` contains the completed plan and verification record. Figures 2–3 show balanced force arrows, and §3.5 compares moments about G and P. Both reading routes explain friction signs, damping and integration. Tables 1–3 clarify notation and angular units. The article also identifies the base hinges, pivot offsets, track-contact calculation order and downward angle in the plots.
 
-- The [7 December top-down review](plans/cart-pole-top-down-review-2026-12-07.md) at `c849220` found that (48)–(51) satisfy the force and moment balances in the cases checked. Finding 1 is resolved. Section 2.1 derives the inertial-force direction from the hinge force and weight, §3.5 explains its moment about P, and Figures 2–3 depict a consistent snapshot on a common force scale. Four findings remain open, covering the purpose of the two balances, controller timing during timestep checks, moment notation, and a two-pole implementation check.
+- The [7 December top-down review](plans/cart-pole-top-down-review-2026-12-07.md) at `c849220` found that (48)–(51) satisfy the force and moment balances in the cases checked. Findings 1 and 2 are resolved. Section 2.1 derives the inertial-force direction from the hinge force and weight, §3.5 explains its moment about P, and Figures 2–3 depict a consistent snapshot on a common force scale. Section 3 now explains what the two balances solve for and why the derivation starts at G. Open findings 3–5 cover controller timing during timestep checks, moment notation, and a two-pole implementation check.
 
 ## How To Resume
 
