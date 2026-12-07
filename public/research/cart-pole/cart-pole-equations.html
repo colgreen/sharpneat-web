@@ -140,7 +140,7 @@
         it against the track.
     </p>
     <p>
-        A rigid pole is attached to the cart at a hinge whose pivot P is fixed relative to the cart. The hinge allows the pole
+        A rigid pole is hinged at its base to the cart. The pivot P is fixed relative to the cart and allows the pole
         to turn in the $xy$ plane. Thus $x$ locates the cart and $\theta$ gives the orientation of the pole. In the balancing task
         the pole starts near upright, and a variable horizontal force $f$ is applied to the cart to keep it balanced.
     </p>
@@ -175,33 +175,36 @@
     <blockquote style="background-color:eeeeee; padding:20px">
         <span><b>Table 1: Symbols and labels used in figure 1 and throughout this paper</b></span>
         <table class="notationTable">
-            <tr><td>$O$ &nbsp;</td><td>Origin of the fixed Cartesian $xy$ coordinate frame. The positive $x$ direction is to the right and the positive $y$ direction is upwards.</td></tr>
+            <tr><td>$O$ &nbsp;</td><td>Origin of the fixed Cartesian XY coordinate frame. The positive $x$ direction is to the right and the positive $y$ direction is upwards.</td></tr>
             <tr><td>$C$ &nbsp;</td><td>The cart's centre of mass.</td></tr>
             <tr><td>$P$ &nbsp;</td><td>Pivot point of the inverted pendulum.</td></tr>
             <tr><td>$G$ &nbsp;</td><td>The pendulum or pole's centre of mass, located at distance $r$ from point P.</td></tr>
             <tr><td>$L$ &nbsp;</td><td>Full physical length of the pole.</td></tr>
             <tr><td>$r$ &nbsp;</td><td>Distance from pivot point P to the pendulum or pole's centre of mass. For a uniform pole hinged at one end, $r=L/2$.</td></tr>
-            <tr><td>$R,T$ &nbsp;</td><td>The radial-tangential (<i>RT</i>) coordinate frame. The radial <i>R</i> axis is parallel to the pendulum
-                (vector PG), and the tangential <i>T</i> axis is perpendicular to it. This frame rotates and moves horizontally relative
-                to the fixed (or 'world') Cartesian coordinate frame.</td></tr>
-            <tr><td>$x$ &nbsp;</td><td>Horizontal coordinate of the cart on the track.</td></tr>
-            <tr><td>$\theta$ &nbsp; </td><td>Angle of the pendulum in radians, measured as a deviation from the vertical. The pendulum is at 0° when oriented vertically straight up,
-                +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
-                 and $\pm180^\circ$ when oriented vertically down.</td></tr>
+            <tr><td>$R,T$ &nbsp;</td><td>Radial and tangential axes of the frame that moves with P and rotates with the pole.
+                The positive $R$ direction is from P towards G. The positive $T$ direction is 90° clockwise from it.</td></tr>
+            <tr><td>$x$ &nbsp;</td><td>Horizontal coordinate of the cart's centre C, shown by the arrow below the track in figure 1.</td></tr>
+            <tr><td>$\theta$ &nbsp; </td><td>Pole angle in radians, measured clockwise from upright.
+                Upright $0$ (0°), right $+\pi/2$ (+90°), left $-\pi/2$ (−90°), down $\pm\pi$ (±180°).</td></tr>
             <tr><td>$m$ &nbsp;</td><td>Mass of the pendulum or pole.</td></tr>
             <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is the positive magnitude of the acceleration
-                caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth); its downward direction is encoded by the signs in the equations.</td></tr>
+                caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth). The downward arrow $mg$ in figure 1 shows the pole's weight.</td></tr>
             <tr><td>$f$ &nbsp;</td><td>An external variable horizontal force applied to the cart (in <a href="https://en.wikipedia.org/wiki/Newton_(unit)">Newtons</a>). A positive
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
         </table>
-        <span>Selected additional symbols used throughout this paper:</span>
+        <span>One dot denotes a first time derivative ($\dot x=dx/dt$), two dots a second ($\ddot x=d^2x/dt^2$).</span>
         <table class="notationTable">
-            <tr><td>$\dot x, \ddot x$ &nbsp;</td><td>The cart's x-axis velocity and acceleration, respectively.</td></tr>
-            <tr><td>$\dot x_G, \ddot x_G$ &nbsp;</td><td>Point G's x-axis velocity and acceleration, respectively.</td></tr>
+            <tr><td>$\dot x, \ddot x$ &nbsp;</td><td>Horizontal velocity (m/s) and acceleration (m/s<sup>2</sup>) of the cart.</td></tr>
+            <tr><td>$\dot\theta, \ddot\theta$ &nbsp;</td><td>Angular velocity (rad/s) and acceleration (rad/s<sup>2</sup>) of the pole.</td></tr>
+            <tr><td>$\ddot x_G, \ddot y_G$ &nbsp;</td><td>Horizontal and vertical components of G's acceleration relative to the track.</td></tr>
             <tr><td>$m_c$ &nbsp;</td><td>Total mass of the cart, including any wheels.</td></tr>
             <tr><td>$m_{\mathrm{tot}}$ &nbsp;</td><td>Total mass of the cart-pole system. For one pole, $m_{\mathrm{tot}}=m_c+m$; for multiple poles, $m_{\mathrm{tot}}=m_c+\sum_i m_i$.</td></tr>
             <tr><td>$J$ &nbsp;</td><td>The pole's mass moment of inertia about the axis through G perpendicular to the $xy$ plane,
                 in kg m<sup>2</sup>. For an ideal point-mass pendulum, $J=0$.</td></tr>
+            <tr><td>$N_c$</td><td>Total upward support force exerted by the track on the cart.</td></tr>
+            <tr><td>$\mathbf{N}_P$</td><td>Force exerted by the pole on the cart at P. The cart exerts $-\mathbf{N}_P$ on the pole.</td></tr>
+            <tr><td>$\mathbf{F}^i_G$</td><td>Pole's inertial force at G, equal to $-m\mathbf{a}_G$, where $\mathbf{a}_G$ is G's acceleration relative to the track.</td></tr>
+            <tr><td>$M_{\mathrm{body}}$</td><td>Body inertial moment of the pole, $J\ddot\theta$, shown by the dashed curved arrow in figure 3.</td></tr>
         </table>       
         <br/>
         <br/>
@@ -210,30 +213,28 @@
         <table class="notationTable">
             <tr><td>A positive horizontal force represents a push to the right.</td></tr>
             <tr><td>A positive vertical force represents a push upwards.</td></tr>
-            <tr><td>A positive angular velocity represents clockwise rotation.</td></tr>
-            <tr><td>A positive angular acceleration represents clockwise acceleration.</td></tr>
-            <tr><td>A moment is the turning effect of a force about a point or axis; it is also called torque.</td></tr>
-            <tr><td>Moments follow the right-hand rule and are positive <b>anticlockwise</b>, whereas the angular-coordinate scalars
-                $\theta$, $\dot\theta$, and $\ddot\theta$ are positive clockwise. With $\hat{\mathbf z}$ denoting the unit vector pointing
-                out of the page, their vector forms are therefore $\boldsymbol{\omega}=-\dot\theta\hat{\mathbf z}$ and
-                $\boldsymbol{\alpha}=-\ddot\theta\hat{\mathbf z}$. See appendix B for a fuller explanation.</td></tr>
+            <tr><td>Clockwise is positive for the pole's angle $\theta$, angular velocity $\dot\theta$, and angular acceleration $\ddot\theta$.</td></tr>
+            <tr><td>A moment (torque) is the turning effect of a force about a point or axis. Anticlockwise moments are positive.
+                <a href="#momentsAboutP">Section 3.5</a> uses these signs to derive the body inertial moment.
+                <a href="#appendixB">Appendix B</a> relates angular velocity and acceleration to their right-hand-rule vectors.</td></tr>
         </table>
     </blockquote>
 
     <h3 id="mechanics">2.1 Mechanics Used in the Derivation</h3>
 
-    <h4>Forces on the pole and on the whole system</h4>
+    <h4>Forces on the whole system and on the pole</h4>
     <p>
-        <a href="#poleForces">Figure 3</a> shows the pole's weight acting downwards at G and the cart's force on the pole
-        acting at P. Their vector sum is the net external force $\mathbf{F}_{\mathrm{net},\mathrm{pole}}$. Newton's second
-        law gives $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$, where $m$ is the pole's mass and
-        $\mathbf{a}_G$ is the acceleration of its centre of mass G relative to the track.
+        In <a href="#combinedForces">figure 2</a>, the dashed boundary encloses the combined cart and pole. The external
+        forces on this combined system are the applied horizontal push $f$, the cart's weight $m_c g$, the pole's
+        weight $mg$, and the total upward support force $N_c$ from the track.
     </p>
     <p>
-        Newton's third law says that the cart and pole exert equal and opposite forces on each other at P. We write
-        the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. The force
-        balance for the pole alone includes $-\mathbf{N}_P$. When we consider the cart and pole together, as in
-        <a href="#combinedForces">figure 2</a>, both forces at P appear and cancel.
+        Newton's third law says that the cart and pole exert equal and opposite forces on each other at pivot P. We write
+        the pole's force on the cart as $\mathbf{N}_P$ and the cart's force on the pole as $-\mathbf{N}_P$. Both forces
+        at P are internal to the combined system and cancel in figure 2. When we isolate the pole on its own, as in
+        <a href="#poleForces">figure 3</a>, the external forces on the pole are its weight $mg$ at G and the cart's
+        force $-\mathbf{N}_P$ at P. Their vector sum is $\mathbf{F}_{\mathrm{net},\mathrm{pole}}=m\mathbf{a}_G$, where
+        $m$ is the pole's mass and $\mathbf{a}_G$ is the acceleration of its centre of mass G relative to the track.
     </p>
 
     <h4>Moments and angular acceleration</h4>
@@ -264,6 +265,8 @@
     $$ \mathbf{F}_{\mathrm{net},\mathrm{pole}}-m\mathbf{a}_G=0 $$
     <p>
         In d'Alembert's method, $\mathbf{F}^i_G=-m\mathbf{a}_G$ is called the <i>inertial force</i> and is drawn at G.
+        Because the cart moves only horizontally with acceleration $\ddot x$, its inertial force is $-m_c\ddot x$
+        (pointing opposite to a positive rightward acceleration, as shown at C in figure 2).
     </p>
     <p>
         To write the moment balance as a sum equal to zero, we add the <i>body inertial moment</i> $M_{\mathrm{body}}=J\ddot\theta$.
@@ -272,17 +275,21 @@
         Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
-        The cart's force on the pole acts through P, so it has zero moment about P. The inertial force acts at G and
-        can have a moment about P. Section 3.5 uses these facts to write the moment balance about P and explains why
-        it works even when the pivot accelerates.
+        Figures 2 and 3 show a snapshot in which the applied push accelerates the cart to the right ($\ddot x&gt;0$) while
+        the tilted, swinging pole accelerates anticlockwise ($\ddot\theta&lt;0$), so $\mathbf{F}^i_G$ points up and to the left.
+        Figure 3 illustrates the rotational balance about G: $-\mathbf{N}_P$ acts below G to produce the anticlockwise
+        angular acceleration, balanced by the clockwise body inertial moment $M_{\mathrm{body}}$. In
+        <a href="#momentsAboutP">section 3.5</a>, we reuse the same diagram to take moments about P instead, so that
+        $-\mathbf{N}_P$ has zero moment arm and drops out of the equation.
     </p>
 
     <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
         <img src="cart-pole-combined-forces.svg" alt="The dashed system boundary encloses the cart and pole. Solid arrows show the applied force, upward track reaction and both downward weights. Dashed arrows show the cart and pole inertial forces. The pole's weight and inertial force act at its midpoint G. An inset at P shows equal and opposite internal reactions that cancel." />
-        <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ shows the track reaction.
-            The pole's weight and inertial force act at its midpoint G. The inset at P shows the two hinge forces that
-            cancel in the combined balance.</figcaption>
+        <figcaption><b>Figure 2.</b><br/>Combined cart and pole. The upward arrow $N_c$ represents the total track reaction
+            supporting the cart (drawn schematically under one wheel), and $-m_c\ddot x$ is the cart's inertial force
+            opposing a rightward acceleration $\ddot x&gt;0$. The pole's weight and inertial force act at its midpoint G.
+            The inset at P shows the two hinge forces that cancel in the combined balance.</figcaption>
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
@@ -412,8 +419,9 @@
 
     <p>
         Equations (5) and (6) describe the acceleration of point G relative to P. Pivot P is rigidly fixed to the cart, and the cart is
-        constrained to horizontal translation. If $d_x$ is P's fixed horizontal offset from the cart coordinate and $d_y$ is P's
-        fixed height, then
+        constrained to horizontal translation. Let $d_x$ be P's fixed horizontal offset from C and $d_y$ its fixed height relative to O.
+        In figure 1, P is directly above C and level with O, so $d_x=d_y=0$. In figure 4, the two pivots have different
+        horizontal offsets from C. In either figure, each pivot obeys
     </p>
     <br/>
 
@@ -549,7 +557,7 @@
     </blockquote>
     <br/>
 
-    <h3>3.5 Moments About Pivot P</h3>
+    <h3 id="momentsAboutP">3.5 Moments About Pivot P</h3>
     <p>
         In equation (12), we considered the cart and pole together, so the two hinge forces cancelled. Here we consider
         the pole alone. The cart's force on the pole acts through P, so its moment about P is zero. Taking moments about P
@@ -558,14 +566,42 @@
     </p>
     <p>
         The caption of <a href="#poleForces">figure 3</a> describes the moments about G. The same diagram shows the three
-        contributions to the moment balance about P.
+        contributions to the moment balance about P (in this snapshot of a rightward-accelerating cart and a swinging pole):
     </p>
     <ul>
         <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
-        <li>The inertial force at G points up and to the left, giving an anticlockwise (positive) moment.</li>
+        <li>The inertial force at G points up and to the left (because rightward cart acceleration and inward centripetal
+            acceleration oppose G's motion), giving an anticlockwise (positive) moment.</li>
         <li>The dashed curved arrow shows the body inertial moment. It accounts for the pole's angular acceleration about G and
             points in the opposite direction, clockwise (negative) in this example.</li>
     </ul>
+    <table class="tg" align="center" style="margin: 14px auto; break-inside: avoid; page-break-inside: avoid;">
+        <tr>
+            <th style="text-align:left; padding:8px 12px;">Term in figure 3</th>
+            <th style="text-align:left; padding:8px 12px;">Moment about G (figure 3 caption)</th>
+            <th style="text-align:left; padding:8px 12px;">Moment about P (section 3.5)</th>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Cart-on-pole force $-\mathbf{N}_P$</td>
+            <td style="text-align:left; padding:8px 12px;">Nonzero ($&gt;0$, anticlockwise)</td>
+            <td style="text-align:left; padding:8px 12px;">$0$ (acts through P)</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Pole weight $mg$</td>
+            <td style="text-align:left; padding:8px 12px;">$0$ (acts through G)</td>
+            <td style="text-align:left; padding:8px 12px;">$M_g &lt; 0$ (clockwise)</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Inertial force $\mathbf{F}^i_G$</td>
+            <td style="text-align:left; padding:8px 12px;">$0$ (acts through G)</td>
+            <td style="text-align:left; padding:8px 12px;">$M_G &gt; 0$ (anticlockwise in figure 3)</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; padding:8px 12px;">Body inertial moment $M_{\mathrm{body}}$</td>
+            <td style="text-align:left; padding:8px 12px;">$J\ddot\theta &lt; 0$ (clockwise in figure 3)</td>
+            <td style="text-align:left; padding:8px 12px;">$J\ddot\theta &lt; 0$ (same couple about any point)</td>
+        </tr>
+    </table>
     <p>
         We write $M_G$ for the moment of the inertial force about P. The subscript G marks where the inertial force is represented.
         The part of this force along PG passes through P and has zero moment. The calculation below shows how the cart's
@@ -573,15 +609,15 @@
     </p>
     <p>
         To calculate the remaining moments, consider a planar position vector $\mathbf{r}=(r_x,r_y)$ from the pivot to the point where a
-        force $\mathbf{F}=(F_x,F_y)$ is applied. The signed z component of their cross product is:
+        force $\mathbf{F}=(F_x,F_y)$ is applied. The cross-product notation on the left is shorthand for the signed moment
+        in the plane of the diagram. To calculate it, use the horizontal and vertical components on the right:
     </p>
     <br/>
     $$ [\mathbf{r}\times\mathbf{F}]_z = r_xF_y-r_yF_x $$
     <br/>
     <p>
-        The first product is the moment contribution from the vertical force at horizontal distance $r_x$; the second is the contribution
-        from the horizontal force at vertical distance $r_y$. For example, an upward push to the right of P turns the pole
-        anticlockwise, while a rightward push above P turns it clockwise.
+        An upward push to the right of P turns the pole anticlockwise, giving a positive $r_xF_y$. A rightward push above P
+        turns it clockwise, giving a negative contribution $-r_yF_x$. <a href="#appendixB">Appendix B</a> explains the vector form.
     </p>
     <p>
         Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
@@ -595,8 +631,9 @@
     </p>
     <p>
         The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
-        $\mathbf{1}_R$ be the unit vector from P towards G. Equations (1) and (2) give the components of $r\mathbf{1}_R$
-        as $r\sin\theta$ and $r\cos\theta$. Substituting these four components into the rule above gives the signed moment about P:
+        $\mathbf{1}_R$ be the unit vector from P towards G. The position vector is then $\overrightarrow{PG}=r\mathbf{1}_R$.
+        Its components from (1) and (2) are $r\sin\theta$ and $r\cos\theta$. Substituting the position and force components
+        into the signed moment rule gives:
     </p>
     <br/>
 
@@ -1161,6 +1198,14 @@
         $\ddot x$ or $\ddot\theta$. Section 5 uses the acceleration-independent linear damping models from equations (26) and (32).
     </p>
     <p>
+        Like the applied force $f$, the cart-track force $F_f$ is positive to the right. When the cart moves right, any
+        nonzero resistance acts left, so $F_f&lt;0$. Including this force in the horizontal balance from section 3.4 gives
+    </p>
+    $$ f + F_f - m_c\ddot x + (\mathbf{F}^i_G)_x = 0. $$
+    <p>
+        Substituting (10) and collecting the acceleration terms on the left leaves $f+F_f$ on the right, as in the first balance below.
+    </p>
+    <p>
         When $\dot\theta&gt;0$, the pole rotates clockwise. Any nonzero pivot friction moment then acts anticlockwise, so it is
         positive under the moment convention. Add the signed moment $M_f$ to the left-hand side of (17).
     </p>
@@ -1250,7 +1295,7 @@
     <h3 id="multiplePoles">3.8 Multiple Poles</h3>
     <p>
         The task of balancing an inverted pole can be made more difficult by attaching additional poles to the cart. Here the multiple-pole
-        model consists of $N$ separate, unjointed poles. Each pole is attached directly to the same cart by its own pivot; the poles are not
+        model consists of $N$ separate, unjointed poles. Each pole has its own hinge connecting its base to the cart. The poles are not
         connected to one another as they would be in a serial double pendulum. The model ignores collisions between poles. Each pivot's
         horizontal coordinate is the cart coordinate $x$ plus a fixed offset, so all pivots have the cart acceleration $\ddot x$.
         Pole $i$ has its own angle, angular motion, mass, centre-of-mass distance, body inertia, and pivot friction moment.
@@ -1591,11 +1636,6 @@
         for a slender uniform rod hinged at one end. The centre of mass G is at the midpoint, so $r=PG=L/2$, where $L$ is
         the full length of the rod.
     </p>
-    <p>
-        For a slender uniform rod hinged partway along its length, substitute the actual distance $r=PG$ and the body inertia
-        $J=mL^2/12$ from <a href="#poleInertia">section 4.1</a> into the general equations in
-        <a href="#frictionEquations">section 3.7.3</a> for one pole or <a href="#multiplePoles">section 3.8</a> for multiple poles.
-    </p>
     <br/>
 
     <h3 id="poleInertia">4.1 Rotational Inertia</h3>
@@ -1811,8 +1851,9 @@
 
     <p>
         The recommended equations use the constraints and idealizations in <a href="#physicalModel">section 2</a>, including
-        horizontal cart motion at a fixed height. For a cart supported from below, use the track-contact check in
-        <a href="#trackContact">section 3.7.1 for one pole</a> or <a href="#multiplePoleTrackContact">section 3.8 for multiple poles</a>.
+        horizontal cart motion at a fixed height. For a cart supported from below, first calculate the cart and pole accelerations
+        using (48)–(49) for one pole or (50)–(51) for multiple poles. Then evaluate the track reaction $N_c$ at the same state
+        using the <a href="#trackContact">single-pole</a> or <a href="#multiplePoleTrackContact">multiple-pole</a> contact check.
         The following choices specify how the model treats inertia and friction.
     </p>
 
@@ -1853,6 +1894,9 @@
     <p>
         When $\dot\theta$ is positive, the pole rotates clockwise, so the opposing damping moment is anticlockwise and therefore also positive.
         Use nonnegative damping coefficients for the cart and for the pivot of each pole.
+        Both damping terms vary smoothly through zero as the motion reverses and can be calculated from the velocities alone.
+        A fixed-step integrator can therefore evaluate friction at each trial state without handling a sudden change in force
+        or solving for a contact load that depends on acceleration.
     </p>
     <p>
         For multiple poles, continue to the <a href="#recommendedMultiplePoles">recommended multiple-pole equations</a> in section 5.3.
@@ -1902,9 +1946,9 @@
         <br/>
         <table class="notationTable">
 
-            <tr><td>$\dot x$ &nbsp;</td><td>Horizontal velocity of the cart. A positive value represents movement to the right.</td></tr>
+            <tr><td>$\dot x$ &nbsp;</td><td>Horizontal velocity of the cart (m/s), positive to the right.</td></tr>
 
-            <tr><td>$\ddot x$ &nbsp;</td><td>Horizontal acceleration of the cart. A positive value represents acceleration to the right.</td></tr>
+            <tr><td>$\ddot x$ &nbsp;</td><td>Horizontal acceleration of the cart (m/s<sup>2</sup>), positive to the right.</td></tr>
 
             <tr><td>$m$&nbsp;</td><td>Mass of the pole (in kilograms).</td></tr>
 
@@ -1921,13 +1965,12 @@
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
 
 
-            <tr><td>$\theta$ &nbsp;</td><td>Angle of the pole, in radians. The pole is at 0° when oriented vertically straight up,
-                +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
-                and $\pm180^\circ$ when oriented vertically down.</td></tr>
+            <tr><td>$\theta$ &nbsp;</td><td>Pole angle in radians, measured clockwise from upright.
+                Upright $0$ (0°), right $+\pi/2$ (+90°), left $-\pi/2$ (−90°), down $\pm\pi$ (±180°).</td></tr>
 
-            <tr><td>$\dot \theta$ &nbsp;</td><td>Angular velocity of the pole. A positive value represents clockwise rotation.</td></tr>
+            <tr><td>$\dot \theta$ &nbsp;</td><td>Angular velocity of the pole (rad/s), positive clockwise.</td></tr>
 
-            <tr><td>$\ddot \theta$ &nbsp;</td><td>Angular acceleration of the pole. A positive value represents clockwise acceleration.</td></tr>
+            <tr><td>$\ddot \theta$ &nbsp;</td><td>Angular acceleration of the pole (rad/s<sup>2</sup>), positive clockwise.</td></tr>
 
             <tr><td>$b_c$&nbsp;</td><td>Linear cart-track damping coefficient used in equation (26), in N s/m (newton-seconds per metre).</td></tr>
 
@@ -1989,13 +2032,12 @@
 
             <tr><td>$r_i$&nbsp;</td><td>Distance from the pivot to the centre of mass of pole $i$ (in metres). For a uniform pole hinged at one end, $r_i=L_i/2$.</td></tr>
 
-            <tr><td>$\theta_i$ &nbsp;</td><td>Angle of pole $i$. The pole is at 0° when oriented vertically straight up,
-                +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
-                and $\pm180^\circ$ when oriented vertically down.</td></tr>
+            <tr><td>$\theta_i$ &nbsp;</td><td>Angle of pole $i$ in radians, measured clockwise from upright.
+                Upright $0$ (0°), right $+\pi/2$ (+90°), left $-\pi/2$ (−90°), down $\pm\pi$ (±180°).</td></tr>
 
-            <tr><td>$\dot \theta_i$ &nbsp;</td><td>Angular velocity of pole $i$. A positive value represents clockwise rotation.</td></tr>
+            <tr><td>$\dot \theta_i$ &nbsp;</td><td>Angular velocity of pole $i$ (rad/s), positive clockwise.</td></tr>
 
-            <tr><td>$\ddot \theta_i$ &nbsp;</td><td>Angular acceleration of pole $i$. A positive value represents clockwise acceleration.</td></tr>
+            <tr><td>$\ddot \theta_i$ &nbsp;</td><td>Angular acceleration of pole $i$ (rad/s<sup>2</sup>), positive clockwise.</td></tr>
 
             <tr><td>$b_{p,i}$&nbsp;</td><td>Linear damping coefficient for the pivot of pole $i$, in N m s/rad (newton-metre-seconds per radian). Identical pivots may use the same value.</td></tr>
 
@@ -2078,7 +2120,7 @@
     </p>
     <p>
         Each run simulates 15 seconds with $f=0$ throughout and records the pole angle at each timestep. The pole falls and swings
-        back and forth, while the cart is free to move horizontally in response.
+        about the downward vertical, shown at $\theta=\pi$ (about 3.14 radians) in figures 5 and 6. The cart moves horizontally in response.
         Together with the cart-track and pivot damping, this coupled motion causes the amplitude of the pole's oscillation to decrease over time.
     </p>
     <br/>
@@ -2136,7 +2178,7 @@
     <br/>
 
     <blockquote style="padding:20px">
-        <span><b>Table 5. Timesteps found by the search. At the end of every step, the pole angle differed by less than 0.01 rad
+        <span id="timestepComparison"><b>Table 5. Timesteps found by the search. At the end of every step, the pole angle differed by less than 0.01 rad
             (about 0.57°) from the RK4 reference run with a 1 ms timestep.</b></span>
         <br/>
         <br/>
@@ -2176,13 +2218,15 @@
 
     <h3 id="integrationProcedure">6.3 General Procedure for Numerical Integration</h3>
     <p>
-        The general simulation procedure is to begin with the current model state, evaluate the equations of motion as required by the
-        chosen integration method, calculate the state at the next timestep, and repeat until the desired simulation duration has been
-        reached. Euler, RK2, and RK4 differ in the number and placement of their derivative evaluations within each step.
+        For routine simulation, use classical Runge-Kutta (RK4) or Heun's method (RK2). In the unforced, damped single-pole
+        experiment in section 6.2, Euler's method added energy at a timestep of 0.01 seconds. RK4 and RK2 both met the
+        pole-angle tolerance in far fewer steps than Euler. See <a href="#timestepComparison">table 5</a> for the comparison.
+        For a different simulation, check the timestep by reducing it and comparing the results for the quantities you need.
     </p>
     <p>
-        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step. The companion
-        implementation [6] takes one force value per timestep.
+        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step.
+        Use the chosen method to advance the state, then repeat from the new state with the next step's force.
+        The companion implementation [6] takes one force value per timestep.
     </p>
 
     <h4>Euler Update</h4>
@@ -2232,11 +2276,14 @@
 
     <h4>Runge-Kutta Updates</h4>
     <p>
-        Write the cart and pole positions and velocities together as a state vector
-        $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$. For a trial state $\mathbf{s}$ and the
-        step's force $f_n$, let $\mathbf{D}(\mathbf{s},f_n)$ return the time derivatives
-        $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$ in that order. Calculate the cart
-        acceleration first, then use it to calculate the pole accelerations from the same trial state.
+        For one pole the state is $\mathbf{s}=(x,\dot x,\theta,\dot\theta)$. Given a trial state and the step's force $f_n$,
+        the derivative function returns $\mathbf{D}(\mathbf{s},f_n)=(\dot x,\ddot x,\dot\theta,\ddot\theta)$.
+        Calculate $\ddot x$ from (48), then use it in (49) to calculate $\ddot\theta$ at that same trial state.
+    </p>
+    <p>
+        For $N$ poles the state is $\mathbf{s}=(x,\dot x,\theta_1,\dot\theta_1,\ldots,\theta_N,\dot\theta_N)$ and its
+        derivative is $(\dot x,\ddot x,\dot\theta_1,\ddot\theta_1,\ldots,\dot\theta_N,\ddot\theta_N)$.
+        Calculate $\ddot x$ once from (50), then use it in (51) for each pole at the same trial state.
     </p>
     <p>
         Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
@@ -2371,7 +2418,8 @@
         $-J\boldsymbol{\alpha}$ appears in equation (A2).
     </p>
     <p>
-        If moments are instead taken about pivot P, the same inertial force has lever arm $\mathbf{r}_{PG}$ and contributes the moment
+        For moments about P, the position vector from P to G is $\mathbf{r}_{PG}=\overrightarrow{PG}=r\mathbf{1}_R$, as in
+        <a href="#momentsAboutP">section 3.5</a>. The inertial force at G therefore contributes the moment
         $\mathbf{r}_{PG}\times\mathbf{F}^i_G$. The rotational inertial term $-J\boldsymbol{\alpha}$ is already a pure moment, also called a
         couple, so its value does not change when the moment centre moves from G to P. The balance about P is therefore:
     </p>
