@@ -175,33 +175,36 @@
     <blockquote style="background-color:eeeeee; padding:20px">
         <span><b>Table 1: Symbols and labels used in figure 1 and throughout this paper</b></span>
         <table class="notationTable">
-            <tr><td>$O$ &nbsp;</td><td>Origin of the fixed Cartesian $xy$ coordinate frame. The positive $x$ direction is to the right and the positive $y$ direction is upwards.</td></tr>
+            <tr><td>$O$ &nbsp;</td><td>Origin of the fixed Cartesian XY coordinate frame. The positive $x$ direction is to the right and the positive $y$ direction is upwards.</td></tr>
             <tr><td>$C$ &nbsp;</td><td>The cart's centre of mass.</td></tr>
             <tr><td>$P$ &nbsp;</td><td>Pivot point of the inverted pendulum.</td></tr>
             <tr><td>$G$ &nbsp;</td><td>The pendulum or pole's centre of mass, located at distance $r$ from point P.</td></tr>
             <tr><td>$L$ &nbsp;</td><td>Full physical length of the pole.</td></tr>
             <tr><td>$r$ &nbsp;</td><td>Distance from pivot point P to the pendulum or pole's centre of mass. For a uniform pole hinged at one end, $r=L/2$.</td></tr>
-            <tr><td>$R,T$ &nbsp;</td><td>The radial-tangential (<i>RT</i>) coordinate frame. The radial <i>R</i> axis is parallel to the pendulum
-                (vector PG), and the tangential <i>T</i> axis is perpendicular to it. This frame rotates and moves horizontally relative
-                to the fixed (or 'world') Cartesian coordinate frame.</td></tr>
+            <tr><td>$R,T$ &nbsp;</td><td>Radial and tangential axes of the frame that moves with P and rotates with the pole.
+                The positive $R$ direction is from P towards G. The positive $T$ direction is 90° clockwise from it.</td></tr>
             <tr><td>$x$ &nbsp;</td><td>Horizontal coordinate of the cart on the track.</td></tr>
             <tr><td>$\theta$ &nbsp; </td><td>Angle of the pendulum in radians, measured as a deviation from the vertical. The pendulum is at 0° when oriented vertically straight up,
                 +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
                  and $\pm180^\circ$ when oriented vertically down.</td></tr>
             <tr><td>$m$ &nbsp;</td><td>Mass of the pendulum or pole.</td></tr>
             <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is the positive magnitude of the acceleration
-                caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth); its downward direction is encoded by the signs in the equations.</td></tr>
+                caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth). The downward arrow $mg$ in figure 1 shows the pole's weight.</td></tr>
             <tr><td>$f$ &nbsp;</td><td>An external variable horizontal force applied to the cart (in <a href="https://en.wikipedia.org/wiki/Newton_(unit)">Newtons</a>). A positive
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
         </table>
         <span>Selected additional symbols used throughout this paper:</span>
         <table class="notationTable">
             <tr><td>$\dot x, \ddot x$ &nbsp;</td><td>The cart's x-axis velocity and acceleration, respectively.</td></tr>
-            <tr><td>$\dot x_G, \ddot x_G$ &nbsp;</td><td>Point G's x-axis velocity and acceleration, respectively.</td></tr>
+            <tr><td>$\ddot x_G, \ddot y_G$ &nbsp;</td><td>Horizontal and vertical components of G's acceleration relative to the track.</td></tr>
             <tr><td>$m_c$ &nbsp;</td><td>Total mass of the cart, including any wheels.</td></tr>
             <tr><td>$m_{\mathrm{tot}}$ &nbsp;</td><td>Total mass of the cart-pole system. For one pole, $m_{\mathrm{tot}}=m_c+m$; for multiple poles, $m_{\mathrm{tot}}=m_c+\sum_i m_i$.</td></tr>
             <tr><td>$J$ &nbsp;</td><td>The pole's mass moment of inertia about the axis through G perpendicular to the $xy$ plane,
                 in kg m<sup>2</sup>. For an ideal point-mass pendulum, $J=0$.</td></tr>
+            <tr><td>$N_c$</td><td>Total upward support force exerted by the track on the cart.</td></tr>
+            <tr><td>$\mathbf{N}_P$</td><td>Force exerted by the pole on the cart at P. The cart exerts $-\mathbf{N}_P$ on the pole.</td></tr>
+            <tr><td>$\mathbf{F}^i_G$</td><td>Pole's inertial force at G, equal to $-m\mathbf{a}_G$, where $\mathbf{a}_G$ is G's acceleration relative to the track.</td></tr>
+            <tr><td>$M_{\mathrm{body}}$</td><td>Body inertial moment of the pole, $J\ddot\theta$, shown by the dashed curved arrow in figure 3.</td></tr>
         </table>       
         <br/>
         <br/>
@@ -210,13 +213,10 @@
         <table class="notationTable">
             <tr><td>A positive horizontal force represents a push to the right.</td></tr>
             <tr><td>A positive vertical force represents a push upwards.</td></tr>
-            <tr><td>A positive angular velocity represents clockwise rotation.</td></tr>
-            <tr><td>A positive angular acceleration represents clockwise acceleration.</td></tr>
-            <tr><td>A moment is the turning effect of a force about a point or axis; it is also called torque.</td></tr>
-            <tr><td>Moments follow the right-hand rule and are positive <b>anticlockwise</b>, whereas the angular-coordinate scalars
-                $\theta$, $\dot\theta$, and $\ddot\theta$ are positive clockwise. With $\hat{\mathbf z}$ denoting the unit vector pointing
-                out of the page, their vector forms are therefore $\boldsymbol{\omega}=-\dot\theta\hat{\mathbf z}$ and
-                $\boldsymbol{\alpha}=-\ddot\theta\hat{\mathbf z}$. See appendix B for a fuller explanation.</td></tr>
+            <tr><td>Clockwise is positive for the pole's angle $\theta$, angular velocity $\dot\theta$, and angular acceleration $\ddot\theta$.</td></tr>
+            <tr><td>A moment (torque) is the turning effect of a force about a point or axis. Anticlockwise moments are positive.
+                <a href="#momentsAboutP">Section 3.5</a> uses these signs to derive the body inertial moment.
+                <a href="#appendixB">Appendix B</a> relates angular velocity and acceleration to their right-hand-rule vectors.</td></tr>
         </table>
     </blockquote>
 
@@ -608,15 +608,15 @@
     </p>
     <p>
         To calculate the remaining moments, consider a planar position vector $\mathbf{r}=(r_x,r_y)$ from the pivot to the point where a
-        force $\mathbf{F}=(F_x,F_y)$ is applied. The signed z component of their cross product is:
+        force $\mathbf{F}=(F_x,F_y)$ is applied. The cross-product notation on the left is shorthand for the signed moment
+        in the plane of the diagram. To calculate it, use the horizontal and vertical components on the right:
     </p>
     <br/>
     $$ [\mathbf{r}\times\mathbf{F}]_z = r_xF_y-r_yF_x $$
     <br/>
     <p>
-        The first product is the moment contribution from the vertical force at horizontal distance $r_x$; the second is the contribution
-        from the horizontal force at vertical distance $r_y$. For example, an upward push to the right of P turns the pole
-        anticlockwise, while a rightward push above P turns it clockwise.
+        An upward push to the right of P turns the pole anticlockwise, giving a positive $r_xF_y$. A rightward push above P
+        turns it clockwise, giving a negative contribution $-r_yF_x$. <a href="#appendixB">Appendix B</a> explains the vector form.
     </p>
     <p>
         Taking moments about the moving pivot P instead of G adds the same vector $\overrightarrow{PG}$ to each force's
@@ -630,8 +630,9 @@
     </p>
     <p>
         The inertial force on G is $\mathbf{F}^i_G$, whose x and y components are given by equations (10) and (11). Let
-        $\mathbf{1}_R$ be the unit vector from P towards G. Equations (1) and (2) give the components of $r\mathbf{1}_R$
-        as $r\sin\theta$ and $r\cos\theta$. Substituting these four components into the rule above gives the signed moment about P:
+        $\mathbf{1}_R$ be the unit vector from P towards G. The position vector is then $\overrightarrow{PG}=r\mathbf{1}_R$.
+        Its components from (1) and (2) are $r\sin\theta$ and $r\cos\theta$. Substituting the position and force components
+        into the signed moment rule gives:
     </p>
     <br/>
 
@@ -2422,7 +2423,8 @@
         $-J\boldsymbol{\alpha}$ appears in equation (A2).
     </p>
     <p>
-        If moments are instead taken about pivot P, the same inertial force has lever arm $\mathbf{r}_{PG}$ and contributes the moment
+        For moments about P, the position vector from P to G is $\mathbf{r}_{PG}=\overrightarrow{PG}=r\mathbf{1}_R$, as in
+        <a href="#momentsAboutP">section 3.5</a>. The inertial force at G therefore contributes the moment
         $\mathbf{r}_{PG}\times\mathbf{F}^i_G$. The rotational inertial term $-J\boldsymbol{\alpha}$ is already a pure moment, also called a
         couple, so its value does not change when the moment centre moves from G to P. The balance about P is therefore:
     </p>

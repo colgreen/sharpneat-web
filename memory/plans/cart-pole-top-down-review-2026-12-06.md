@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 Target: [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) and Figures 1–4
 
-**Findings 1 and 2 are resolved.** Finding 3 is next for discussion.
+**Findings 1–3 are resolved.** Finding 4 is next.
 
 ## Goal & Audience
 
@@ -34,7 +34,7 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 | --- | --- | --- |
 | 1 | Mechanics onboarding, diagram-to-prose alignment, and force imbalance in Figures 2–3 | Resolved (2026-12-06) |
 | 2 | Reading-route bypass gaps when jumping to §3.7.3 and §6.3 | Resolved (2026-12-06) |
-| 3 | Cross-product machinery and Table 1 symbol hygiene | Pending discussion |
+| 3 | Cross-product machinery and Table 1 symbol hygiene | Resolved (2026-12-07) |
 | 4 | Angular units in Table 3, radian benchmarks, and Figure 1 / §3.2 coordinate bridge | Pending discussion |
 | 5 | Minor edge-case and implementation polish (§4 interior hinge, §5.1 contact timing, §6.2 reference angle) | Pending discussion |
 
@@ -78,7 +78,8 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ### Finding 3: Cross-Product Machinery and Table 1 Symbol Hygiene
 
-- **Status:** Pending discussion
+- **Status:** Resolved (2026-12-07). Table 1 identifies the positive RT directions, both components of G's track-relative acceleration and the force-diagram symbols. Section 3.5 explains the planar moment rule and identifies the vector from P to G. Appendix A connects its notation to (13). The angular-vector signs remain explicit in Appendix B and the body-moment derivation retains the angular-acceleration sign in (16).
+- **Checks performed:** Compared the Table 1 entries with the labels in Figures 1–3 and the derivation. Checked the upright RT directions against (1)–(4), the two force-component signs against (13) and Appendix B, and the position vector against Appendix A. Equation tags are unchanged. All 58 internal links resolve to the intended set of 30 unique IDs.
 - **Where:**
   - [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) Table 1 (lines 176–220), §3.2 (lines 463–478), §3.5 (lines 574–701), and Appendix A (lines 2374–2380)
 - **Observations & Reader Consequence:**
@@ -126,6 +127,6 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ## Next Actions
 
-1. Discuss Finding 3 on cross products and the symbols in Table 1.
-2. Work through Findings 3–5 one at a time with small, reviewable edits and verification after each change.
+1. Review Finding 4 on angular units and pivot offsets.
+2. Work through Findings 4–5 one at a time with small, reviewable edits and verification after each change.
 3. Update [cart-pole-equations.md](../cart-pole-equations.md) and [summary.md](../summary.md) once agreed changes are completed.
