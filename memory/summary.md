@@ -27,12 +27,9 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - The fresh review at `a4436ae` verified the recommended equations and reproduced the Table 5 results. Six proposed improvements await discussion, starting with the introduction to the two balances and the use of Figure 3 about both G and P. [Review record](cart-pole-equations.md#fresh-top-down-review-at-a4436ae-2026-12-06)
 
-## How To Resume
+- The five-finding review closed on 2026-12-07. Commit `c58a31e` contains the completed plan and verification record. Figures 2–3 show balanced force arrows, and §3.5 compares moments about G and P. Both reading routes explain friction signs, damping and integration. Tables 1–3 clarify notation and angular units. The article also identifies the base hinges, pivot offsets, track-contact calculation order and downward angle in the plots.
 
-In the [five-finding review plan](plans/cart-pole-top-down-review-2026-12-06.md), Findings 1 and 2 are resolved. Figures 2–3 show the balanced force arrows, and §3.5 compares moments about G and P. Both reading routes now explain the friction signs, damping choice and integration procedure at the sections where readers need them.
-Finding 3 is resolved. Table 1 defines the RT directions, and §3.5 and Appendix A use the same position vector to explain moments about P.
-Finding 4 is resolved. Tables 1–3 give consistent angular units, and §3.2 explains the pivot offsets shown in Figures 1 and 4.
-Finding 5 is resolved, completing the five-finding review. The single- and multiple-pole models specify a hinge at the base of each pole. Sections 5.1 and 6.2 clarify when to evaluate track contact and how to read the downward angle in the plots.
+## How To Resume
 
 1. Read `AGENTS.md`.
 2. Read this file and `memory/map.md`.
