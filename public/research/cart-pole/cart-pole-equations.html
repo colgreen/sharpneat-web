@@ -591,8 +591,8 @@
             points in the opposite direction, clockwise (negative) in this example.</li>
     </ul>
     <p>
-        We write $M_G$ for the moment about P of the inertial force at G. The subscript G identifies
-        the point where the force acts.
+        We write $M_P(\mathbf{F}^i_G)$ for the signed moment about P of the inertial force acting at G.
+        Taking the moment of the same force about G gives $M_G(\mathbf{F}^i_G)=0$ because its line of action passes through G.
     </p>
     <table class="tg" align="center" style="margin: 14px auto; break-inside: avoid; page-break-inside: avoid;">
         <tr>
@@ -612,8 +612,8 @@
         </tr>
         <tr>
             <td style="text-align:left; padding:8px 12px;">Inertial force $\mathbf{F}^i_G$ at G</td>
-            <td style="text-align:left; padding:8px 12px;">$0$ (acts through G)</td>
-            <td style="text-align:left; padding:8px 12px;">Anticlockwise about P in figure 3 ($M_G &gt; 0$)</td>
+            <td style="text-align:left; padding:8px 12px;">$M_G(\mathbf{F}^i_G)=0$</td>
+            <td style="text-align:left; padding:8px 12px;">$M_P(\mathbf{F}^i_G)&gt;0$ (anticlockwise in figure 3)</td>
         </tr>
         <tr>
             <td style="text-align:left; padding:8px 12px;">Body inertial moment $M_{\mathrm{body}}$</td>
@@ -623,7 +623,7 @@
     </table>
     <p>
         The component of $\mathbf{F}^i_G$ along PG passes through P and has zero moment about P. The calculation below shows how the cart's
-        acceleration and G's tangential acceleration relative to P contribute to $M_G$.
+        acceleration and G's tangential acceleration relative to P contribute to $M_P(\mathbf{F}^i_G)$.
     </p>
     <p>
         To calculate the remaining moments, consider a planar position vector $\mathbf{r}=(r_x,r_y)$ from the pivot to the point where a
@@ -657,7 +657,7 @@
 
     \begin{align}
 
-        M_G & = \left[ r\mathbf{1}_R \times \mathbf{F}^i_G \right]_z \tag{13} \\[3ex]
+        M_P(\mathbf{F}^i_G) &= \left[ r\mathbf{1}_R \times \mathbf{F}^i_G \right]_z \tag{13} \\[3ex]
 
             &= (r\sin\theta)(\mathbf{F}^i_G)_y-(r\cos\theta)(\mathbf{F}^i_G)_x \\[3ex]
 
@@ -670,14 +670,14 @@
 
             &= mr \left[ r\ddot\theta (\sin^2\theta + \cos^2\theta) + \ddot x \cos\theta \right] \\[3ex]
 
-        M_G &= mr ( r\ddot\theta + \ddot x \cos\theta ) \tag{14}
+        M_P(\mathbf{F}^i_G) &= mr ( r\ddot\theta + \ddot x \cos\theta ) \tag{14}
 
     \end{align}
     <br/>
 
     <blockquote style="background-color:eeeeee; padding: 14px">
         <p>
-            $M_G$ is the signed moment about P resulting from the inertial force at G. The first part of equation (14),
+            The first term in equation (14),
             $mr^2\ddot\theta$, is the rotational inertia contribution associated with the centre of mass moving around pivot
             point P. This term is already present before adding any separate body inertia term for an extended pole.
         </p>
@@ -689,8 +689,8 @@
         <p>
             The cross product is not <a href="https://en.wikipedia.org/wiki/Commutative_property">commutative</a>, so the operand order in
             equation (13) matters. By the right-hand rule, a result directed into the page corresponds to a negative (clockwise) moment.
-            For an upright pole, G lies directly above P, so equation (13) gives $M_G=-r(\mathbf{F}^i_G)_x$, which is negative for a
-            rightward inertial-force component at G.
+            For an upright pole, G lies directly above P, so equation (13) gives $M_P(\mathbf{F}^i_G)=-r(\mathbf{F}^i_G)_x$.
+            A rightward inertial-force component at G therefore gives a negative moment about P.
         </p>
     </blockquote>
     <br/>
@@ -760,7 +760,7 @@
     <br/>
     \begin{align}
 
-        M_G + M_g + M_{\mathrm{body}} &= 0 \tag{17} \\[3ex]
+        M_P(\mathbf{F}^i_G) + M_g + M_{\mathrm{body}} &= 0 \tag{17} \\[3ex]
 
         mr ( r\ddot\theta + \ddot x \cos\theta ) -mgr\, \sin\theta + J \ddot\theta &= 0 \tag{18}
 
@@ -1228,7 +1228,7 @@
         positive under the moment convention. Add the signed moment $M_f$ to the left-hand side of (17).
     </p>
     <br/>
-    $$ M_G + M_g + M_{\mathrm{body}} + M_f = 0 $$
+    $$ M_P(\mathbf{F}^i_G) + M_g + M_{\mathrm{body}} + M_f = 0 $$
     <br/>
     <p>
         Expanding the moments as in (18) and moving $M_f$ to the right-hand side gives the minus sign in the second balance below.
@@ -2473,7 +2473,8 @@
 
         <p>
             The three terms are, in order: the ordinary external moments about P; the moment of the centre-of-mass inertial force about P;
-            and the rotational inertial moment of the body. In section 3.5, the second term becomes $M_G$ and includes the
+            and the rotational inertial moment of the body. In section 3.5, the signed $z$ component of the second term is
+            $M_P(\mathbf{F}^i_G)$ in (13) and includes the
             $mr^2\ddot\theta$ contribution, while the third becomes $M_{\mathrm{body}}=J\ddot\theta$. The ordinary pivot reaction contributes no moment
             about P because it is applied at P itself.
         </p>

@@ -20,6 +20,8 @@ I found no error in the recommended equations (48)–(51) for the stated model. 
 
 ### 2. Give the moment centre one consistent meaning in the notation
 
+**Resolved 7 December 2026.** Section 3.5 names the moment about P of the inertial force at G as $M_P(\mathbf F_G^i)$. Its comparison table shows the same force has zero moment about G. Equations (13), (14) and (17), the friction balance in §3.7.3 and Appendix A use the new label. The Figure 3 arrow geometry gives a positive moment about P and zero about G. Substituting the force components from (10)–(11) into (13) reproduced (14) in 90 numerical cases to within $1.2\times10^{-16}$ N m. In the upright cases (13) reduced to $-r(\mathbf F_G^i)_x$.
+
 **High · §2.1, Figure 3, §3.5 (13)–(18) and Appendix A.** In $\sum M_G^{\mathrm{ext}}$, G identifies the point *about which* moments are taken. In $M_G$, G identifies *where the inertial force acts*, and the moment is taken about P. Section 3.5 explains the change and its comparison table is correct. A reader who carries the first meaning into (17) can nevertheless discard $M_G$ because the force passes through G. That removes the cart-acceleration term from the pole equation.
 
 **Correction.** Use an explicit label such as $M_P(\mathbf F_G^i)$ for this term in the comparison table, the ensuing derivation and Appendix A. Keep Figure 3 and reuse its two moment centres. The drawing already contains the geometry needed to read the new label.

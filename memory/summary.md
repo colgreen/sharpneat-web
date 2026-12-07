@@ -31,7 +31,7 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - All five findings from the 7 December review of `c849220` are resolved. The article now explains the force arrows and the two balances before the derivation, defines the moment about P at first use, and gives checks for controller timing and two-pole accelerations. [Review record](cart-pole-equations.md#7-december-2026-review)
 
-- The [fresh sixth-form reader review](plans/cart-pole-student-review-b1e937b-2026-12-07.md) covers the working-tree article at `b1e937b`, including the two-pole checkpoint. It verified (48)–(51) and the Table 5 errors. Finding 1 is complete. Section 6.3 gives the stage forces for both continuous inputs and held controller commands. Five proposed changes await discussion, starting with the meaning of the moment subscript G.
+- The [fresh sixth-form reader review](plans/cart-pole-student-review-b1e937b-2026-12-07.md) covers the working-tree article at `b1e937b`, including the two-pole checkpoint. It verified (48)–(51) and the Table 5 errors. Findings 1 and 2 are complete. Section 6.3 gives the stage forces for continuous inputs and held controller commands. Section 3.5 and Appendix A use $M_P(\mathbf F_G^i)$ for the moment about P of the inertial force at G. Four proposed changes await discussion, starting with the total track reaction.
 
 ## How To Resume
 
