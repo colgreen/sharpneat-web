@@ -242,6 +242,17 @@ The review of `c849220` closed with all five findings resolved. Equations (48)�
 4. Section 3.5 defines $M_G$ before the comparison table as the moment about P of the inertial force at G. The table gives zero moment about G and a positive moment about P for the snapshot in Figure 3, consistent with (13).
 5. The two-pole check in §6.3 gives +0.816327 m/s² for the cart, −1.224490 rad/s² for the upright pole, and +29.4 rad/s² for the horizontal pole. An independent solve of the three balances reproduced those values. Swapping the pole records exchanged only their angular accelerations. Removing the horizontal pole recovered the single-pole example.
 
+## Sixth-form reader review, 7 December 2026
+
+All six findings from the review of the working tree at `b1e937b` are complete. The review checked (48)–(51) against the force and moment balances in 360 states and reproduced the three maximum angle differences in Table 5.
+
+1. Section 6.3 gives the Heun and RK4 stage forces for continuous inputs and held controller commands. A one-second ramp from 0 to 1 N gave an impulse of 0.5 N s for the continuous input and 0.45 N s for ten held samples.
+2. Section 3.5 and Appendix A write $M_P(\mathbf F_G^i)$ for the moment about P of the inertial force at G. Its moment about G is zero. Equations (13) and (14) agreed in 90 numerical cases.
+3. The single- and multiple-pole contact notes and §5.1 explain the limit of the total track reaction. With two wheel contacts 0.40 m apart, a 10 N total and a 2 N m anticlockwise moment about their midpoint leave the left wheel unloaded.
+4. Section 2.1 introduces the reaction and inertial forces alongside Figures 2–3. The hinge pair in Figure 2 cancels. In Figure 3 the two solid forces accelerate G down and right, so its inertial force points up and left.
+5. Section 3.8 identifies $\ddot x_{G_i}$ as the horizontal acceleration of pole $i$'s centre of mass relative to the track. The pole-on-cart hinge force has horizontal component $-m_i\ddot x_{G_i}=\tilde F_i$. Substitution of (28) into the frictionless cart-only balance recovers (37) for one pole.
+6. Section 6.3 works through a 0.01 s Heun step from the horizontal release in Table 4. The trial angular velocity is 0.147 rad/s, the angle advances by 0.000735 rad, and the final angular velocity is 0.14697795 rad/s. An independent solution of the coupled balances reproduced all four final state values. All 62 internal article links resolved at closure.
+
 ## Resume
 
 Read this file, `decisions.md`, and any relevant entries in `sources.md`, then inspect the canonical article. Read the article itself rather than historical revision logs when reviewing equations or prose.

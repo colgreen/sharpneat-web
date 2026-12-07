@@ -1355,7 +1355,8 @@
     <br/>
 
     <p>
-        The hinge supplies the only horizontal force on pole $i$, so its horizontal component is $m_i\ddot x_{G_i}$.
+        Let $\ddot x_{G_i}$ denote the horizontal acceleration of pole $i$'s centre of mass relative to the track.
+        The hinge supplies the only horizontal force on that pole, so its horizontal component is $m_i\ddot x_{G_i}$.
         The pole exerts the opposite force on the cart at the hinge. Its horizontal component is therefore
         $-m_i\ddot x_{G_i}=\tilde{F_i}$, as in (28) for one pole.
     </p>
@@ -2145,7 +2146,7 @@
     <br/>
     <p>
         The remaining initial state variables are set to zero: cart position $x$, cart velocity $\dot x$, and pole angular velocity
-        $\dot\theta$.
+        $\dot\theta$. The <a href="#heunExample">worked Heun step</a> in section 6.3 starts from this horizontal release.
     </p>
     <p>
         Each run simulates 15 seconds with $f=0$ throughout and records the pole angle at each timestep. The pole falls and swings
@@ -2353,6 +2354,38 @@
     \begin{align*}
         \mathbf{k}_2 &= \mathbf{D}(\mathbf{s}_n+\tau\mathbf{k}_1,f_{\mathrm{end}}) \\[1ex]
         \mathbf{s}_{n+1} &= \mathbf{s}_n+\frac{\tau}{2}(\mathbf{k}_1+\mathbf{k}_2).
+    \end{align*}
+
+    <h6 id="heunExample">Worked Heun Step</h6>
+    <p>
+        Release the pole from rest pointing to the right, using the parameters in <a href="#experimentParameters">table 4</a>.
+        The starting state is $(0,0,\pi/2,0)$. Use $f=0$ throughout a step of duration $\tau=0.01\,\mathrm{s}$.
+        At the start, (48) gives $\ddot x_0=0$ and (49) gives $\ddot\theta_0=3g/(4r)=14.7\,\mathrm{rad/s^2}$.
+    </p>
+    <p>
+        Both starting velocities and the starting cart acceleration are zero, so the Euler trial leaves $x$, $\dot x$ and
+        $\theta$ at their initial values.
+        The trial angular velocity is $\dot\theta_{\mathrm{trial}}=\tau\ddot\theta_0=0.147\,\mathrm{rad/s}$.
+        Using this velocity in (48) and (49) gives the accelerations for the second stage.
+    </p>
+    \begin{align*}
+        \ddot x_{\mathrm{trial}} &= \frac{mr\dot\theta_{\mathrm{trial}}^2}{m_c+m}
+            \approx 0.000982227\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta_{\mathrm{trial}} &= \frac{3}{4r}\left(g-\frac{b_p\dot\theta_{\mathrm{trial}}}{mr}\right)
+            = 14.69559\,\mathrm{rad/s^2}.
+    \end{align*}
+    <p>
+        Advance from the starting state using the average of the two stage derivatives. For example, the angular velocities
+        at the two stages are $0$ and $0.147\,\mathrm{rad/s}$. Their average is $0.0735\,\mathrm{rad/s}$, so the Heun step
+        advances the angle clockwise by $0.000735\,\mathrm{rad}$.
+    </p>
+    \begin{align*}
+        x_1 &= 0\,\mathrm{m}, \\[1ex]
+        \dot x_1 &= \frac{\tau}{2}\big(\ddot x_0+\ddot x_{\mathrm{trial}}\big)
+            \approx 4.91114\times10^{-6}\,\mathrm{m/s}, \\[1ex]
+        \theta_1 &= (\pi/2+0.000735)\,\mathrm{rad}, \\[1ex]
+        \dot\theta_1 &= \frac{\tau}{2}(14.7+14.69559)\,\mathrm{rad/s^2}
+            = 0.14697795\,\mathrm{rad/s}.
     \end{align*}
 
     <h5>Classical Runge-Kutta (RK4)</h5>

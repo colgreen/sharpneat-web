@@ -31,7 +31,7 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - All five findings from the 7 December review of `c849220` are resolved. The article now explains the force arrows and the two balances before the derivation, defines the moment about P at first use, and gives checks for controller timing and two-pole accelerations. [Review record](cart-pole-equations.md#7-december-2026-review)
 
-- The [fresh sixth-form reader review](plans/cart-pole-student-review-b1e937b-2026-12-07.md) covers the working-tree article at `b1e937b`, including the two-pole checkpoint. It verified (48)–(51) and the Table 5 errors. Findings 1–5 are complete. Section 6.3 gives the stage forces for continuous inputs and held controller commands. Section 3.5 and Appendix A use $M_P(\mathbf F_G^i)$ for the moment about P of the inertial force at G. The contact notes and §5.1 explain why one wheel can unload while the total track reaction stays positive. Section 2.1 introduces the reaction and inertial terms alongside Figures 2–3. Section 3.8 explains why the pole-on-cart hinge force has horizontal component $\tilde F_i$ and how each pole enters (37). Finding 6, a worked Heun step, remains open.
+- The [sixth-form reader review](cart-pole-equations.md#sixth-form-reader-review-7-december-2026) closed on 7 December 2026 with all six findings resolved. The article now explains the force diagrams, moment notation, wheel loads and hinge forces where they enter the derivation. Section 6.3 gives the force at each integration stage and works through a full Heun step from Table 4.
 
 ## How To Resume
 
