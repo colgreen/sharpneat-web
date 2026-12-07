@@ -275,12 +275,16 @@
         Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
-        Figures 2 and 3 show a snapshot in which the applied push accelerates the cart to the right ($\ddot x&gt;0$) while
-        the tilted, swinging pole accelerates anticlockwise ($\ddot\theta&lt;0$), so $\mathbf{F}^i_G$ points up and to the left.
-        Figure 3 illustrates the rotational balance about G: $-\mathbf{N}_P$ acts below G to produce the anticlockwise
-        angular acceleration, balanced by the clockwise body inertial moment $M_{\mathrm{body}}$. In
-        <a href="#momentsAboutP">section 3.5</a>, we reuse the same diagram to take moments about P instead, so that
-        $-\mathbf{N}_P$ has zero moment arm and drops out of the equation.
+        Figures 2 and 3 show one instant when the pole is tilted about 35° clockwise from upright and the cart is
+        accelerating to the right. In figure 3, the hinge-force arrow at P points up and to the right. Its vertical rise
+        is shorter than the downward weight arrow, so the net force on the pole points down and to the right.
+        G therefore accelerates down and to the right relative to the track, and its inertial force
+        $\mathbf{F}^i_G=-m\mathbf{a}_G$ points up and to the left. Even at this same angle, the vertical hinge force
+        can be different because G's vertical acceleration also depends on the pole's angular speed and angular acceleration.
+    </p>
+    <p>
+        Figure 3 shows the moments about G. In <a href="#momentsAboutP">section 3.5</a>, we use the same diagram
+        to take moments about P, where the cart's force on the pole has zero moment arm.
     </p>
 
     <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
@@ -293,9 +297,10 @@
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at the midpoint G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment pointing clockwise." />
-        <figcaption><b>Figure 3.</b><br/>Pole on its own, with moments taken about its centre of mass G at the midpoint. The weight $mg$
-            and the inertial force $\mathbf F^i_G$ both act through G, so their moments about G are zero. The cart's force
+        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with PG marked r. The cart pushes up and right at P. At the midpoint G, weight points down and the dashed inertial force points up and left. The solid curved arrow marks anticlockwise moments as positive. The dashed curved arrow shows the clockwise body inertial moment." />
+        <figcaption><b>Figure 3.</b><br/>Pole on its own. At the instant shown, the hinge force and weight together accelerate the centre of mass G
+            down and to the right. The dashed inertial force $\mathbf F^i_G$ points up and to the left. Both $\mathbf F^i_G$
+            and the weight $mg$ act through G, so their moments about G are zero. The cart's force
             $-\mathbf N_P$ acts along a line that passes below G and gives an anticlockwise moment. The curved arrow marked
             $+$ shows that this moment is positive. The resulting angular acceleration is anticlockwise, so $\ddot\theta&lt;0$
             because $\theta$ increases clockwise. The dashed curved arrow shows the opposing clockwise body inertial moment,
@@ -306,6 +311,16 @@
     <br/>
 
     <h2 id="derivation">3. Equations of Motion (Derivations)</h2>
+
+    <p>
+        Suppose we know the cart's position and velocity, the pole's angle and angular velocity, and the horizontal
+        force $f$ applied to the cart at one instant. What are the cart's acceleration $\ddot x$ and the pole's angular
+        acceleration $\ddot\theta$ at that instant? We obtain one equation by balancing horizontal forces on the cart
+        and pole together (<a href="#combinedForces">figure 2</a>), where the two hinge forces cancel. We obtain the
+        second by taking moments about P for the pole alone (<a href="#poleForces">figure 3</a>), where the hinge force
+        acts through P and therefore has zero moment. Both balances use the inertial force at the pole's centre of mass G.
+        To find it, we calculate G's acceleration relative to P and then add the pivot's acceleration relative to the track.
+    </p>
 
     <h3>3.1 Acceleration of Point G Relative to Point P</h3>
 
@@ -570,11 +585,15 @@
     </p>
     <ul>
         <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
-        <li>The inertial force at G points up and to the left (because rightward cart acceleration and inward centripetal
-            acceleration oppose G's motion), giving an anticlockwise (positive) moment.</li>
+        <li>The inertial force at G points up and to the left. Its upward component acts to the right of P, and its
+            leftward component acts above P. Both give an anticlockwise (positive) moment about P.</li>
         <li>The dashed curved arrow shows the body inertial moment. It accounts for the pole's angular acceleration about G and
             points in the opposite direction, clockwise (negative) in this example.</li>
     </ul>
+    <p>
+        We write $M_G$ for the moment about P of the inertial force at G. The subscript G identifies
+        the point where the force acts.
+    </p>
     <table class="tg" align="center" style="margin: 14px auto; break-inside: avoid; page-break-inside: avoid;">
         <tr>
             <th style="text-align:left; padding:8px 12px;">Term in figure 3</th>
@@ -592,9 +611,9 @@
             <td style="text-align:left; padding:8px 12px;">$M_g &lt; 0$ (clockwise)</td>
         </tr>
         <tr>
-            <td style="text-align:left; padding:8px 12px;">Inertial force $\mathbf{F}^i_G$</td>
+            <td style="text-align:left; padding:8px 12px;">Inertial force $\mathbf{F}^i_G$ at G</td>
             <td style="text-align:left; padding:8px 12px;">$0$ (acts through G)</td>
-            <td style="text-align:left; padding:8px 12px;">$M_G &gt; 0$ (anticlockwise in figure 3)</td>
+            <td style="text-align:left; padding:8px 12px;">Anticlockwise about P in figure 3 ($M_G &gt; 0$)</td>
         </tr>
         <tr>
             <td style="text-align:left; padding:8px 12px;">Body inertial moment $M_{\mathrm{body}}$</td>
@@ -603,8 +622,7 @@
         </tr>
     </table>
     <p>
-        We write $M_G$ for the moment of the inertial force about P. The subscript G marks where the inertial force is represented.
-        The part of this force along PG passes through P and has zero moment. The calculation below shows how the cart's
+        The component of $\mathbf{F}^i_G$ along PG passes through P and has zero moment about P. The calculation below shows how the cart's
         acceleration and G's tangential acceleration relative to P contribute to $M_G$.
     </p>
     <p>
@@ -2221,12 +2239,15 @@
         For routine simulation, use classical Runge-Kutta (RK4) or Heun's method (RK2). In the unforced, damped single-pole
         experiment in section 6.2, Euler's method added energy at a timestep of 0.01 seconds. RK4 and RK2 both met the
         pole-angle tolerance in far fewer steps than Euler. See <a href="#timestepComparison">table 5</a> for the comparison.
-        For a different simulation, check the timestep by reducing it and comparing the results for the quantities you need.
+        For a different simulation, repeat the run with a smaller timestep and compare the quantities you need at the same times.
     </p>
     <p>
-        Choose the applied force $f_n$ at the start of timestep $n$ and hold it constant throughout the step.
-        Use the chosen method to advance the state, then repeat from the new state with the next step's force.
-        The companion implementation [6] takes one force value per timestep.
+        Use the same applied force $f_n$ throughout timestep $n$, including every Runge-Kutta stage.
+        The companion implementation [6] takes one force value per timestep. If a controller chooses the force from the
+        current state, keep its update times fixed when checking the timestep. For example, if the controller updates
+        every 20 ms, reducing the integration step from 20 ms to 10 ms means using each chosen force for two steps.
+        A difference in the simulated state can change the controller's next choice. To compare the two timesteps
+        with identical input, record the forces from the first run and replay them at the same times in the second.
     </p>
 
     <h4>Euler Update</h4>
@@ -2236,7 +2257,7 @@
     </p>
     <ol>
         <li>Save the current state: $x_n$, $\dot x_n$, and each pole's $\theta_{i,n}$ and $\dot\theta_{i,n}$.</li><br/>
-        <li>Obtain the step's force $f_n$ from the prescribed input at $t_n$ or from a controller using the saved state.
+        <li>Use the prescribed force at $t_n$ or the most recent force chosen by the controller as $f_n$.
             Calculate $\ddot x_n$ using $f_n$ and the saved state.</li><br/>
         <li>Evaluate each $\ddot\theta_{i,n}$, substituting the calculated value of $\ddot x_n$ and otherwise using the same saved state.</li><br/>
         <li>Calculate the next cart state: $x_{n+1}=x_n+\tau\dot x_n$ and $\dot x_{n+1}=\dot x_n+\tau\ddot x_n$.</li><br/>
@@ -2286,7 +2307,23 @@
         Calculate $\ddot x$ once from (50), then use it in (51) for each pole at the same trial state.
     </p>
     <p>
-        Both methods start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
+        <b>Two-pole acceleration check.</b> Start with the cart and both poles at rest. Use $m_c=1\,\mathrm{kg}$,
+        $g=9.8\,\mathrm{m/s^2}$, and a rightward force $f=1\,\mathrm{N}$. Pole 1 is upright
+        ($\theta_1=0$, $m_1=0.1\,\mathrm{kg}$, $r_1=0.5\,\mathrm{m}$). Pole 2 points horizontally to the right
+        ($\theta_2=\pi/2$, $m_2=0.2\,\mathrm{kg}$, $r_2=0.25\,\mathrm{m}$). At this instant all velocity terms vanish,
+        and $\sin\theta_i\cos\theta_i=0$ for both poles. Use (50) for the cart and then (51) for each pole.
+    </p>
+    \begin{align*}
+        \ddot x &= \frac{f}{m_c+m_1/4+m_2} \approx +0.816327\,\mathrm{m/s^2}, \\[1ex]
+        \ddot\theta_1 &= -\frac{3\ddot x}{4r_1} \approx -1.224490\,\mathrm{rad/s^2}, \\[1ex]
+        \ddot\theta_2 &= \frac{3g}{4r_2} = +29.4\,\mathrm{rad/s^2}.
+    \end{align*}
+    <p>
+        Swapping the order of the poles in the input should swap their angular accelerations and give the same cart
+        acceleration. Removing the horizontal pole should recover the accelerations in the <a href="#eulerExample">worked Euler step</a>.
+    </p>
+    <p>
+        Heun's method and RK4 both start with the derivative $\mathbf{k}_1=\mathbf{D}(\mathbf{s}_n,f_n)$ at the saved state. Each trial
         state adds an increment to $\mathbf{s}_n$. Multiplying a derivative vector by a time interval gives that increment.
     </p>
 

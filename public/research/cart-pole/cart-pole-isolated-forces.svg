@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="540" height="320"
      role="img" aria-labelledby="title description">
   <title id="title">Forces and inertial moment on the isolated pole</title>
-  <desc id="description">The cart-on-pole force acts at pivot P. Weight and a dashed inertial-force arrow act at the pole's midpoint G,
+  <desc id="description">The cart pushes up and right at pivot P. Weight points down and the dashed inertial force points up and left at the pole's midpoint G,
     a distance r along the pole from P. A solid curved arrow with a plus sign indicates that anticlockwise moments are positive. The separate dashed curved
     arrow shows the body inertial moment pointing clockwise for anticlockwise angular acceleration.</desc>
   <style>

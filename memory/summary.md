@@ -29,6 +29,8 @@ This repository maintains the static website for SharpNEAT, a C#/.NET implementa
 
 - The five-finding review closed on 2026-12-07. Commit `c58a31e` contains the completed plan and verification record. Figures 2–3 show balanced force arrows, and §3.5 compares moments about G and P. Both reading routes explain friction signs, damping and integration. Tables 1–3 clarify notation and angular units. The article also identifies the base hinges, pivot offsets, track-contact calculation order and downward angle in the plots.
 
+- All five findings from the 7 December review of `c849220` are resolved. The article now explains the force arrows and the two balances before the derivation, defines the moment about P at first use, and gives checks for controller timing and two-pole accelerations. [Review record](cart-pole-equations.md#7-december-2026-review)
+
 ## How To Resume
 
 1. Read `AGENTS.md`.

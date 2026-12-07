@@ -1,6 +1,6 @@
 # Cart-Pole Equations Article
 
-Last updated: 2026-11-30
+Last updated: 2026-12-07
 
 ## Current Status
 
@@ -231,6 +231,16 @@ The model-to-implementation sequence is sound. Equations (48)–(51) satisfied t
 4. **Link the experiment to its first computed step.** Give linear readers a link to §6.3 before §6.2 and use Table 4's exact initial state as a short numerical check if needed. From the horizontal, stationary start at zero applied force, (48)–(49) give zero cart acceleration and $+14.7$ rad/s² angular acceleration. With a 0.01 s trial step, Euler leaves the angle at $\pi/2$ and Heun advances it by $0.000735$ rad. Use $\pi$ as the downward reference when reading Figures 5–6.
 5. **Put angular notation and units where readers use them.** Define the dots as time derivatives near Table 1 or before (1)–(4), and give radians and rad/s with the indexed implementation state in §5.3. Figure 4 can show the left pole has a negative angle. Check (1)–(2) and (50)–(51) at $-\pi/2$, $0$, and $+\pi/2$.
 6. **Specify the range of the interior-hinge advice.** Section 4's recommendation to use the general equations for a rod hinged partway along its length should say off-centre. At the midpoint $P=G$, so the direction of $PG$ in (13) is undefined. If the midpoint case is discussed, verify from the underlying balances that it gives $\ddot x=(f+F_f)/m_{\mathrm{tot}}$ for one pole and $J\ddot\theta=-M_f$.
+
+## 7 December 2026 review
+
+The review of `c849220` closed with all five findings resolved. Equations (48)–(51) satisfied the original horizontal force and pole moment balances across 126 test cases with one, two, or three poles.
+
+1. Figures 2–3 now use a common force scale at a pole angle of about 35° clockwise from upright. The hinge force and weight together accelerate G down and right, so its inertial force points up and left. Both diagrams satisfy the force balance, and the acceleration inferred from the arrows agrees with (19).
+2. Section 3 identifies the unknown cart and pole accelerations before (1). The hinge forces cancel in the combined horizontal balance (12). The hinge force on the pole acts through P and has zero moment in (18).
+3. Section 6.3 keeps the controller update times fixed when comparing integration timesteps. RK4 runs with 20 ms and 10 ms steps were checked at 20 and 40 ms using the same +1 N and −1 N pushes, including the force supplied to each stage at the reversal.
+4. Section 3.5 defines $M_G$ before the comparison table as the moment about P of the inertial force at G. The table gives zero moment about G and a positive moment about P for the snapshot in Figure 3, consistent with (13).
+5. The two-pole check in §6.3 gives +0.816327 m/s² for the cart, −1.224490 rad/s² for the upright pole, and +29.4 rad/s² for the horizontal pole. An independent solve of the three balances reproduced those values. Swapping the pole records exchanged only their angular accelerations. Removing the horizontal pole recovered the single-pole example.
 
 ## Resume
 
