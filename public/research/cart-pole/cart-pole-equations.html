@@ -275,12 +275,16 @@
         Dashed arrows show the inertial forces and the body inertial moment introduced by d'Alembert's method.
     </p>
     <p>
-        Figures 2 and 3 show a snapshot in which the applied push accelerates the cart to the right ($\ddot x&gt;0$) while
-        the tilted, swinging pole accelerates anticlockwise ($\ddot\theta&lt;0$), so $\mathbf{F}^i_G$ points up and to the left.
-        Figure 3 illustrates the rotational balance about G: $-\mathbf{N}_P$ acts below G to produce the anticlockwise
-        angular acceleration, balanced by the clockwise body inertial moment $M_{\mathrm{body}}$. In
-        <a href="#momentsAboutP">section 3.5</a>, we reuse the same diagram to take moments about P instead, so that
-        $-\mathbf{N}_P$ has zero moment arm and drops out of the equation.
+        Figures 2 and 3 show one instant when the pole is tilted about 35° clockwise from upright and the cart is
+        accelerating to the right. In figure 3, the hinge-force arrow at P points up and to the right. Its vertical rise
+        is shorter than the downward weight arrow, so the net force on the pole points down and to the right.
+        G therefore accelerates down and to the right relative to the track, and its inertial force
+        $\mathbf{F}^i_G=-m\mathbf{a}_G$ points up and to the left. Even at this same angle, the vertical hinge force
+        can be different because G's vertical acceleration also depends on the pole's angular speed and angular acceleration.
+    </p>
+    <p>
+        Figure 3 shows the moments about G. In <a href="#momentsAboutP">section 3.5</a>, we use the same diagram
+        to take moments about P, where the cart's force on the pole has zero moment arm.
     </p>
 
     <figure id="combinedForces" style="break-inside: avoid; page-break-inside: avoid;">
@@ -293,9 +297,10 @@
     </figure>
     <figure id="poleForces" style="break-inside: avoid; page-break-inside: avoid;">
         <br/>
-        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with the segment PG marked r. The cart-on-pole force acts at P, and weight and the inertial force act at the midpoint G. The solid curved arrow with a plus sign indicates that anticlockwise moments are positive. A separate dashed curve shows the body inertial moment pointing clockwise." />
-        <figcaption><b>Figure 3.</b><br/>Pole on its own, with moments taken about its centre of mass G at the midpoint. The weight $mg$
-            and the inertial force $\mathbf F^i_G$ both act through G, so their moments about G are zero. The cart's force
+        <img src="cart-pole-isolated-forces.svg" alt="Isolated pole with PG marked r. The cart pushes up and right at P. At the midpoint G, weight points down and the dashed inertial force points up and left. The solid curved arrow marks anticlockwise moments as positive. The dashed curved arrow shows the clockwise body inertial moment." />
+        <figcaption><b>Figure 3.</b><br/>Pole on its own. At the instant shown, the hinge force and weight together accelerate the centre of mass G
+            down and to the right. The dashed inertial force $\mathbf F^i_G$ points up and to the left. Both $\mathbf F^i_G$
+            and the weight $mg$ act through G, so their moments about G are zero. The cart's force
             $-\mathbf N_P$ acts along a line that passes below G and gives an anticlockwise moment. The curved arrow marked
             $+$ shows that this moment is positive. The resulting angular acceleration is anticlockwise, so $\ddot\theta&lt;0$
             because $\theta$ increases clockwise. The dashed curved arrow shows the opposing clockwise body inertial moment,
@@ -570,8 +575,8 @@
     </p>
     <ul>
         <li>The pole's weight acts vertically downwards at G, to the right of P. It gives a clockwise (negative) moment.</li>
-        <li>The inertial force at G points up and to the left (because rightward cart acceleration and inward centripetal
-            acceleration oppose G's motion), giving an anticlockwise (positive) moment.</li>
+        <li>The inertial force at G points up and to the left. Its upward component acts to the right of P, and its
+            leftward component acts above P. Both give an anticlockwise (positive) moment about P.</li>
         <li>The dashed curved arrow shows the body inertial moment. It accounts for the pole's angular acceleration about G and
             points in the opposite direction, clockwise (negative) in this example.</li>
     </ul>
