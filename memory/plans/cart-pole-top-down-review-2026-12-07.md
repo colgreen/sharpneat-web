@@ -55,6 +55,10 @@ I reviewed the [article](../../public/research/cart-pole/cart-pole-equations.htm
 
 ### 4. Make the meaning of the moment subscript visible at first use
 
+**Resolved 7 December 2026.** Section 3.5 now defines $M_G$ immediately before the comparison table. The inertial-force row names G as the point of application and describes the moment about P before giving its symbol and sign.
+
+**Verification of the edit.** The row alone identifies G as the point where the force acts, gives its zero moment about G, and shows its positive moment about P in Figure 3. Equation (13) uses the position vector from P to G, consistent with that last column.
+
 **Lower priority.** In §2.1 and (A2), the G in $\sum M_G^{\mathrm{ext}}$ identifies the point *about which* moments are taken. In the §3.5 comparison table and (13)–(17), the G in $M_G$ identifies *where the inertial force acts*. The prose explains this immediately after the table. In the table itself, a student applying the earlier convention could read $M_G>0$ as a moment about G, directly beside the entry saying that this force has zero moment about G.
 
 **Correction.** Introduce $M_G$ immediately before the table as “the moment **about P** of the inertial force **at G**”. In the corresponding table cell, put the description before the symbol. This local edit preserves (13)–(17) and lets the reader use the convention on first sight.
