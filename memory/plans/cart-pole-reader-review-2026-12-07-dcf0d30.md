@@ -6,7 +6,7 @@ A motivated sixth-form maths student can get from the physical model to a workin
 
 The single-pole route lets a reader skip the friction comparisons and multiple-pole algebra. A reader following both models can see where the assumptions of a slender uniform rod and linear damping enter. Sections 5.2–5.3 specify the state, parameter units and order of evaluation, and §6.3 carries the calculation through a timestep. I found no error in (48)–(51). The greatest opportunity is near the beginning, where a student encounters the rearranged laws of motion before getting much practice with their ordinary physical meaning.
 
-The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Finding 1 is complete. Findings 2–6 remain open, in priority order.
+The six findings below refer to the [article reviewed at revision dcf0d30](../../public/research/cart-pole/cart-pole-equations.html). Findings 1–2 are complete. Findings 3–6 remain open, in priority order.
 
 ## Prioritized findings
 
@@ -27,6 +27,8 @@ Section 2 sets the task of balancing a pole by pushing the cart. At (19), §3.6 
 **Focused correction.** Pause for one sentence after (19). For a pole tilted a little to the right, gravity tends to tip it farther right. Accelerating the pivot to the right contributes an angular acceleration to the left. Distinguish changing the angular velocity from instantly reversing the pole's motion.
 
 **Verify.** At $\theta=10^\circ$ and $g=9.8\,\mathrm{m/s^2}$, the two terms in (19) cancel when $\ddot x=g\tan\theta\approx1.73\,\mathrm{m/s^2}$. Ask for the sign of $\ddot\theta$ at cart accelerations of 0 and $2\,\mathrm{m/s^2}$. The answers are positive and negative, respectively. This is an instantaneous check on the frictionless model.
+
+**Completed 7 December 2026.** The paragraph after (19) explains why a sufficiently strong rightward acceleration of the pivot slows a pole falling clockwise from near upright. At $10^\circ$, the factor $g\sin\theta-\ddot x\cos\theta$ is $+1.70175\,\mathrm{m/s^2}$ for a stationary pivot and $-0.26786\,\mathrm{m/s^2}$ for a rightward acceleration of $2\,\mathrm{m/s^2}$. It vanishes at $\ddot x\approx1.72800\,\mathrm{m/s^2}$. The remaining factor $mr/(mr^2+J)$ is positive, so these signs are also the signs of the angular acceleration.
 
 ### 3. Explain why the whole weight of an extended pole can be drawn at G
 
