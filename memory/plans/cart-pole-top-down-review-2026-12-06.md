@@ -4,7 +4,7 @@ Date: 2026-12-06
 
 Target: [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) and Figures 1–4
 
-**Findings 1–3 are resolved.** Finding 4 is next.
+**Findings 1–4 are resolved.** Finding 5 is next.
 
 ## Goal & Audience
 
@@ -35,7 +35,7 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 | 1 | Mechanics onboarding, diagram-to-prose alignment, and force imbalance in Figures 2–3 | Resolved (2026-12-06) |
 | 2 | Reading-route bypass gaps when jumping to §3.7.3 and §6.3 | Resolved (2026-12-06) |
 | 3 | Cross-product machinery and Table 1 symbol hygiene | Resolved (2026-12-07) |
-| 4 | Angular units in Table 3, radian benchmarks, and Figure 1 / §3.2 coordinate bridge | Pending discussion |
+| 4 | Angular units in Table 3, radian benchmarks, and Figure 1 / §3.2 coordinate bridge | Resolved (2026-12-07) |
 | 5 | Minor edge-case and implementation polish (§4 interior hinge, §5.1 contact timing, §6.2 reference angle) | Pending discussion |
 
 ---
@@ -95,7 +95,8 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ### Finding 4: Angular Units in Table 3, Radian Benchmarks, and Figure 1 / §3.2 Coordinate Bridge
 
-- **Status:** Pending discussion
+- **Status:** Resolved (2026-12-07). Tables 1–3 give the four pole orientations in radians and degrees, with SI units for velocities and accelerations. Table 1 explains overdots and identifies the cart-position arrow in Figure 1. Section 3.2 relates the fixed offsets to Figures 1 and 4.
+- **Checks performed:** Compared the three angle entries and checked (1)–(2) at all four orientations. Evaluated (50)–(51) for all 16 two-pole combinations of those angles with nonzero velocities, damping and applied force. The horizontal-force and pole-moment residuals were below $3\times10^{-16}$ in SI units. Equation tags and internal links were checked.
 - **Where:**
   - [Figure 1 (`cart-pole-model.svg`)](../../public/research/cart-pole/cart-pole-model.svg)
   - [cart-pole-equations.html](../../public/research/cart-pole/cart-pole-equations.html) Table 1 (lines 188–200), §3.1 (lines 311–335), §3.2 (lines 414–426), Table 2 (line 1924), and Table 3 (line 1992)
@@ -127,6 +128,5 @@ Before consulting earlier review records, equations (48)–(49) and the numerica
 
 ## Next Actions
 
-1. Review Finding 4 on angular units and pivot offsets.
-2. Work through Findings 4–5 one at a time with small, reviewable edits and verification after each change.
-3. Update [cart-pole-equations.md](../cart-pole-equations.md) and [summary.md](../summary.md) once agreed changes are completed.
+1. Review Finding 5 on interior hinges, track contact and the angle shown in the numerical plots.
+2. Update [cart-pole-equations.md](../cart-pole-equations.md) and [summary.md](../summary.md) once agreed changes are completed.

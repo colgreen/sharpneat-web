@@ -183,19 +183,19 @@
             <tr><td>$r$ &nbsp;</td><td>Distance from pivot point P to the pendulum or pole's centre of mass. For a uniform pole hinged at one end, $r=L/2$.</td></tr>
             <tr><td>$R,T$ &nbsp;</td><td>Radial and tangential axes of the frame that moves with P and rotates with the pole.
                 The positive $R$ direction is from P towards G. The positive $T$ direction is 90° clockwise from it.</td></tr>
-            <tr><td>$x$ &nbsp;</td><td>Horizontal coordinate of the cart on the track.</td></tr>
-            <tr><td>$\theta$ &nbsp; </td><td>Angle of the pendulum in radians, measured as a deviation from the vertical. The pendulum is at 0° when oriented vertically straight up,
-                +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
-                 and $\pm180^\circ$ when oriented vertically down.</td></tr>
+            <tr><td>$x$ &nbsp;</td><td>Horizontal coordinate of the cart's centre C, shown by the arrow below the track in figure 1.</td></tr>
+            <tr><td>$\theta$ &nbsp; </td><td>Pole angle in radians, measured clockwise from upright.
+                Upright $0$ (0°), right $+\pi/2$ (+90°), left $-\pi/2$ (−90°), down $\pm\pi$ (±180°).</td></tr>
             <tr><td>$m$ &nbsp;</td><td>Mass of the pendulum or pole.</td></tr>
             <tr><td>$g$ &nbsp;</td><td>Gravitational acceleration (in m/s<sup>2</sup>). Here $g$ is the positive magnitude of the acceleration
                 caused by gravity (approximately 9.8 m/s<sup>2</sup> on Earth). The downward arrow $mg$ in figure 1 shows the pole's weight.</td></tr>
             <tr><td>$f$ &nbsp;</td><td>An external variable horizontal force applied to the cart (in <a href="https://en.wikipedia.org/wiki/Newton_(unit)">Newtons</a>). A positive
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
         </table>
-        <span>Selected additional symbols used throughout this paper:</span>
+        <span>One dot denotes a first time derivative ($\dot x=dx/dt$), two dots a second ($\ddot x=d^2x/dt^2$).</span>
         <table class="notationTable">
-            <tr><td>$\dot x, \ddot x$ &nbsp;</td><td>The cart's x-axis velocity and acceleration, respectively.</td></tr>
+            <tr><td>$\dot x, \ddot x$ &nbsp;</td><td>Horizontal velocity (m/s) and acceleration (m/s<sup>2</sup>) of the cart.</td></tr>
+            <tr><td>$\dot\theta, \ddot\theta$ &nbsp;</td><td>Angular velocity (rad/s) and acceleration (rad/s<sup>2</sup>) of the pole.</td></tr>
             <tr><td>$\ddot x_G, \ddot y_G$ &nbsp;</td><td>Horizontal and vertical components of G's acceleration relative to the track.</td></tr>
             <tr><td>$m_c$ &nbsp;</td><td>Total mass of the cart, including any wheels.</td></tr>
             <tr><td>$m_{\mathrm{tot}}$ &nbsp;</td><td>Total mass of the cart-pole system. For one pole, $m_{\mathrm{tot}}=m_c+m$; for multiple poles, $m_{\mathrm{tot}}=m_c+\sum_i m_i$.</td></tr>
@@ -419,8 +419,9 @@
 
     <p>
         Equations (5) and (6) describe the acceleration of point G relative to P. Pivot P is rigidly fixed to the cart, and the cart is
-        constrained to horizontal translation. If $d_x$ is P's fixed horizontal offset from the cart coordinate and $d_y$ is P's
-        fixed height, then
+        constrained to horizontal translation. Let $d_x$ be P's fixed horizontal offset from C and $d_y$ its fixed height relative to O.
+        In figure 1, P is directly above C and level with O, so $d_x=d_y=0$. In figure 4, the two pivots have different
+        horizontal offsets from C. In either figure, each pivot obeys
     </p>
     <br/>
 
@@ -1949,9 +1950,9 @@
         <br/>
         <table class="notationTable">
 
-            <tr><td>$\dot x$ &nbsp;</td><td>Horizontal velocity of the cart. A positive value represents movement to the right.</td></tr>
+            <tr><td>$\dot x$ &nbsp;</td><td>Horizontal velocity of the cart (m/s), positive to the right.</td></tr>
 
-            <tr><td>$\ddot x$ &nbsp;</td><td>Horizontal acceleration of the cart. A positive value represents acceleration to the right.</td></tr>
+            <tr><td>$\ddot x$ &nbsp;</td><td>Horizontal acceleration of the cart (m/s<sup>2</sup>), positive to the right.</td></tr>
 
             <tr><td>$m$&nbsp;</td><td>Mass of the pole (in kilograms).</td></tr>
 
@@ -1968,13 +1969,12 @@
                 value represents a push to the right, and a negative value represents a push to the left.</td></tr>
 
 
-            <tr><td>$\theta$ &nbsp;</td><td>Angle of the pole, in radians. The pole is at 0° when oriented vertically straight up,
-                +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
-                and $\pm180^\circ$ when oriented vertically down.</td></tr>
+            <tr><td>$\theta$ &nbsp;</td><td>Pole angle in radians, measured clockwise from upright.
+                Upright $0$ (0°), right $+\pi/2$ (+90°), left $-\pi/2$ (−90°), down $\pm\pi$ (±180°).</td></tr>
 
-            <tr><td>$\dot \theta$ &nbsp;</td><td>Angular velocity of the pole. A positive value represents clockwise rotation.</td></tr>
+            <tr><td>$\dot \theta$ &nbsp;</td><td>Angular velocity of the pole (rad/s), positive clockwise.</td></tr>
 
-            <tr><td>$\ddot \theta$ &nbsp;</td><td>Angular acceleration of the pole. A positive value represents clockwise acceleration.</td></tr>
+            <tr><td>$\ddot \theta$ &nbsp;</td><td>Angular acceleration of the pole (rad/s<sup>2</sup>), positive clockwise.</td></tr>
 
             <tr><td>$b_c$&nbsp;</td><td>Linear cart-track damping coefficient used in equation (26), in N s/m (newton-seconds per metre).</td></tr>
 
@@ -2036,13 +2036,12 @@
 
             <tr><td>$r_i$&nbsp;</td><td>Distance from the pivot to the centre of mass of pole $i$ (in metres). For a uniform pole hinged at one end, $r_i=L_i/2$.</td></tr>
 
-            <tr><td>$\theta_i$ &nbsp;</td><td>Angle of pole $i$. The pole is at 0° when oriented vertically straight up,
-                +90° when horizontal and to the right of the pivot point, -90° when horizontal and to the left of the pivot point,
-                and $\pm180^\circ$ when oriented vertically down.</td></tr>
+            <tr><td>$\theta_i$ &nbsp;</td><td>Angle of pole $i$ in radians, measured clockwise from upright.
+                Upright $0$ (0°), right $+\pi/2$ (+90°), left $-\pi/2$ (−90°), down $\pm\pi$ (±180°).</td></tr>
 
-            <tr><td>$\dot \theta_i$ &nbsp;</td><td>Angular velocity of pole $i$. A positive value represents clockwise rotation.</td></tr>
+            <tr><td>$\dot \theta_i$ &nbsp;</td><td>Angular velocity of pole $i$ (rad/s), positive clockwise.</td></tr>
 
-            <tr><td>$\ddot \theta_i$ &nbsp;</td><td>Angular acceleration of pole $i$. A positive value represents clockwise acceleration.</td></tr>
+            <tr><td>$\ddot \theta_i$ &nbsp;</td><td>Angular acceleration of pole $i$ (rad/s<sup>2</sup>), positive clockwise.</td></tr>
 
             <tr><td>$b_{p,i}$&nbsp;</td><td>Linear damping coefficient for the pivot of pole $i$, in N m s/rad (newton-metre-seconds per radian). Identical pivots may use the same value.</td></tr>
 
